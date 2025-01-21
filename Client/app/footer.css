@@ -1,0 +1,43 @@
+/* Footer Container */
+.footer {
+    color: white;
+    font-size: 0.85rem; /* Slightly smaller font size */
+    padding: 1rem 1rem; /* Minimal padding for compactness */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Flex Container */
+.footer-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap; /* Ensures wrapping on small screens */
+    justify-content: center;
+    gap: 1rem; /* Spacing between links */
+    text-align: center;
+}
+
+.footer-logo {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+/* Footer Links */
+.footer-link {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.footer-link:hover {
+    text-decoration: underline; /* Subtle hover effect */
+}
+
+/* Copyright Text */
+.footer span {
+    margin-right: 0.5rem; /* Space between copyright and links */
+    margin-left: -0.5rem;
+}
