@@ -87,13 +87,13 @@
     border: 0.5px solid;
     border-color: #3f5c41;
     border-radius: 30px;
-    /* display: inline-flex; */
+    display: inline-flex;
     gap: 10px;
     justify-content: center;
     padding: 10px 12px;
     position: relative;
-    max-width: 100%; /* Prevent overflow */
-    white-space: nowrap; /* Prevent text wrapping */
+    /* max-width: 100%;
+    white-space: nowrap; */
 }
 
 @media screen and (max-width: 768px) {
