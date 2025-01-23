@@ -2,10 +2,10 @@
 
 import React from "react";
 import { Grid } from "@mantine/core";
-import PersonalInfo from "./(personal-box)/personal-info";
+import PersonalInfo from "../(personal-box)/personal-info";
 import FileUpload from "./(upload)/file-upload";
 import ActivityGlimpse from "../../(activity-glimpse)/activity-glimpse";
-import SavedCourses from "../../saved-courses";
+import SavedCourses from "../../(saved-courses)/saved-courses";
 import ScheduleWrapper from "../../(schedule)/schedule-wrapper";
 
 export default function ProfilePage() {
@@ -25,7 +25,7 @@ export default function ProfilePage() {
 
         {/* Personal Information */}
         <Grid.Col span={{ base: 12, md: 8 }}>
-          <PersonalInfo />
+          <PersonalInfo loggedIn={true}/>
         </Grid.Col>
 
         {/* Activity Glimpse (REPLACE WITH REGISTRATION INFO BOX) */}
