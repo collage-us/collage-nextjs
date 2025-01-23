@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import "./Footer.css";
+import "./footer.css";
 
 const Footer = () => {
   return (
@@ -9,14 +9,14 @@ const Footer = () => {
         <img src='images/box-logo.png' alt='Collage logo' className='footer-logo' />
         <span>© 2025 Collage, Inc.</span>
         <Link
-          href='/collage/Terms'
+          href='/legal/terms-conditions'
           className='footer-link'
           style={{ color: "white" }}
         >
           Terms
         </Link>
         <Link
-          href='/collage/PrivacyPolicy'
+          href='/legal/privacy-policy'
           className='footer-link'
           style={{ color: "white" }}
         >

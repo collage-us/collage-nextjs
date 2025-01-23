@@ -1,0 +1,69 @@
+.dropzone{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2fr;
+  grid-template-rows: auto auto;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.dropzone .resume-text{
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+.dropzone .resume-drop{
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  border: 1px #BDBDBD solid;
+  text-align: center;
+  width: 100%;
+  height: auto; 
+  color: #5d5d5d; 
+  padding: 6px;
+}
+
+.dropzone .transcript-text{
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+
+.dropzone .transcript-drop{
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  border: 1px #BDBDBD solid;
+  text-align: center;
+  width: 100%;
+  height: auto; 
+  color: #5d5d5d; 
+  padding: 6px;
+}
+
+.dropzone .schedule-text{
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0;
+}
+
+.dropzone .schedule-drop{
+  grid-column: 3;
+  grid-row: 2;
+  margin: 0;
+  border: 1px #BDBDBD solid;
+  text-align: center;
+  width: 100%;
+  height: auto; 
+  color: #5d5d5d; 
+  padding: 6px;
+}
+
+.confirm-update{
+  grid-column: 5;
+  grid-row: 2;
+  margin-bottom: 0;
+  margin-top: 100%;
+}

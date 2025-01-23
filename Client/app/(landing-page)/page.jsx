@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import "./Landing.css";
+import "./landing.css";
 import Footer from "./footer.jsx";
 
 const Landing = () => {
@@ -8,7 +8,7 @@ const Landing = () => {
     <div className='landing'>
       <div className='landing-container'>
         <div>
-          <img src='images/full-logo.png' alt='Collage logo' className='landing-logo' />
+          <img src='images/full-logo-white.png' alt='Collage logo' className='landing-logo' />
 
           <h1 className='landing-tagline'>Build your college experience </h1>
           <p className='landing-description'>
