@@ -5,7 +5,7 @@ import { Grid } from "@mantine/core";
 import PersonalInfo from "./(personal-box)/personal-info";
 import FileUpload from "./(upload)/file-upload";
 import ActivityGlimpse from "../../activity-glimpse";
-import ScheduleWrapper from "../../schedule";
+import ScheduleWrapper from "../../(schedule)/schedule-wrapper";
 
 export default function ProfilePage() {
 
@@ -19,7 +19,7 @@ export default function ProfilePage() {
         {/* Profile Title */}
         <Grid.Col span={12}>
           <div>
-            <h1>Profile</h1>
+            <h1>My Profile</h1>
           </div>
         </Grid.Col>
 
@@ -28,23 +28,24 @@ export default function ProfilePage() {
           <PersonalInfo />
         </Grid.Col>
 
-        {/* Activity Glimpse */}
+        {/* Activity Glimpse (REPLACE WITH REGISTRATION INFO BOX) */}
         <Grid.Col span={{ base: 12, md: 4 }}>
           <ActivityGlimpse />
         </Grid.Col>
 
         {/* File Upload */}
-        <Grid.Col span={12}>
+        {/* <Grid.Col span={12}>
           <h1>Schedule Builder</h1>
           <div className='builder'>
             <FileUpload/>
           </div>
-        </Grid.Col>
+        </Grid.Col> */}
 
         {/* Schedule */}
         <Grid.Col span={12}>
+          <h1>Schedule Builder</h1>
           <div className='schedule'>
-            <ScheduleWrapper />
+            <ScheduleWrapper loggedIn={true}/>
           </div>
         </Grid.Col>
       </Grid>

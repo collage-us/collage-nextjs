@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Group, Text, rem } from "@mantine/core";
-import { IconUpload, IconX } from "@tabler/icons-react";
 import { Dropzone, PDF_MIME_TYPE } from "@mantine/dropzone";
 import "./file-upload.css";
 import { initializeApp } from "firebase/app";
@@ -28,7 +27,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const storage = getStorage(app);
 
-const FileUpload = () => {
+const FileUpload = ({classes, setClasses}) => {
   const [resumeFileName, setResumeFileName] = useState("");
   const [transcriptFileName, setTranscriptFileName] = useState("");
   const [scheduleFileName, setScheduleFileName] = useState("");

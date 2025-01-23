@@ -1,7 +1,7 @@
 import React from "react";
 import { Dropzone } from "@mantine/dropzone";
 import { Group, Text, rem } from "@mantine/core";
-import { IconUpload, IconX } from "@tabler/icons-react";
+import { IconFileUpload, IconX } from "@tabler/icons-react";
 import "./file-upload.css";
 
 export default function CustomFileDropzone({handleUpload, acceptType, name, innerText}) {
@@ -28,7 +28,7 @@ export default function CustomFileDropzone({handleUpload, acceptType, name, inne
         }}
       >
         <Dropzone.Accept>
-          <IconUpload
+          <IconFileUpload
             style={{
               width: rem(24),
               height: rem(24),
@@ -48,7 +48,7 @@ export default function CustomFileDropzone({handleUpload, acceptType, name, inne
           />
         </Dropzone.Reject>
         <Dropzone.Idle>
-          <IconUpload
+          <IconFileUpload
             style={{
               width: rem(24),
               height: rem(24),
