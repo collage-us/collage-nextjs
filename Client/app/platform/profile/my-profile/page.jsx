@@ -3,7 +3,7 @@
 import React from 'react';
 import { Grid } from "@mantine/core";
 import PersonalInfo from "./(personal-box)/personal-info";
-import FileUpload from "./file-upload";
+import FileUpload from "./(upload)/file-upload";
 import ActivityGlimpse from "../../activity-glimpse";
 import ScheduleWrapper from "../../schedule";
 
@@ -15,7 +15,7 @@ export default function ProfilePage() {
 
   return (
     <div style={{ padding: "0 8%" }}>
-      <Grid>
+      <Grid columns={12} gutter="md">
         {/* Profile Title */}
         <Grid.Col span={12}>
           <div>
@@ -24,7 +24,7 @@ export default function ProfilePage() {
         </Grid.Col>
 
         {/* Personal Information */}
-        <Grid.Col span={{ base: 8, md: 12 }}>
+        <Grid.Col span={{ base: 12, md: 8 }}>
           <PersonalInfo />
         </Grid.Col>
 
@@ -35,7 +35,7 @@ export default function ProfilePage() {
 
         {/* File Upload */}
         <Grid.Col span={12}>
-          <h2>Schedule Builder</h2>
+          <h1>Schedule Builder</h1>
           <div className='builder'>
             <FileUpload/>
           </div>

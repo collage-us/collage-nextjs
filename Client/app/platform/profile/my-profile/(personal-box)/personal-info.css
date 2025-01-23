@@ -3,10 +3,7 @@
   border: 1px solid #000000;
   border-radius: 10px;
   padding-bottom: 20px;
-}
-
-.personal-header{
-  font-family: "Proxima Nova", Arial, Helvetica, sans-serif;
+  min-width: 500px;
 }
 
 .header-image-container{

@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import { MantineProvider } from "@mantine/core";
 import "./globals.css";
+import '@mantine/core/styles.css';
+import '@mantine/dropzone/styles.css';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
