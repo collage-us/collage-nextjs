@@ -1,15 +1,13 @@
-import React from 'react'
+import React from "react";
 import Navbar from "./navbar";
-import ActivityGlimpse from "../activity-glimpse";
+import ActivityGlimpse from "../(activity-glimpse)/activity-glimpse";
 import "./network-layout.css";
 
 export default function NetworkLayout({ children }) {
   return (
     <div>
       <div className='network-wrapper'>
-        <Navbar>
-          {children}
-        </Navbar>
+        <Navbar>{children}</Navbar>
         <div className='activity-glimpse'>
           <ActivityGlimpse />
         </div>

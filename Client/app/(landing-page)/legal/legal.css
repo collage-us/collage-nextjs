@@ -1,0 +1,34 @@
+.content {
+    margin: 50px 200px;
+}
+
+h2 {
+    font-weight: 800;
+}
+
+p {
+    margin: 5px 0px;
+}
+
+.bold {
+    font-weight: 800;
+}
+
+.italic {
+    font-style: italic;
+}
+
+.notice {
+    font-weight: 800;
+    font-size: 24px;
+}
+
+.subtitle {
+    text-decoration: underline;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.indent {
+    text-indent: 30px;
+}

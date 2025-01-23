@@ -1,22 +1,21 @@
-'use client'
+"use client";
 
-import React from 'react';
+import React from "react";
 import { Grid } from "@mantine/core";
 import PersonalInfo from "./(personal-box)/personal-info";
 import FileUpload from "./(upload)/file-upload";
-import ActivityGlimpse from "../../activity-glimpse";
+import ActivityGlimpse from "../../(activity-glimpse)/activity-glimpse";
 import SavedCourses from "../../saved-courses";
 import ScheduleWrapper from "../../(schedule)/schedule-wrapper";
 
 export default function ProfilePage() {
-
   const handleExploreMore = () => {
     console.log("replace this with navigation to network");
   };
 
   return (
     <div style={{ padding: "0 8%" }}>
-      <Grid columns={12} gutter="md">
+      <Grid columns={12} gutter='md'>
         {/* Profile Title */}
         <Grid.Col span={12}>
           <div>
@@ -46,13 +45,13 @@ export default function ProfilePage() {
         <Grid.Col span={12}>
           <h1>Schedule Builder</h1>
           <div className='schedule'>
-            <ScheduleWrapper loggedIn={true}/>
+            <ScheduleWrapper loggedIn={true} />
           </div>
         </Grid.Col>
 
         <Grid.Col span={12}>
           <h1>Saved Courses</h1>
-          <SavedCourses loggedIn={true}/>
+          <SavedCourses loggedIn={true} />
         </Grid.Col>
       </Grid>
     </div>
