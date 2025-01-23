@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Grid } from "@mantine/core";
-import PersonalInfo from "./personal-info";
+import PersonalInfo from "./(personal-box)/personal-info";
 import FileUpload from "./file-upload";
 import ActivityGlimpse from "../../activity-glimpse";
 import ScheduleWrapper from "../../schedule";
@@ -24,13 +24,28 @@ export default function ProfilePage() {
         </Grid.Col>
 
         {/* Personal Information */}
-        <Grid.Col span={{ base: 12, md: 8 }}>
+        <Grid.Col span={{ base: 8, md: 12 }}>
           <PersonalInfo />
         </Grid.Col>
 
         {/* Activity Glimpse */}
-        <Grid.Col span={{ base: 12, md: 4 }} hidden={{ base: true, md: false }}>
-          <ActivityGlimpse handleExploreMore={handleExploreMore} />
+        <Grid.Col span={{ base: 12, md: 4 }}>
+          <ActivityGlimpse />
+        </Grid.Col>
+
+        {/* File Upload */}
+        <Grid.Col span={12}>
+          <h2>Schedule Builder</h2>
+          <div className='builder'>
+            <FileUpload/>
+          </div>
+        </Grid.Col>
+
+        {/* Schedule */}
+        <Grid.Col span={12}>
+          <div className='schedule'>
+            <ScheduleWrapper />
+          </div>
         </Grid.Col>
       </Grid>
     </div>
