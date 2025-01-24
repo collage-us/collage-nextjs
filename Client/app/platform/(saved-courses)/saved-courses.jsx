@@ -26,6 +26,7 @@ const SavedCourses = ({ loggedIn, userId }) => {
   const [collection, setCollection] = useState("Current");
 
   useEffect(() => {
+    //Use userId
     console.log(collection);
     // axios
     //   .post("/api/get-saved-courses", {

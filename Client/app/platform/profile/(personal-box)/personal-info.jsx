@@ -10,7 +10,7 @@ import EditProfilePopup from "./edit-profile-popup";
 import CameraPopover from "./camera-popover";
 import { majors } from "../../../data/majors";
 
-const Personal = ({ loggedIn }) => {
+const Personal = ({ loggedIn, userId }) => {
   const [isPopupVisible, setPopupVisible] = useState(false);
   const [minor, setMinor] = useState("");
   const [major, setMajor] = useState("");
@@ -32,6 +32,7 @@ const Personal = ({ loggedIn }) => {
   const [opened, setOpened] = useState(false);
 
   useEffect(() => {
+    // GET USER INFORMATION USING USERID
     setMajor("Computer Science"); // Placeholder
     setMinor("Business"); // Placeholder
     setProfile({

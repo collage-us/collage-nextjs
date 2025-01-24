@@ -7,7 +7,7 @@ import ActivityGlimpse from "../../(activity-glimpse)/activity-glimpse";
 import SavedCourses from "../../(saved-courses)/saved-courses";
 import ScheduleWrapper from "../../(schedule)/schedule-wrapper";
 
-export default function ProfileWrapper({ loggedIn }) {
+export default function ProfileWrapper({ loggedIn, userId }) {
 
   return (
     <div style={{ padding: "0 8%" }}>
@@ -21,7 +21,7 @@ export default function ProfileWrapper({ loggedIn }) {
 
         {/* Personal Information */}
         <Grid.Col span={{ base: 12, md: 8 }}>
-          <PersonalInfo loggedIn={loggedIn} />
+          <PersonalInfo loggedIn={loggedIn} userId={userId}/>
         </Grid.Col>
 
         {/* Activity Glimpse (REPLACE WITH REGISTRATION INFO BOX) */}
@@ -33,13 +33,13 @@ export default function ProfileWrapper({ loggedIn }) {
         <Grid.Col span={12}>
           <h1>Schedule Builder</h1>
           <div className='schedule'>
-            <ScheduleWrapper loggedIn={loggedIn} />
+            <ScheduleWrapper loggedIn={loggedIn} userId={userId}/>
           </div>
         </Grid.Col>
 
         <Grid.Col span={12}>
           <h1>Saved Courses</h1>
-          <SavedCourses loggedIn={loggedIn} />
+          <SavedCourses loggedIn={loggedIn} userId={userId}/>
         </Grid.Col>
       </Grid>
     </div>

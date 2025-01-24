@@ -61,7 +61,7 @@ const fakeClasses = [
   },
 ];
 
-const ScheduleWrapper = ({ loggedIn }) => {
+const ScheduleWrapper = ({ loggedIn, userId }) => {
   const [editMode, setEditMode] = useState(false); // Set to true when edit button clicked, set to false when save button or cancel button clicked
   const [save, setSave] = useState(false); // Toggle back and forth to indicate a save
   const [cancel, setCancel] = useState(false); // Toggle back and forth to indicate a cancel
@@ -95,6 +95,7 @@ const ScheduleWrapper = ({ loggedIn }) => {
   };
 
   useEffect(() => {
+    // Use UserId to get it if not logged in, else just use user's token id
     console.log("Fetch class data from db");
     setClasses(fakeClasses);
   }, []);
