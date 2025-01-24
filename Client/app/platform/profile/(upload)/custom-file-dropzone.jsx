@@ -1,3 +1,5 @@
+'use client'
+
 import React from "react";
 import { Dropzone } from "@mantine/dropzone";
 import { Group, Text, rem } from "@mantine/core";
