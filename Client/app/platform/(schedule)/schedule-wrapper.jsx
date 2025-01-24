@@ -101,9 +101,11 @@ const ScheduleWrapper = ({ loggedIn }) => {
 
   return (
     <div>
-      <div className='builder'>
-        <FileUpload classes={classes} setClasses={setClasses} />
-      </div>
+      {loggedIn && 
+        <div className='builder'>
+          <FileUpload classes={classes} setClasses={setClasses} />
+        </div>
+      }
       <div className='schedule-wrapper'>
         {classes.length === 0 && loggedIn && (
           <div className='warning-container'>
