@@ -4,6 +4,7 @@ import { Image, Button, Rating, ActionIcon } from "@mantine/core";
 import { IconBookmarkFilled } from "@tabler/icons-react";
 import React, { useState, useEffect } from "react";
 import "./saved-courses.css";
+import axios from "axios";
 // import "../CSS/CourseTag.css";
 
 const stars = (numStars) => {
@@ -28,21 +29,24 @@ const SavedCourses = ({ loggedIn, userId }) => {
   useEffect(() => {
     //Use userId
     console.log(collection);
-    // axios
-    //   .post("/api/get-saved-courses", {
-    //     data: { 
-    //       user_id: userId,
-    //       collection: collection
-    //     },
-    //     headers: {
-    //       "Content-Type": "application/json",
-    //     },
-    //     withCredentials: true,
-    //   })
-    //   .then((response) => setCourses(response.data.courses))
-    //   .catch((err) => {
-    //     console.error(err);
-    //   });
+    axios
+      .post("/api/get-saved-courses", {
+        data: { 
+          user_id: userId,
+          collection: collection
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+        // withCredentials: true,
+      })
+      .then((response) => {
+        setCourses(response.data.courses);
+        console.log(courses);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
   }, [collection]);
 
   const removeSave = (course_id) => {
