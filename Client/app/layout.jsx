@@ -4,6 +4,9 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import "./globals.css";
 import '@mantine/core/styles.css';
 import '@mantine/dropzone/styles.css';
+import { SessionProvider } from "next-auth/react";
+import Providers from "@/components/providers.jsx";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +28,12 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <MantineProvider withGlobalStyles withNormalizeCSS>
-          <GoogleOAuthProvider clientId="302505148937-crgfo4fb3b9r8aboosgdn50tg1ordufc.apps.googleusercontent.com">
+          {/* <GoogleOAuthProvider clientId="302505148937-crgfo4fb3b9r8aboosgdn50tg1ordufc.apps.googleusercontent.com">
             {children}
-          </GoogleOAuthProvider>
+          </GoogleOAuthProvider> */}
+          <Providers>
+            {children}
+          </Providers>
         </MantineProvider>
       </body>
     </html>
