@@ -1,0 +1,280 @@
+.signup-wrapper {
+    background-color: #eff4fe;
+    text-align: center;
+    height: 100vh;
+    width: 100vw;
+    overflow: auto;
+  }
+  
+  .wrapper-login {
+    background-color: #eff4fe;
+    text-align: center;
+    height: 100vh;
+    width: 100vw;
+  }
+  
+  .collageTitle {
+    width: 350px;
+    padding-top: 2.5%;
+    padding-bottom: 2.5%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .collageTitle h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 4rem;
+    text-decoration: none;
+    color: black;
+  }
+  
+  .wrapperBox {
+    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    /* grid-template-rows: 1fr 2fr 9fr 3fr; */
+    background-color: #fffcfc;
+    border-radius: 5%;
+    width: 580px;
+    height: 75%;
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+    /* overflow-y: scroll; */
+  }
+  
+  .wrapperContent {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3rem;
+    margin-top: 3%;
+    width: 70%;
+    height: 90%;
+    text-align: left;
+  }
+  
+  .flexedWrapperBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+  
+  .wrapperContent br {
+    display: block;
+    margin: 10px 0px;
+    content: "";
+  }
+  
+  .wrapperBoxLogin {
+    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 2fr 4fr 3fr;
+    background-color: #fffcfc;
+    border-radius: 5%;
+    width: 580px;
+    height: 70%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .wrapperContentLogin {
+    grid-row-start: 3;
+    grid-row-end: 4;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 3%;
+    width: 70%;
+    height: 90%;
+    text-align: left;
+  }
+  
+  .wrapperNav {
+    margin-top: 3%;
+    grid-row-start: 1;
+    grid-row-end: 2;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .leftArrow {
+    margin-left: 3%;
+    margin-right: auto;
+  }
+  
+  .rightArrow {
+    margin-left: auto;
+    margin-right: 3%;
+  }
+  
+  .wrapperTitle {
+    grid-row-start: 2;
+    grid-row-end: 3;
+  }
+  
+  .wrapperTitle h2 {
+    font-size: 2rem;
+    font-weight: lighter;
+  }
+  
+  .wrapperFooter {
+    margin-left: auto;
+    margin-right: auto;
+    width: 70%;
+    height: 90%;
+    /* font-family: "Judson"; */
+    font-family: "DM Sans", Arial, Helvetica, sans-serif;
+  }
+  
+  .bottomButton {
+    background-color: #8DADFF;
+    /* font-family: "Judson"; */
+    font-family: "DM Sans", Arial, Helvetica, sans-serif;
+    color: black;
+    border-radius: 12px;
+    text-align: center;
+    display: inline-block;
+    font-size: 30px;
+    width: 100%;
+    padding: 0.5rem 0;
+    margin-bottom: 2rem;
+    border: 0;
+    /* font-weight: ; */
+    box-shadow: 5px 5px lightgray;
+  }
+  
+  .bottomButton:hover {
+    cursor: pointer;
+    transform: scale(1.05) perspective(1px);
+  }
+  
+  .bottomText {
+    margin-top: 2%;
+    color: #5d5d5d;
+    font-weight: lighter;
+  }
+  
+  .bottomText a {
+    text-decoration: underline;
+    color: #5d5d5d;
+  }
+  
+  .bottomText a:hover {
+    cursor: pointer;
+    font-weight: bold;
+    color: black;
+  }
+  
+  .passwordText {
+    margin: 0;
+    color: gray;
+    line-height: 15px;
+  }
+  
+  .dropDownLine {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .dropDown1 {
+    width: 49%;
+    margin-left: 0;
+  }
+  
+  .dropDown2 {
+    width: 49%;
+    margin-right: 0;
+    margin-left: auto;
+  }
+  
+  .dropZone {
+    margin: 0;
+  }
+  
+  .dropZone h4 {
+    font-weight: normal;
+    margin: 0;
+  }
+  
+  .buttons-page {
+    display: flex;
+  }
+  
+  .interests-button {
+    justify-content: center;
+    justify-items: center;
+  }
+  
+  /* ---------- MOBILE (RESPONSIVE) CSS ---------- */
+  /* Adjust breakpoints as needed (e.g. 768px or 600px) */
+  @media (max-width: 768px) {
+    /* Let the wrapper occupy full width and auto-height on mobile */
+    .wrapperBox, .wrapperBoxLogin {
+      width: 90%;
+      height: auto;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+  
+    /* Decrease padding and margin for the collage logo */
+    .collageTitle {
+      width: 80%;
+      padding-top: 20px;
+      padding-bottom: 10px;
+    }
+  
+    /* Adjust the grid rows for more vertical stacking */
+    .wrapperBox {
+      display: grid;
+      grid-template-rows: auto auto auto auto;
+    }
+  
+    /* Reduce the text/title size for smaller screens */
+    .wrapperTitle h2 {
+      font-size: 1.5rem;
+    }
+  
+    /* Adjust the wrapperContent to use more vertical space */
+    .wrapperContent {
+      width: 90%;
+      margin-top: 20px;
+      height: auto;
+    }
+  
+    /* Adjust bottom button size & font on small screens */
+    .bottomButton {
+      font-size: 1.25rem;
+      height: auto;
+      padding: 12px 0;
+      box-shadow: none;
+      border-radius: 8px;
+      margin-top: 30px;
+      margin-bottom: 40px;
+    }
+  
+    .bottomText {
+      font-size: 0.9rem;
+    }
+  
+    /* Adjust the arrow spacing for smaller screens */
+    .leftArrow,
+    .rightArrow {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+  
+    /* Example: If you want to stack the dropdowns in one column */
+    .dropDownLine {
+      flex-direction: column;
+    }
+    .dropDown1,
+    .dropDown2 {
+      width: 100%;
+      margin-right: 0;
+      margin-left: 0;
+      margin-bottom: 10px; /* Optional spacing between them */
+    }
+  }

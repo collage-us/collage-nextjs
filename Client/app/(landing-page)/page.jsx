@@ -17,7 +17,7 @@ const Landing = () => {
             friends to share schedules. Made by college students, for college
             students.
           </p>
-          <Link href='/collage/login'>
+          <Link href='/login'>
             <button className='landing-sign-up-button'>Get Started</button>
           </Link>
           <p className='error-link'>

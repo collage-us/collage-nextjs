@@ -8,5 +8,14 @@ const nextConfig = {
           },
       ];
   },
+  async redirects () {
+    return [
+        {
+            source: '/platform/network',
+            destination: '/platform/network/discover',
+            permanent: true,
+        },
+    ]
+  },
 };
 export default nextConfig;

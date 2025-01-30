@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import { MantineProvider } from "@mantine/core";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 import "./globals.css";
 import '@mantine/core/styles.css';
 import '@mantine/dropzone/styles.css';
@@ -24,7 +25,9 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <MantineProvider withGlobalStyles withNormalizeCSS>
-          {children}
+          <GoogleOAuthProvider clientId="302505148937-crgfo4fb3b9r8aboosgdn50tg1ordufc.apps.googleusercontent.com">
+            {children}
+          </GoogleOAuthProvider>
         </MantineProvider>
       </body>
     </html>
