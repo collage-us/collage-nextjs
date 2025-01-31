@@ -17,6 +17,7 @@ const firebaseConfig = {
   appId: "1:302505148937:web:05f9caf3eb3bf860ac2ed8",
   measurementId: "G-FZFTH0MVNY",
 };
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
@@ -31,29 +32,36 @@ const Login = () => {
   const router = useRouter();
   const handleLogin = async () => {
     try {
-      const user = await signInWithGoogle();
-      // Send the user's ID token to the backend
+      const provider = new GoogleAuthProvider();
+      console.log("created google auth provider");
+      const result = await signInWithPopup(auth, provider);
+      console.log("signin done");
+      const user = result.user;
+      console.log("the user is ", user);
+      // This is Firebase's JWT token
       const idToken = await user.getIdToken();
+      console.log("the user token is ", idToken);
 
       // Request Google login
       const response = await axios.post(
         "/api/login",
-        { idToken },
+        { work: "wow" },
         {
           headers: {
             "Content-Type": "application/json",
-          },
+            "Authorization": `Bearer ${idToken}`,
+          }
         }
       );
-
-      const data = response.data;
-      // If user has an account or not
-      if (data.status === "unregistered") {
-        router.push("/signup");
-      } else if (data.status === "success") {
-        router.push("/platform");
-      } else {
-        console.error("Login error");
+      if (response.ok) {
+        const data = response.data;
+        console.log(data)
+        // If user has an account or not
+        if (data.status === "unregistered") {
+          router.push("/signup");
+        } else if (data.status === "success") {
+          router.push("/platform");
+        }
       }
     } catch (error) {
       console.error("Login failed", error);

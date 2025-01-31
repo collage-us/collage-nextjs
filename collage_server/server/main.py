@@ -3,15 +3,18 @@ import flask
 from flask import jsonify, request
 import collage_server as collage
 from dotenv import load_dotenv
-from flask_jwt_extended import create_access_token, get_jwt, get_jwt_identity, jwt_required, JWTManager, jwt_required, set_access_cookies, unset_jwt_cookies
+from flask_jwt_extended import create_access_token, get_jwt, jwt_required, JWTManager, jwt_required, set_access_cookies, unset_jwt_cookies
 from flask_cors import CORS
-from firebase_admin import credentials, auth, initialize_app, storage
+from firebase_admin import credentials, auth, initialize_app
 import json
 from itsdangerous import URLSafeSerializer, BadData
 from datetime import datetime, timedelta, timezone
 
 CORS(
     collage.app,
+    resources={r"/*": {"origins": "*"}},
+    expose_headers=["Authorization"],
+    allow_headers=["Content-Type", "Authorization"],
     origins=["http://localhost:3000"],  # Frontend origin
     supports_credentials=True  # Allow credentials
 )
@@ -30,38 +33,42 @@ jwt = JWTManager(collage.app)
 
 load_dotenv()  # Load the environment variables from the .env file
 
-GOOGLE_CLIENT_ID = os.environ['GOOGLE_CLIENT_ID']
-GOOGLE_SECRET_KEY = os.environ['GOOGLE_SECRET_KEY']
+# GOOGLE_CLIENT_ID = os.environ['GOOGLE_CLIENT_ID']
+# GOOGLE_SECRET_KEY = os.environ['GOOGLE_SECRET_KEY']
 
-initialize_app(
-    credentials.Certificate(json.loads(os.environ['FIREBASE_CONFIG'])),
-    {
-        "storageBucket": "collage-849c3.appspot.com"
-    }
-)
+# initialize_app(
+#     credentials.Certificate(json.loads(os.environ['FIREBASE_CONFIG'])),
+#     {
+#         "storageBucket": "collage-849c3.appspot.com"
+#     }
+# )
+
+creds = credentials.Certificate(json.loads(os.environ['FIREBASE_CONFIG']))
+
+initialize_app(creds, { "storageBucket": "collage-849c3.appspot.com" })
 
 # For refreshing our tokens
-@collage.app.after_request
-def refresh_expiring_jwts(response):
-    try:
-      token = get_jwt()
-      exp_timestamp = token["exp"]
-      now = datetime.now(timezone.utc)
-      target_timestamp = datetime.timestamp(now + timedelta(minutes=15))
-      if target_timestamp > exp_timestamp:
-          jwt_token = create_access_token(
-              identity=token["sub"],
-              additional_claims={
-                  "user_id": token["user_id"],
-                  "uid": token["uid"],
-                  "email": token["email"]
-              }
-          )
-          set_access_cookies(response, jwt_token)
-      return response
-    except (RuntimeError, KeyError):
-        # in case non valid jwt token or when it doesn't exist or expired
-        return response
+# @collage.app.after_request
+# def refresh_expiring_jwts(response):
+#     try:
+#       token = get_jwt()
+#       exp_timestamp = token["exp"]
+#       now = datetime.now(timezone.utc)
+#       target_timestamp = datetime.timestamp(now + timedelta(minutes=15))
+#       if target_timestamp > exp_timestamp:
+#           jwt_token = create_access_token(
+#               identity=token["sub"],
+#               additional_claims={
+#                   "user_id": token["user_id"],
+#                   "uid": token["uid"],
+#                   "email": token["email"]
+#               }
+#           )
+#           set_access_cookies(response, jwt_token)
+#       return response
+#     except (RuntimeError, KeyError):
+#         # in case non valid jwt token or when it doesn't exist or expired
+#         return response
 
 
 @collage.app.route('/api/', methods=['GET'])
@@ -69,9 +76,14 @@ def home():
     return jsonify(working=True), 200
 
 
-@collage.app.route('/api/login/', methods=['POST'])
+@collage.app.route('/api/login', methods=['POST'])
 def login():
-    id_token = request.json.get("idToken")
+    # id_token = request.json.get("idToken")
+    auth_header = request.headers.get('Authorization')
+    if not auth_header or not auth_header.startswith('Bearer '):
+        return jsonify({"error": "Unauthorized, no Auth"}), 401
+    id_token = auth_header.split('Bearer ')[1]
+    print("jwt token is ", id_token)
     user_info = auth.verify_id_token(id_token)
     user_email = user_info['email'].lower()
 
