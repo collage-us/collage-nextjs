@@ -25,6 +25,8 @@ import axios from "axios";
 import Sidebar from "./sidebar";
 import "./navbar.css";
 import Router from 'next/router';
+import { auth, provider } from "@/components/firebase-client";
+
 
 export default function navbar() {
   //pass in a state to navbar that reflects the page being selected
@@ -53,13 +55,19 @@ export default function navbar() {
 
   const fetchFilters = async () => {
     try {
-      const response = await axios.get("/api/filters/", {
-        headers: {
-          "Content-Type": "application/json",
-          "Access-Control-Allow-Origin": true,
+      const idToken = await auth.currentUser.getIdToken()
+      const response = await axios.post(
+        "/api/filters",
+        {
+          "Filter": "Filtering"
         },
-        withCredentials: true,
-      });
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${idToken}`,
+          },
+        }
+      );
       setFetchedFilters(response.data);
     } catch (error) {
       console.error("Error fetching filters:", error);
@@ -68,8 +76,9 @@ export default function navbar() {
 
   const handleSearch = async () => {
     try {
+      const idToken = await auth.currentUser.getIdToken()
       const response = await axios.post(
-        "/api/search/",
+        "/api/search",
         {
           search_string: search,
           filters: filters,
@@ -77,9 +86,8 @@ export default function navbar() {
         {
           headers: {
             "Content-Type": "application/json",
-            "Access-Control-Allow-Origin": true,
+            "Authorization": `Bearer ${idToken}`,
           },
-          withCredentials: true,
         }
       );
       setCurrData(response.data.results);

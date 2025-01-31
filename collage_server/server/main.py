@@ -9,6 +9,7 @@ from firebase_admin import credentials, auth, initialize_app
 import json
 from itsdangerous import URLSafeSerializer, BadData
 from datetime import datetime, timedelta, timezone
+from functools import wraps
 
 CORS(
     collage.app,
@@ -70,6 +71,24 @@ initialize_app(creds, { "storageBucket": "collage-849c3.appspot.com" })
 #         # in case non valid jwt token or when it doesn't exist or expired
 #         return response
 
+def firebase_jwt_required(f):
+    @wraps(f)
+    def wrapper(*args, **kwargs):
+        auth_header = request.headers.get('Authorization')
+        if not auth_header or 'Bearer ' not in auth_header:
+            return jsonify({'error': 'Missing authorization token'}), 401
+            
+        id_token = auth_header.split('Bearer ')[1]
+        
+        try:
+            decoded_token = auth.verify_id_token(id_token)
+            request.user = decoded_token
+            return f(*args, **kwargs)
+        except auth.ExpiredIdTokenError:
+            return jsonify({'error': 'Token expired'}), 401
+        except auth.InvalidIdTokenError:
+            return jsonify({'error': 'Invalid token'}), 401
+    return wrapper
 
 @collage.app.route('/api/', methods=['GET'])
 def home():
@@ -83,7 +102,6 @@ def login():
     if not auth_header or not auth_header.startswith('Bearer '):
         return jsonify({"error": "Unauthorized, no Auth"}), 401
     id_token = auth_header.split('Bearer ')[1]
-    print("jwt token is ", id_token)
     user_info = auth.verify_id_token(id_token)
     user_email = user_info['email'].lower()
 
@@ -136,10 +154,14 @@ def login():
                     "access": jwt_token
                 })
                 set_access_cookies(response, jwt_token)
+                custom_claims = {
+                    "db_id": new_id
+                }
+                auth.set_custom_user_claims(user_info['uid'], custom_claims)
                 return response, 200
 
             user_id = result['user_id']
-
+            
             # Alex made a mistake, keep this query here to reupdate everyone's profile picture information
             if not result['profile_img_url'] or result['profile_img_url'].startswith("https://media.licdn.com"):
                 fix_query = """
@@ -159,7 +181,6 @@ def login():
                     "email": user_info['email']
                 }
             )  # create jwt token
-            print(user_id)
             # change the response to whatever is needed for other frontend operations
             response = jsonify({
                 "status": "success",
@@ -167,13 +188,10 @@ def login():
                 # "access": jwt_token
             })
             set_access_cookies(response, jwt_token)
-            response.set_cookie(
-                "access_token_cookie",
-                value=jwt_token,
-                httponly=True,
-                samesite="Lax",
-                secure=False
-            )
+            custom_claims = {
+                "db_id": user_id
+            }
+            auth.set_custom_user_claims(user_info['uid'], custom_claims)
             return response, 200
         # If email is not allowed
         return jsonify({"status": "failed"}), 400
@@ -247,8 +265,8 @@ def logout():
     return response, 200
 
 
-@collage.app.route('/api/filters/', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/filters', methods=['POST'])
+@firebase_jwt_required
 def get_filters():
     # verify_user()
     connection = collage.model.get_db()  # open db

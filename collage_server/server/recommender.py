@@ -5,6 +5,7 @@ from flask_jwt_extended import jwt_required, get_jwt
 from firebase_admin import storage
 from sklearn.feature_extraction.text import TfidfVectorizer
 from collage_server.server.pdf_parser import extract_text_from_pdf
+from collage_server.server.main import firebase_jwt_required
 
 
 def extract_keywords_from_resume(file_path):
@@ -40,11 +41,11 @@ def extract_keywords_from_resume(file_path):
     return keywords
 
 
-def update_user_keywords():
+def update_user_keywords(user_info: dict):
     connection = collage.model.get_db()
-    jwt_data = get_jwt()
+    jwt_data = user_info
     uid = jwt_data.get("uid")
-    user_id = jwt_data.get("user_id")
+    user_id = jwt_data.get("db_id")
     if not uid:
         return jsonify({"error": "UID not found"}), 400
 
@@ -101,8 +102,8 @@ def calculate_similarity(user_keywords, course_keywords):
         return 0
 
 
-@collage.app.route('/api/search/', methods=['POST'])
-@jwt_required()
+@collage.app.route('/api/search', methods=['POST'])
+@firebase_jwt_required
 def search_with_filters():
     connection = collage.model.get_db()  # Open DB
     data = flask.request.get_json()
@@ -168,13 +169,14 @@ def search_with_filters():
     """
 
     final_agg = []
+# {'name': 'Hun Jin Choi', 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocI0Vj7uJc0ykTHY0f1ZODM6rRITXvDyvUtE8dMV81uVti0z0A=s96-c', 'iss': 'https://securetoken.google.com/collage-849c3', 'aud': 'collage-849c3', 'auth_time': 1738365287, 'user_id': '7afK3hF83LeK0kWIP2dNn27S0YF3', 'sub': '7afK3hF83LeK0kWIP2dNn27S0YF3', 'iat': 1738365287, 'exp': 1738368887, 'email': 'leohchoi@umich.edu', 'email_verified': True, 'firebase': {'identities': {'google.com': ['117416155628625319825'], 'email': ['leohchoi@umich.edu']}, 'sign_in_provider': 'google.com'}, 'uid': '7afK3hF83LeK0kWIP2dNn27S0YF3'}
 
     with connection.cursor(dictionary=True) as cursor:
         cursor.execute(query)
         results = cursor.fetchall()
 
         with connection.cursor(dictionary=True) as cursor:
-            user_keywords = update_user_keywords()
+            user_keywords = update_user_keywords(request.user)
             if (user_keywords != ""):
                 user_keywords = user_keywords.split(',')
 
