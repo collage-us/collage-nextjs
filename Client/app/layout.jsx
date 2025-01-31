@@ -28,12 +28,12 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <MantineProvider withGlobalStyles withNormalizeCSS>
-          {/* <GoogleOAuthProvider clientId="302505148937-crgfo4fb3b9r8aboosgdn50tg1ordufc.apps.googleusercontent.com">
+          <GoogleOAuthProvider clientId="302505148937-crgfo4fb3b9r8aboosgdn50tg1ordufc.apps.googleusercontent.com">
             {children}
-          </GoogleOAuthProvider> */}
-          <Providers>
+          </GoogleOAuthProvider>
+          {/* <Providers>
             {children}
-          </Providers>
+          </Providers> */}
         </MantineProvider>
       </body>
     </html>
