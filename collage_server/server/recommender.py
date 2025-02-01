@@ -43,9 +43,8 @@ def extract_keywords_from_resume(file_path):
 
 def update_user_keywords(user_info: dict):
     connection = collage.model.get_db()
-    jwt_data = user_info
-    uid = jwt_data.get("uid")
-    user_id = jwt_data.get("db_id")
+    uid = user_info.get("uid")
+    user_id = user_info.get("db_user_id")
     if not uid:
         return jsonify({"error": "UID not found"}), 400
 

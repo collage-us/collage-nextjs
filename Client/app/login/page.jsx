@@ -41,7 +41,7 @@ const Login = () => {
       // Request Google login
       const response = await axios.post(
         "/api/login",
-        { work: "wow" }, // fix this
+        {},
         {
           headers: {
             "Content-Type": "application/json",

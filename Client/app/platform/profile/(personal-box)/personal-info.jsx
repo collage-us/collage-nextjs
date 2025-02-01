@@ -9,6 +9,7 @@ import { IconUpload, IconX } from "@tabler/icons-react";
 import EditProfilePopup from "./edit-profile-popup";
 import CameraPopover from "./camera-popover";
 import { majors } from "../../../data/majors";
+import { auth } from "@/components/firebase-client";
 
 const Personal = ({ loggedIn, userId }) => {
   const [isPopupVisible, setPopupVisible] = useState(false);
@@ -74,6 +75,26 @@ const Personal = ({ loggedIn, userId }) => {
   const handleImageUpload = (files) => {
     console.log("Replace with image upload API");
     setOpened(false);
+  };
+
+  const logout = async () => {
+    try {
+      const idToken = await user.getIdToken();
+      await auth.signOut();
+      const response = await axios.post(
+        "/api/logout",
+        {},
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${idToken}`,
+          }
+        }
+      );
+      navigate("/");
+    } catch (error) {
+      console.error("Eror on Sign out:", error);
+    }
   };
 
   return (

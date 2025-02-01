@@ -10,6 +10,7 @@ import json
 from itsdangerous import URLSafeSerializer, BadData
 from datetime import datetime, timedelta, timezone
 from functools import wraps
+from collage_server.firebase import auth
 
 CORS(
     collage.app,
@@ -34,42 +35,10 @@ jwt = JWTManager(collage.app)
 
 load_dotenv()  # Load the environment variables from the .env file
 
-# GOOGLE_CLIENT_ID = os.environ['GOOGLE_CLIENT_ID']
-# GOOGLE_SECRET_KEY = os.environ['GOOGLE_SECRET_KEY']
+# creds = credentials.Certificate(json.loads(os.environ['FIREBASE_CONFIG']))
 
-# initialize_app(
-#     credentials.Certificate(json.loads(os.environ['FIREBASE_CONFIG'])),
-#     {
-#         "storageBucket": "collage-849c3.appspot.com"
-#     }
-# )
+# initialize_app(creds, { "storageBucket": "collage-849c3.appspot.com" })
 
-creds = credentials.Certificate(json.loads(os.environ['FIREBASE_CONFIG']))
-
-initialize_app(creds, { "storageBucket": "collage-849c3.appspot.com" })
-
-# For refreshing our tokens
-# @collage.app.after_request
-# def refresh_expiring_jwts(response):
-#     try:
-#       token = get_jwt()
-#       exp_timestamp = token["exp"]
-#       now = datetime.now(timezone.utc)
-#       target_timestamp = datetime.timestamp(now + timedelta(minutes=15))
-#       if target_timestamp > exp_timestamp:
-#           jwt_token = create_access_token(
-#               identity=token["sub"],
-#               additional_claims={
-#                   "user_id": token["user_id"],
-#                   "uid": token["uid"],
-#                   "email": token["email"]
-#               }
-#           )
-#           set_access_cookies(response, jwt_token)
-#       return response
-#     except (RuntimeError, KeyError):
-#         # in case non valid jwt token or when it doesn't exist or expired
-#         return response
 
 def firebase_jwt_required(f):
     @wraps(f)
@@ -95,9 +64,8 @@ def home():
     return jsonify(working=True), 200
 
 
-@collage.app.route('/api/login', methods=['POST'])
+@collage.app.route('/api/login', methods=['POST']) # done
 def login():
-    # id_token = request.json.get("idToken")
     auth_header = request.headers.get('Authorization')
     if not auth_header or not auth_header.startswith('Bearer '):
         return jsonify({"error": "Unauthorized, no Auth"}), 401
@@ -155,7 +123,7 @@ def login():
                 })
                 set_access_cookies(response, jwt_token)
                 custom_claims = {
-                    "db_id": new_id
+                    "db_user_id": new_id
                 }
                 auth.set_custom_user_claims(user_info['uid'], custom_claims)
                 return response, 200
@@ -189,7 +157,7 @@ def login():
             })
             set_access_cookies(response, jwt_token)
             custom_claims = {
-                "db_id": user_id
+                "db_user_id": user_id
             }
             auth.set_custom_user_claims(user_info['uid'], custom_claims)
             return response, 200
@@ -197,15 +165,15 @@ def login():
         return jsonify({"status": "failed"}), 400
 
 
-@collage.app.route('/api/signup/', methods=['POST'])
-@jwt_required()
+@collage.app.route('/api/signup', methods=['POST']) # done
+@firebase_jwt_required
 def signup():
     """
         Users will be redirected here after a successful login if the login endpoint
         includes an 'unregistered' flag in the response.
     """
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     data = flask.request.get_json()
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -229,43 +197,38 @@ def signup():
     return response, 200
 
 
-@collage.app.route('/api/current-user/', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/current-user', methods=['GET']) # done
+@firebase_jwt_required
 def current_user():
-    jwt_data = get_jwt()
-    email = jwt_data['email']
-    uid = jwt_data['uid']
+    user_info = request.user
+    email = user_info['email']
+    uid = user_info['uid'] # which uid is this? user_id, db_user_id, or uid?
     return jsonify({'current_user': email.split('@')[0], 'uid': uid}), 200
 
 
-@collage.app.route('/api/current-user-id/', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/current-user-id', methods=['GET']) # done
+@firebase_jwt_required
 def current_user_id():
-    jwt_data = get_jwt()
-    user_id = jwt_data.get("user_id")
+    user_info = request.user
+    user_id = user_info.get("db_user_id")
     connection = collage.model.get_db()
     if not user_id:
         return jsonify({"error": "User ID not found in token"}), 400
     return jsonify({"user_id": user_id}), 200
 
 
-@collage.app.route('/api/logout/', methods=['POST'])
-@jwt_required()
+@collage.app.route('/api/logout', methods=['POST']) # done
+@firebase_jwt_required
 def logout():
     # verify_user()
-    flask.session['registered'] = False
-    flask.session['current_user'] = None
-    flask.session['user_id'] = None
-    flask.session['uid'] = None
-    response = jsonify({"message": "logout successful", "registered": False})
-    unset_jwt_cookies(response)
-    # Demonstration how to get the cookie
-    # jwt_token = flask.request.cookies.get('access_token')
-    # current_user = get_jwt_identity()
-    return response, 200
+    try:
+      auth.revoke_refresh_tokens(request.user["sub"])
+      return jsonify({"status": "success", "registered": False, "message": "logout successful"}), 200
+    except Exception as e:
+        return jsonify({"error signing out": str(e)}), 401
 
 
-@collage.app.route('/api/filters', methods=['POST'])
+@collage.app.route('/api/filters', methods=['POST']) # done
 @firebase_jwt_required
 def get_filters():
     # verify_user()
@@ -288,11 +251,11 @@ def get_filters():
     return jsonify(response), 200
 
 
-@collage.app.route('/api/individual-course/<int:course_id>', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/individual-course/<int:course_id>', methods=['GET']) # done
+@firebase_jwt_required
 def get_individual_course(course_id):
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -318,11 +281,11 @@ def get_individual_course(course_id):
     return jsonify(results), 200
 
 
-@collage.app.route('/api/rate', methods=['POST'])
-@jwt_required()
+@collage.app.route('/api/rate', methods=['POST']) # done
+@firebase_jwt_required
 def update_rating():
-    jwt_data = get_jwt()
-    email = jwt_data['email']
+    user_info = request.user
+    email = user_info['email']
     data = request.get_json()
 
     connection = collage.model.get_db()
@@ -362,8 +325,8 @@ def update_rating():
     return jsonify(success=True), 200
 
 
-@collage.app.route('/api/update-courses/', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/update-courses', methods=['GET']) # done
+@firebase_jwt_required
 def updatecourse():
     updates = [{'icon_url': 'comms', 'subjects': ['AERO', 'ALA', 'WRITING', 'URP', 'POLSCI', 'UC', 'RCCWLIT', 'COMM', 'MILSCI', 'COMPFOR', 'LSWA', 'COMPlIT', 'EEB', 'INTLSTD', 'EHS', 'ELI']},
                {'icon_url': 'cs', 'subjects': [
@@ -402,8 +365,8 @@ def updatecourse():
     return jsonify(status='success'), 200
 
 
-@collage.app.route('/api/courses/', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/courses', methods=['GET']) # done
+@firebase_jwt_required
 def getcourse():
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -414,12 +377,12 @@ def getcourse():
     return jsonify(query_results=results), 200
 
 
-@collage.app.route('/api/student', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/student', methods=['GET']) # done
+@firebase_jwt_required
 def get_user_stats():
     # verify_user()
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
 
     connection = collage.model.get_db()
     cursor = connection.cursor(dictionary=True)
@@ -492,12 +455,11 @@ def get_user_stats():
     return jsonify(response)
 
 
-@collage.app.route('/api/get-prof-pic', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/get-prof-pic', methods=['GET']) # done
+@firebase_jwt_required
 def get_prof_pic():
-    jwt_data = get_jwt()
-
-    user_id = jwt_data.get("user_id")
+    user_info = request.user
+    user_id = user_info['db_user_id']
 
     connection = collage.model.get_db()
     cursor = connection.cursor(dictionary=True)
@@ -514,11 +476,11 @@ def get_prof_pic():
     return jsonify(info)
 
 
-@collage.app.route('/api/view-profile', methods=['POST'])
-@jwt_required()
+@collage.app.route('/api/view-profile', methods=['POST']) # done
+@firebase_jwt_required
 def view_profile():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     viewed_id = request.get_json()['viewed_id']
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
