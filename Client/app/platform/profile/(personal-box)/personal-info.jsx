@@ -1,6 +1,5 @@
 'use client'
-// This auth MUST BE IMPORTED
-import { auth } from "@/components/firebase-client"
+import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import "./personal-info.css";
@@ -32,6 +31,7 @@ const Personal = ({ loggedIn, userId }) => {
   const [imageFileName, setImageFileName] = useState("");
   const [imageFile, setImageFile] = useState();
   const [opened, setOpened] = useState(false);
+  const { user } = useAuth();
 
   useEffect(() => {
     // GET USER INFORMATION USING USERID

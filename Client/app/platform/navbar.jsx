@@ -1,6 +1,5 @@
 'use client'
-// This auth MUST BE IMPORTED
-import { auth } from "@/components/firebase-client"
+import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
@@ -43,33 +42,27 @@ export default function navbar() {
   const [fetchedFilters, setFetchedFilters] = useState([]);
   // const [profImg, setProfImg] = useState("");
   const profImg = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1R945WJ8P9hrDKd9WcXf0wmYbj4LodxpiwQ&s";
+  const { user } = useAuth();
 
   const fetchFilters = async () => {
-    try {
-      const auth = getAuth();
-      onAuthStateChanged(auth, async (user) => {
-        if (user) {
-          try {
-            const response = await axios.post(
-              "/api/filters",
-              {
-                "Filter": "Filtering"
-              },
-              {
-                headers: {
-                  "Content-Type": "application/json",
-                  "Authorization": `Bearer ${user.accessToken}`,
-                },
-              }
-            );
-            setFetchedFilters(response.data);
-          } catch (error) {
-            console.error("Error fetching filters:", error);
+    if (user) {
+      try {
+        const response = await axios.post(
+          "/api/filters",
+          {
+            "Filter": "Filtering"
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${user.accessToken}`,
+            },
           }
-        }
-      })
-    } catch (error) {
-      console.error("Error during filters onAuthStateChanged:", error);
+        );
+        setFetchedFilters(response.data);
+      } catch (error) {
+        console.error("Error fetching filters:", error);
+      }
     }
   };
 
@@ -109,7 +102,7 @@ export default function navbar() {
 
   useEffect(() => {
     fetchFilters();
-  }, []);
+  }, [user]);
 
   return (
     <div className='main-grid'>

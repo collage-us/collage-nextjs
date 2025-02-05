@@ -1,3 +1,6 @@
+// This auth MUST BE IMPORTED
+// import { auth } from "@/components/firebase-client"
+import { AuthProvider } from "@/components/auth-provider";
 import { Geist, Geist_Mono } from "next/font/google";
 import { MantineProvider } from "@mantine/core";
 import { GoogleOAuthProvider } from "@react-oauth/google";
@@ -25,11 +28,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <MantineProvider withGlobalStyles withNormalizeCSS>
-          <GoogleOAuthProvider clientId="302505148937-crgfo4fb3b9r8aboosgdn50tg1ordufc.apps.googleusercontent.com">
-            {children}
-          </GoogleOAuthProvider>
-        </MantineProvider>
+        <AuthProvider>
+          <MantineProvider withGlobalStyles withNormalizeCSS>
+            <GoogleOAuthProvider clientId="302505148937-crgfo4fb3b9r8aboosgdn50tg1ordufc.apps.googleusercontent.com">
+              {children}
+            </GoogleOAuthProvider>
+          </MantineProvider>
+        </AuthProvider>
       </body>
     </html>
   );

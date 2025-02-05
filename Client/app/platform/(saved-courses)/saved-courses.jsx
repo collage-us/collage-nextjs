@@ -1,6 +1,5 @@
 'use client'
-// This auth MUST BE IMPORTED
-import { auth } from "@/components/firebase-client"
+import { useAuth } from "@/components/auth-provider";
 import { Image, Button, Rating, ActionIcon } from "@mantine/core";
 import { IconBookmarkFilled } from "@tabler/icons-react";
 import React, { useState, useEffect } from "react";
@@ -26,6 +25,7 @@ const stars = (numStars) => {
 const SavedCourses = ({ loggedIn, userId }) => {
   const [courses, setCourses] = useState([]);
   const [collection, setCollection] = useState("Current");
+  const { user } = useAuth();
 
   useEffect(() => {
     //Use userId

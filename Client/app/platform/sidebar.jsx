@@ -1,5 +1,4 @@
-// This auth MUST BE IMPORTED
-import { auth } from "@/components/firebase-client"
+import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import { IconCalendarWeekFilled } from "@tabler/icons-react";
@@ -7,6 +6,7 @@ import "./sidebar.css";
 import axios from "axios";
 
 const Sidebar = () => {
+  const { user } = useAuth();
   const [data, setData] = useState({
     prof_pic: "",
     full_name: "",
