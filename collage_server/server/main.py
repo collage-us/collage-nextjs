@@ -35,10 +35,6 @@ jwt = JWTManager(collage.app)
 
 load_dotenv()  # Load the environment variables from the .env file
 
-# creds = credentials.Certificate(json.loads(os.environ['FIREBASE_CONFIG']))
-
-# initialize_app(creds, { "storageBucket": "collage-849c3.appspot.com" })
-
 
 def firebase_jwt_required(f):
     @wraps(f)

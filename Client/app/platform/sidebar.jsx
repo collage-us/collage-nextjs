@@ -1,3 +1,5 @@
+// This auth MUST BE IMPORTED
+import { auth } from "@/components/firebase-client"
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import { IconCalendarWeekFilled } from "@tabler/icons-react";

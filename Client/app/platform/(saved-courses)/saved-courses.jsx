@@ -1,5 +1,6 @@
 'use client'
-
+// This auth MUST BE IMPORTED
+import { auth } from "@/components/firebase-client"
 import { Image, Button, Rating, ActionIcon } from "@mantine/core";
 import { IconBookmarkFilled } from "@tabler/icons-react";
 import React, { useState, useEffect } from "react";

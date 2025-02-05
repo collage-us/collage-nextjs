@@ -1,4 +1,6 @@
 'use client'
+// This auth MUST BE IMPORTED
+import { auth } from "@/components/firebase-client"
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
@@ -20,12 +22,9 @@ import {
     IconChevronUp,
     IconAdjustmentsHorizontal,
   } from "@tabler/icons-react";
-import Cookies from "js-cookie";
 import axios from "axios";
-import Sidebar from "./sidebar";
 import "./navbar.css";
-import Router from 'next/router';
-import { auth, provider } from "@/components/firebase-client";
+import { getAuth, onAuthStateChanged } from "firebase/auth";
 
 
 export default function navbar() {
@@ -44,59 +43,65 @@ export default function navbar() {
   const [fetchedFilters, setFetchedFilters] = useState([]);
   // const [profImg, setProfImg] = useState("");
   const profImg = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1R945WJ8P9hrDKd9WcXf0wmYbj4LodxpiwQ&s";
-  const router = useRouter();
-
-  // function checkCookie() {
-  //   var myCookie = Cookies.get("access_token");
-  //   if (myCookie == null) {
-  //     router.push("/");
-  //   }
-  // }
 
   const fetchFilters = async () => {
     try {
-      const idToken = await auth.currentUser.getIdToken()
-      const response = await axios.post(
-        "/api/filters",
-        {
-          "Filter": "Filtering"
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${idToken}`,
-          },
+      const auth = getAuth();
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          try {
+            const response = await axios.post(
+              "/api/filters",
+              {
+                "Filter": "Filtering"
+              },
+              {
+                headers: {
+                  "Content-Type": "application/json",
+                  "Authorization": `Bearer ${user.accessToken}`,
+                },
+              }
+            );
+            setFetchedFilters(response.data);
+          } catch (error) {
+            console.error("Error fetching filters:", error);
+          }
         }
-      );
-      setFetchedFilters(response.data);
+      })
     } catch (error) {
-      console.error("Error fetching filters:", error);
+      console.error("Error during filters onAuthStateChanged:", error);
     }
   };
 
   const handleSearch = async () => {
     try {
-      const idToken = await auth.currentUser.getIdToken()
-      const response = await axios.post(
-        "/api/search",
-        {
-          search_string: search,
-          filters: filters,
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${idToken}`,
-          },
+      const auth = getAuth();
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          try {
+            const response = await axios.post(
+              "/api/search",
+              {
+                search_string: search,
+                filters: filters,
+              },
+              {
+                headers: {
+                  "Content-Type": "application/json",
+                  "Authorization": `Bearer ${user.accessToken}`,
+                },
+              }
+            );
+            setCurrData(response.data.results);
+          } catch (error) {
+            console.error("Error fetching search results:", error);
+          }
         }
-      );
-      setCurrData(response.data.results);
+      })
     } catch (error) {
-      console.error("Error fetching search results:", error);
+      console.error("Error fetching search onAuthStateChanged:", error);
     }
   };
-
-  // checkCookie();
 
   useEffect(() => {
     handleSearch();
@@ -105,21 +110,6 @@ export default function navbar() {
   useEffect(() => {
     fetchFilters();
   }, []);
-
-  // useEffect(() => {
-  //   if (currPage === "Explore") {
-  //     axios
-  //       .get(`/api/get-prof-pic`, {
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //           Authorization: `Bearer ${Cookies.get("access_token")}`,
-  //         },
-  //         withCredentials: true,
-  //       })
-  //       .then((response) => setProfImg(response.data["profile_img_url"]))
-  //       .catch((err) => console.error(err));
-  //   }
-  // }, []);
 
   return (
     <div className='main-grid'>

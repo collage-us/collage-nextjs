@@ -1,39 +1,19 @@
 'use client'
-
+import { auth, provider } from "@/components/firebase-client";
 import React, { useState } from "react";
 import { useRouter } from 'next/navigation';
 import { Image, Title, Dialog, Text, TextInput, Button } from "@mantine/core";
 import "../auth-flow.css";
-import { initializeApp } from "firebase/app";
-import { getIdToken, signInWithPopup } from "firebase/auth";
+import { getAuth, getIdToken, signInWithPopup } from "firebase/auth";
 import axios from "axios";
-import { auth, provider } from "@/components/firebase-client";
 
-// const firebaseConfig = {
-//   apiKey: "AIzaSyDc5B7m__Z77iTyQYmb9cXxrn7Bo3a9C18",
-//   authDomain: "collage-849c3.firebaseapp.com",
-//   projectId: "collage-849c3",
-//   storageBucket: "collage-849c3.appspot.com",
-//   messagingSenderId: "302505148937",
-//   appId: "1:302505148937:web:05f9caf3eb3bf860ac2ed8",
-//   measurementId: "G-FZFTH0MVNY",
-// };
-
-// const app = initializeApp(firebaseConfig);
-// const auth = getAuth(app);
-
-// const signInWithGoogle = async () => {
-//   const provider = new GoogleAuthProvider();
-//   const result = await signInWithPopup(auth, provider);
-//   return result.user; // Contains user information
-// };
 
 const Login = () => {
   const [invalidLogin, setInvalidLogin] = useState(false);
   const router = useRouter();
   const handleLogin = async () => {
     try {
-      // const provider = new GoogleAuthProvider();
+      const auth = getAuth()
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
       // This is Firebase's JWT token
@@ -52,6 +32,7 @@ const Login = () => {
       if (response.status == 200) {
         getIdToken(user, true);
         const data = response.data;
+        console.log(data)
         // If user has an account or not
         if (data.status === "unregistered") {
           router.push("/signup");

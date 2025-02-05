@@ -1,5 +1,6 @@
 'use client'
-
+// This auth MUST BE IMPORTED
+import { auth } from "@/components/firebase-client"
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import "./personal-info.css";
