@@ -29,8 +29,8 @@ const SavedCourses = ({ loggedIn, userId }) => {
 
   useEffect(() => {
     //Use userId
-    console.log(collection);
-    axios
+    if (user) {
+      axios
       .post("/api/get-saved-courses", {
         data: { 
           user_id: userId,
@@ -38,6 +38,7 @@ const SavedCourses = ({ loggedIn, userId }) => {
         },
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
         },
         // withCredentials: true,
       })
@@ -48,10 +49,12 @@ const SavedCourses = ({ loggedIn, userId }) => {
       .catch((err) => {
         console.error(err);
       });
+    }
   }, [collection]);
 
   const removeSave = (course_id) => {
-    axios
+    if (user) {
+      axios
       .delete("/api/delete-saved-course", {
         data: { 
           course_id: course_id,
@@ -59,6 +62,7 @@ const SavedCourses = ({ loggedIn, userId }) => {
         },
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
         },
         withCredentials: true,
       })
@@ -70,6 +74,7 @@ const SavedCourses = ({ loggedIn, userId }) => {
       .catch((err) => {
         console.error(err);
       });
+    }
   };
 
   return (

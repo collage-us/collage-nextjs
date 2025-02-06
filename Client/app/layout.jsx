@@ -1,5 +1,3 @@
-// This auth MUST BE IMPORTED
-// import { auth } from "@/components/firebase-client"
 import { AuthProvider } from "@/components/auth-provider";
 import { Geist, Geist_Mono } from "next/font/google";
 import { MantineProvider } from "@mantine/core";

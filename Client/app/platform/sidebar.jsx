@@ -21,16 +21,18 @@ const Sidebar = () => {
   });
 
   useEffect(() => {
-    axios
+    if (user) {
+      axios
       .get(`/api/student`, {
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${Cookies.get("access_token")}`,
+          Authorization: `Bearer ${user.accessToken}`,
         },
         withCredentials: true,
       })
       .then((response) => setData(response.data))
       .catch((err) => console.error(err));
+    }
   }, []);
 
   function formatDate(dateString) {

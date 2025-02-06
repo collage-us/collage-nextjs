@@ -80,7 +80,6 @@ const Personal = ({ loggedIn, userId }) => {
 
   const logout = async () => {
     try {
-      const idToken = await user.getIdToken();
       await auth.signOut();
       const response = await axios.post(
         "/api/logout",
@@ -88,7 +87,7 @@ const Personal = ({ loggedIn, userId }) => {
         {
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${idToken}`,
+            "Authorization": `Bearer ${user.accessToken}`,
           }
         }
       );

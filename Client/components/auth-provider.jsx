@@ -1,4 +1,3 @@
-// components/auth-provider.jsx
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
