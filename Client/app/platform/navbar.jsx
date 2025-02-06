@@ -2,7 +2,7 @@
 import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { useRouter, usePathname } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { 
     Popover,
     Checkbox,
@@ -23,7 +23,6 @@ import {
   } from "@tabler/icons-react";
 import axios from "axios";
 import "./navbar.css";
-import { getAuth, onAuthStateChanged } from "firebase/auth";
 import Catalog from "./catalog"
 
 
@@ -68,75 +67,37 @@ export default function navbar() {
     }
   };
 
-  // const handleSearch = async () => {
-  //   try {
-  //     const auth = getAuth();
-  //     onAuthStateChanged(auth, async (user) => {
-  //       if (user) {
-  //         try {
-  //           const response = await axios.post(
-  //             "/api/search",
-  //             {
-  //               search_string: search,
-  //               filters: filters,
-  //             },
-  //             {
-  //               headers: {
-  //                 "Content-Type": "application/json",
-  //                 "Authorization": `Bearer ${user.accessToken}`,
-  //               },
-  //             }
-  //           );
-  //           setCurrData(response.data.results);
-  //           console.log(response.data.results);
-  //         } catch (error) {
-  //           console.error("Error fetching search results:", error);
-  //         }
-  //       }
-  //     })
-  //   } catch (error) {
-  //     console.error("Error fetching search onAuthStateChanged:", error);
-  //   }
-  // };
-
   const handleSearch = async () => {
-    console.log("really in");
-    if (!user) return; // If no user, don't even call the API
-    console.log("hello");
-  
-    try {
-      const response = await axios.post(
-        "/api/search",
-        {
-          search_string: search,
-          filters: filters,
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${user.accessToken}`,
+    if (user) {
+      try {
+        const response = await axios.post(
+          "/api/search",
+          {
+            search_string: search,
+            filters: filters,
           },
-        }
-      );
-      console.log("post response");
-      setCurrData(response.data.results); 
-    } catch (error) {
-      console.error("Error fetching search results:", error);
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${user.accessToken}`,
+            },
+          }
+        );
+        setCurrData(response.data.results); 
+      } catch (error) {
+        console.error("Error fetching search results:", error);
+      }
     }
   };
   
 
   useEffect(() => {
-    if (user) {
-      handleSearch();
-    }
+    handleSearch();
   }, [filters, user]);
 
   useEffect(() => {
     fetchFilters();
-    
   }, [user]);
-  console.log(currData);
 
   return (
     <div className='main-grid'>
@@ -438,7 +399,7 @@ export default function navbar() {
       <div className='mobile-footer'>
         <Link
           href = "/platform"
-          className={`nav-link ${(usePathname() === "/platform" || usePathname().startsWith("/platform/view-course")) ? "active explore" : ""}`}
+          className={`nav-link ${usePathname() === "/platform" ? "active explore" : ""}`}
         >
           Explore
         </Link>
