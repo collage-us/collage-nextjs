@@ -1,0 +1,306 @@
+/* Container that holds all tags in one line (wrapping if needed). */
+.course-tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px; /* space between tags */
+  }
+
+  /* BASIC (database) tags */
+  .tag-basic {
+    display: inline-block;
+    border-radius: var(--Numbers-tag-border-radius, 12px);
+    border: var(--Numbers-course-tag-border-width, 0.5px) solid var(--Colors-blue-purple, #A0C1FF);
+    background: var(--Colors-frosty-blue, #EFF4FF);
+    padding: 4px 8px;
+    font-size: 0.9rem;
+    margin: 2px 0;
+    white-space: nowrap; /* keeps tag text on a single line */
+  }
+
+  /* MANUAL (shared) tags */
+  .tag-manual {
+    display: inline-block;
+    border-radius: var(--Numbers-tag-border-radius, 12px);
+    border: var(--Numbers-course-tag-border-width, 0.5px) solid var(--Colors-coral, #FF7C7C);
+    background: var(--Colors-light-coral, #F7E2E2);
+    padding: 4px 8px;
+    font-size: 0.9rem;
+    margin: 2px 0;
+    white-space: nowrap;
+  }
+
+  /* The icon next to "Add tags" */
+  .addTagsIcon {
+    width: 20px;
+    height: 20px;
+    margin-left: 8px;
+    cursor: pointer;
+  }
+
+  /* The pop-up grid that lists all possible manual tags */
+  .all-manual-tags-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px; /* space between tags */
+  }
+
+  /* The "unselected" pre-defined tag in pop-up
+     (same style as 'basic' tags) */
+  .manual-tag-option {
+    display: inline-block;
+    border-radius: var(--Numbers-tag-border-radius, 12px);
+    border: var(--Numbers-course-tag-border-width, 0.5px) solid var(--Colors-blue-purple, #A0C1FF);
+    background: var(--Colors-frosty-blue, #EFF4FF);
+    color: black;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* The "selected" pop-up tag (highlighted) */
+  .manual-tag-option.selected {
+    border: var(--Numbers-course-tag-border-width, 0.5px) solid var(--Colors-dark-bluepurple, #424B5C);
+    background: var(--Colors-dark-bluepurple, #424B5C);
+    color: #fff;
+  }
+
+
+.course-tag {
+    width: 260px;
+    height: 250px;
+    border-radius: 12px;
+    border: 1px solid #000000;
+    overflow: auto;
+    cursor: pointer;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.course-tag::-webkit-scrollbar { display: none; }
+.course-tag::-webkit-scrollbar-button { display: none; }
+
+.course-tag:hover {
+
+    filter: brightness(0.95);
+    background-color: #f9f9f9;
+    box-shadow: 4px 4px 5px rgba(0, 0, 0, 0.15);
+    /*make it so that everything is darkened*/
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    /* min-height: 93px; */
+    background-color: lightblue;
+    font-family: "Proxima Nova", Arial, Helvetica, sans-serif;
+}
+
+.course-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.top-row {
+    display: flex;
+    align-items: flex-start;
+
+    margin-bottom: 5px;
+}
+
+.course-icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 20px;
+}
+
+.course-number {
+    margin: 0;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.course-name {
+    margin: 0;
+    /* font-size: 14px; */
+    font-weight: normal;
+    font-family: "Proxima Nova", Arial, Helvetica, sans-serif;
+    line-height: 1.2em; /* Adjust line spacing as needed */
+    height: calc(1.2em * 2); /* Exactly two lines */
+    overflow: hidden; /* Hide any overflow text */
+    text-overflow: ellipsis; /* Add ellipsis for overflow */
+    display: -webkit-box; /* Enable the line clamp feature */
+    -webkit-line-clamp: 2; /* Force exactly two lines */
+    -webkit-box-orient: vertical; /* Set the orientation for line clamping */
+    line-clamp: 2;
+}
+
+.tag-credits {
+    margin-left: auto;
+    padding: 5px 10px;
+    color: black;
+    border: 1px solid #000000;
+    font-size: 12px;
+    border-radius: 8px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.course-body {
+    padding: 10px;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+}
+
+.rating-text {
+    margin-left: 10px;
+    margin-right: 10px;
+    font-weight: 400;
+    font-size: 14px;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+}
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    margin-right: 15px;
+    height: 30px;
+}
+
+.match {
+    color: black;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    display: flex;
+    font-weight: 400;
+    font-size: 14px;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.match p {
+    color: #439b43;
+    font-weight: bold;
+    margin: 0;
+}
+
+.rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.rating-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0 0 0;
+}
+
+.rating-saved{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-right: 40px;
+}
+
+.star-text {
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 400;
+    color: #5b5b5b;
+    margin-left: 5px;
+}
+
+.course-tag-text {
+    margin-left: 10px;
+    margin-right: 10px;
+    font-weight: 400;
+    font-size: 14px;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+}
+
+
+.tags {
+    display: flex;
+    margin-top: 5px;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.tag {
+    background-color: #d7d7d7;
+    border-radius: 8px;
+    padding: 4px 10px;
+    align-items: flex-end;
+    align-content: flex-end;
+    /* font-size: 8px; */
+    border: 1px solid #000000;
+}
+
+/*
+"Why are there two tag styles that are the exact same?" -you
+"It's because I used a media query to take out tags for the course catalog for mobile view, but we want course tags to be visible for individual course pages, but the individual course page tags use the same style sheet as the course catalog course boxes, so I duplicated the tags here so that the tags still appear in mobile mode for the individual course pages." -alex
+*/
+.detailedTags {
+    display: flex;
+    margin-top: 5px;
+    flex-wrap: wrap;
+    gap: 5px;
+    overflow: hidden;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.detailedTag {
+    background-color: #d7d7d7;
+    border-radius: 8px;
+    padding: 4px 10px;
+    align-items: flex-end;
+    align-content: flex-end;
+    /* font-size: 8px; */
+    border: 1px solid #000000;
+}
+
+
+.show-more-btn {
+    margin-top: 10px;
+    padding: 4px 8px;
+    font-size: 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: #439b43;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+}
+
+.show-more-btn:hover {
+    background-color: #367a37;
+}
+
+@media screen and (max-width: 768px) {
+    .tags{
+        display: none;
+    }
+    .course-tag {
+        height: 150px;
+    }
+    .course-body {
+        padding: 10px 10px 0px 10px;
+    }
+    .header {
+        padding: 10px 10px 0px 10px;
+    }
+}

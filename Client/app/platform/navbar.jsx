@@ -24,6 +24,7 @@ import {
 import axios from "axios";
 import "./navbar.css";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
+import Catalog from "./catalog"
 
 
 export default function navbar() {
@@ -377,19 +378,19 @@ export default function navbar() {
               Explore
             </Link>
             <Link
-              href = "/network"
+              href = "/platform/network"
               className={`nav-link ${usePathname().startsWith("/platform/network") ? "active network" : ""}`}
             >
               Network
             </Link>
             <Link
-              href = "/messages"
+              href = "/platform/messages"
               className={`nav-link ${usePathname().startsWith("/platform/messages") ? "active messages" : ""}`}
             >
               Activity
             </Link>
             <Link
-              href = "my-profile"
+              href = "/platform/my-profile"
               className={`nav-link ${usePathname().startsWith("/platform/my-profile") ? "active profile" : ""}`}
             >
               My Profile
@@ -404,36 +405,30 @@ export default function navbar() {
       <div className='mobile-footer'>
         <Link
           href = "/platform"
-          className={`nav-link ${usePathname() === "/platform" ? "active explore" : ""}`}
+          className={`nav-link ${(usePathname() === "/platform" || usePathname().startsWith("/platform/view-course")) ? "active explore" : ""}`}
         >
           Explore
         </Link>
         <Link
-          href = "/network"
-          className={`nav-link ${usePathname() === "/network" ? "active network" : ""}`}
+          href = "/platform/network"
+          className={`nav-link ${usePathname().startsWith("/platform/network") ? "active network" : ""}`}
         >
           Network
         </Link>
         <Link
-          href = "/messages"
-          className={`nav-link ${usePathname() === "/messages" ? "active messages" : ""}`}
+          href = "/platform/messages"
+          className={`nav-link ${usePathname().startsWith("/platform/messages") ? "active messages" : ""}`}
         >
           Activity
         </Link>
         <Link
-          href = "my-profile"
-          className={`nav-link ${usePathname() === "/my-profile" ? "active profile" : ""}`}
+          href = "/platform/my-profile"
+          className={`nav-link ${usePathname().startsWith("/platform/my-profile") ? "active profile" : ""}`}
         >
           My Profile
         </Link>
       </div>
+      {usePathname() === "/platform" && <Catalog data={data}/>}
     </div>
-    // <>
-    //   {width >= 768 && (
-    //     <div className='left-col'>
-    //       <Sidebar />
-    //     </div>
-    //   )}
-    // </>
   )
 }

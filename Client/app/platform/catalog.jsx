@@ -1,14 +1,8 @@
 import React, { useState, lazy, useEffect } from "react";
 import { Title } from "@mantine/core";
-const CourseTag = lazy(() => import("./CourseTag"));
-const IndividualCourse = lazy(() => import("../Class/IndividualCourse"));
-import useWindowSize from "../WindowSize";
+const CourseTag = lazy(() => import("./course-tag"));
 
-const Catalog = ({ currData, refetch, handleExploreMore }) => {
-  const [course, setCourse] = useState(false);
-  const [courseId, setCourseId] = useState("econ101"); // just set course data and pass it
-  const [percentMatch, setPercentMatch] = useState(0);
-
+const Catalog = ({ currData }) => {
   // Pagination state
   const [displayedCourses, setDisplayedCourses] = useState([]);
   const [hasMore, setHasMore] = useState(true);
@@ -45,44 +39,20 @@ const Catalog = ({ currData, refetch, handleExploreMore }) => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [currData, hasMore]);
-
-  const handleBack = () => {
-    setCourse(false);
-  };
   
   return (
-    <>
-      {!course && (
-        <>
-          <div className='right-col'>
-            <div className='wrapper-grid'>
-              {currData.length < 1 && <Title>No Results Found</Title>}
-              {displayedCourses.map((data) => (
-                <CourseTag
-                  id={data.course_id}
-                  key={data.course_id}
-                  data={data}
-                  onClick={() => {
-                    setCourse(true);
-                    setCourseId(data.course_id);
-                    setPercentMatch(data.percent_match);
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </>
-      )}
-      {course && (
-        <IndividualCourse
-          courseId={courseId}
-          handleBack={handleBack}
-          refetch={refetch}
-          handleExploreMore={handleExploreMore}
-          percentMatch={percentMatch}
+    <div className='right-col'>
+    <div className='wrapper-grid'>
+        {currData.length < 1 && <Title>No Results Found</Title>}
+        {displayedCourses.map((data) => (
+        <CourseTag
+            id={data.course_id}
+            key={data.course_id}
+            data={data}
         />
-      )}
-    </>
+        ))}
+    </div>
+    </div>
   );
 };
 

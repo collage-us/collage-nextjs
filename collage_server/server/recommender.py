@@ -124,10 +124,8 @@ def search_with_filters():
             filter_credit_conditions.append(f"credit_hours = {credit_hour}")
 
     # Combine filter conditions
-    class_clause = f"({' OR '.join(filter_class_conditions)
-                       })" if filter_class_conditions else ""
-    credit_clause = f"({' OR '.join(filter_credit_conditions)
-                        })" if filter_credit_conditions else ""
+    class_clause = f"({' OR '.join(filter_class_conditions)})" if filter_class_conditions else ""
+    credit_clause = f"({' OR '.join(filter_credit_conditions)})" if filter_credit_conditions else ""
 
     # Add search_string condition
     search_conditions = []
@@ -140,8 +138,7 @@ def search_with_filters():
             search_conditions.append(
                 f"LOWER(c.tag_{i}) LIKE '%{search_string}%'")
 
-    search_clause = f"({' OR '.join(search_conditions)
-                        })" if search_conditions else ""
+    search_clause = f"({' OR '.join(search_conditions)})" if search_conditions else ""
 
     # Combine all conditions
     where_conditions = []
@@ -152,8 +149,7 @@ def search_with_filters():
     if search_clause:
         where_conditions.append(search_clause)
 
-    where_clause = f"WHERE {' AND '.join(
-        where_conditions)}" if where_conditions else ""
+    where_clause = f"WHERE {' AND '.join(where_conditions)}" if where_conditions else ""
 
     # Query to retrieve course details along with the count of users who saved each course
     query = f"""

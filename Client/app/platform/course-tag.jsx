@@ -1,20 +1,20 @@
 import React, { useState } from "react";
-import "../CSS/CourseTag.css";
+import "./course-tag.css";
 import starFilled from "../Icons/starFilled.svg";
 import starEmpty from "../Icons/starEmpty.svg";
 import tinycolor from "tinycolor2";
+import { redirect } from "next/navigation";
 
-function CourseTag({ data, onClick }) {
-  const [tags, setTags] = useState(data.tags);
+function CourseTag({ data }) {
   // Calculate total length of characters in tags
   let totalLength = 0;
-  tags.forEach((tag) => {
+  data.tags.forEach((tag) => {
     totalLength += tag.length;
   });
 
   // Remove tags until total length is under 200
   while (totalLength > 70) {
-    const removedTag = tags.pop(); // Remove last tag
+    const removedTag = data.tags.pop(); // Remove last tag
     totalLength -= removedTag.length; // Update total length
   }
 
@@ -43,7 +43,7 @@ function CourseTag({ data, onClick }) {
   };
 
   return (
-    <div className='course-tag' onClick={onClick}>
+    <div className='course-tag' onClick={() => redirect("/platform/view-course/" + data.course_code)}>
       <div className='header' style={{ backgroundColor: data.header_color }}>
         <img
           src={data.icon_url}
@@ -112,7 +112,7 @@ function CourseTag({ data, onClick }) {
         {/* <span className='course-tag-text'>Course tags</span> */}
 
         <div className='tags'>
-          {tags.map((tag, index) => (
+          {data.tags.map((tag, index) => (
             <span
               key={index}
               className='tag'
