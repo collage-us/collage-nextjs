@@ -1,7 +1,9 @@
 'use client'
 
+import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
 import List from "../list";
+import axios from "axios";
 
 const fakeUserList = [
   {
@@ -78,9 +80,21 @@ const fakeUserList = [
 
 export default function ConnectionsPage() {
   const [followers, setFollowers] = useState([]);
+  const { user } = useAuth();
 
   useEffect(() => {
-    setFollowers(fakeUserList);
+    if (user) {
+      console.log(user);
+      axios
+      .get("/api/connections/", {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => setFollowers(response.data))
+      .catch((err) => console.error("Error fetching connections", err));
+    }
   }, []);
 
   const handleViewProfile = (followerId) => {

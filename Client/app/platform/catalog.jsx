@@ -1,15 +1,19 @@
+'use client'
+
 import React, { useState, lazy, useEffect } from "react";
 import { Title } from "@mantine/core";
 const CourseTag = lazy(() => import("./course-tag"));
+import Sidebar from "./sidebar";
 
 const Catalog = ({ currData }) => {
   // Pagination state
   const [displayedCourses, setDisplayedCourses] = useState([]);
   const [hasMore, setHasMore] = useState(true);
+  console.log(currData);
 
   useEffect(() => {
     // Initially load the first 28 courses
-    setDisplayedCourses(currData.slice(0, 28));
+    setDisplayedCourses(currData?.slice(0, 28));
   }, [currData]);
 
   useEffect(() => {
@@ -27,7 +31,7 @@ const Catalog = ({ currData }) => {
       if (scrollTop + clientHeight >= scrollHeight - 50) {
         // Load the next 28 courses
         setDisplayedCourses((prev) => {
-          const nextCourses = currData.slice(prev.length, prev.length + 28);
+          const nextCourses = currData?.slice(prev.length, prev.length + 28);
           if (nextCourses.length === 0) {
             setHasMore(false); // No more courses to load
           }
@@ -41,18 +45,23 @@ const Catalog = ({ currData }) => {
   }, [currData, hasMore]);
   
   return (
-    <div className='right-col'>
-    <div className='wrapper-grid'>
-        {currData.length < 1 && <Title>No Results Found</Title>}
-        {displayedCourses.map((data) => (
-        <CourseTag
-            id={data.course_id}
-            key={data.course_id}
-            data={data}
-        />
-        ))}
-    </div>
-    </div>
+    <>
+      <div className="left-col">
+        <Sidebar />
+      </div>
+      <div className='right-col'>
+        <div className='wrapper-grid'>
+            {currData?.length < 1 && <Title>No Results Found</Title>}
+            {displayedCourses?.map((data) => (
+            <CourseTag
+                id={data.course_id}
+                key={data.course_id}
+                data={data}
+            />
+            ))}
+        </div>
+      </div>
+    </>
   );
 };
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import SuggestedConnectionUserProfile from "../UserProfile/SuggestedConnectionUserProfile";
-import "../CSS/SuggestedConnections.css";
+import ConnectionProfile from "./connection-profile";
+import "./suggested-connections.css";
 import axios from "axios";
 
 const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
@@ -84,7 +84,7 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
 
       <div className="profile-grid">
         {topProfiles.map((profile) => (
-          <SuggestedConnectionUserProfile
+          <ConnectionProfile
             key={profile.id}
             profileImage={profile.profileImage}
             name={profile.name}
@@ -121,7 +121,7 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
             <h2>All Collagers</h2>
             <div className="profile-grid">
               {allProfiles.map((profile) => (
-                <SuggestedConnectionUserProfile
+                <ConnectionProfile
                   key={profile.id}
                   profileImage={profile.profileImage}
                   name={profile.name}

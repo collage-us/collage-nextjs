@@ -30,6 +30,7 @@ import Catalog from "./catalog"
 export default function navbar() {
   //pass in a state to navbar that reflects the page being selected
   //also pass in search query and filters to navbar
+  const pathname = usePathname();
   const searchIcon = <IconSearch style={{ width: rem(16), height: rem(16) }} />;
   const filterIcon = (
     <IconAdjustmentsHorizontal style={{ width: rem(16), height: rem(16) }} />
@@ -67,48 +68,80 @@ export default function navbar() {
     }
   };
 
+  // const handleSearch = async () => {
+  //   try {
+  //     const auth = getAuth();
+  //     onAuthStateChanged(auth, async (user) => {
+  //       if (user) {
+  //         try {
+  //           const response = await axios.post(
+  //             "/api/search",
+  //             {
+  //               search_string: search,
+  //               filters: filters,
+  //             },
+  //             {
+  //               headers: {
+  //                 "Content-Type": "application/json",
+  //                 "Authorization": `Bearer ${user.accessToken}`,
+  //               },
+  //             }
+  //           );
+  //           setCurrData(response.data.results);
+  //           console.log(response.data.results);
+  //         } catch (error) {
+  //           console.error("Error fetching search results:", error);
+  //         }
+  //       }
+  //     })
+  //   } catch (error) {
+  //     console.error("Error fetching search onAuthStateChanged:", error);
+  //   }
+  // };
+
   const handleSearch = async () => {
+    console.log("really in");
+    if (!user) return; // If no user, don't even call the API
+    console.log("hello");
+  
     try {
-      const auth = getAuth();
-      onAuthStateChanged(auth, async (user) => {
-        if (user) {
-          try {
-            const response = await axios.post(
-              "/api/search",
-              {
-                search_string: search,
-                filters: filters,
-              },
-              {
-                headers: {
-                  "Content-Type": "application/json",
-                  "Authorization": `Bearer ${user.accessToken}`,
-                },
-              }
-            );
-            setCurrData(response.data.results);
-          } catch (error) {
-            console.error("Error fetching search results:", error);
-          }
+      const response = await axios.post(
+        "/api/search",
+        {
+          search_string: search,
+          filters: filters,
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
         }
-      })
+      );
+      console.log("post response");
+      setCurrData(response.data.results); 
     } catch (error) {
-      console.error("Error fetching search onAuthStateChanged:", error);
+      console.error("Error fetching search results:", error);
     }
   };
+  
 
   useEffect(() => {
-    handleSearch();
-  }, [filters]);
+    if (user) {
+      handleSearch();
+    }
+  }, [filters, user]);
 
   useEffect(() => {
     fetchFilters();
+    
   }, [user]);
+  console.log(currData);
 
   return (
     <div className='main-grid'>
       <div className='sidebar'>
-        <Image src="./images/full-logo.png" className='collage-header' />
+        <Image src="/images/full-logo-white.png" className='collage-header' />
       </div>
       {/* -------------------------------------------- */}
       {/* MOBILE TOP-BAR: profile pic, search, filters */}
@@ -428,7 +461,7 @@ export default function navbar() {
           My Profile
         </Link>
       </div>
-      {usePathname() === "/platform" && <Catalog data={data}/>}
+      {pathname === "/platform" && <Catalog currData={currData}/>}
     </div>
   )
 }

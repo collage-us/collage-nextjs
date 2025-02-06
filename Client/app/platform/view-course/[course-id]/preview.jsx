@@ -1,16 +1,13 @@
-// Preview.jsx
+'use client'
+
 import React, { useState, useEffect } from "react";
 import { Button, Popover, Modal } from "@mantine/core";
-import { IconBookmark, IconStar, IconStarFilled } from "@tabler/icons-react";
-import Cookies from "js-cookie";
+import { IconBookmark, IconStar, IconStarFilled, IconCirclePlus } from "@tabler/icons-react";
 import axios from "axios";
-import "../CSS/Search.css";
-import "../CSS/ClassPreview.css";
-import "../CSS/CourseTag.css";
-import icon from "../images/plus.png";
+import "../../search.css";
+import "./class-preview.css";
+import "../../course-tag.css";
 import MUIRating from '@mui/material/Rating';
-import starFilled from "../Icons/starFilled.svg";
-import starEmpty from "../Icons/starEmpty.svg";
 
 const ALL_MANUAL_TAGS = [
   "Seasonal",
@@ -451,9 +448,9 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
                         .map((_, index) => (
                           <span key={index} className='star'>
                             {index < courseData.rating ? (
-                              <img className='star' src={starFilled} alt='S' />
+                              <img className='star' src="/icons/star-filled.svg" alt='S' />
                             ) : (
-                              <img src={starEmpty} alt='E' />
+                              <img src="/icons/star-empty.svg" alt='E' />
                             )}
                           </span>
                         ))}
@@ -509,12 +506,13 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
                   ))}
 
                 {/* Add tags icon */}
-                <img height={20} width={20}
+                <IconCirclePlus height={20} width={20} className="addTagsIcon" onClick={openAddTagsModal}/>
+                {/* <img height={20} width={20}
                   src={icon}
                   alt="Add tags"
                   className="addTagsIcon"
                   onClick={openAddTagsModal}
-                />
+                /> */}
               </div>
 
               {/* Add tags pop-up */}

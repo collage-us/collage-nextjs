@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import styled from "styled-components";
 import "./class-preview.css";
-import icon from "../images/chatbot_icon.png";
 
 const ChatSection = styled.div`
   background-color: #f0f4ff;
@@ -192,7 +191,7 @@ const ChatBox = ({ courseId }) => {
     <div className='chat-box'>
       <ChatSection>
         <Header>
-          <img src={icon} style={{ width: "18.86px", height: "18.86px", marginRight: "5px"}} />
+          <img src="/images/chatbot-icon.png" style={{ width: "18.86px", height: "18.86px", marginRight: "5px"}} />
           Meet Your AI College Advisor
         </Header>
         <SubHeader>

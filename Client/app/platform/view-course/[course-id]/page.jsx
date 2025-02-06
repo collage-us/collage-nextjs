@@ -1,11 +1,13 @@
+'use client'
+
 import React from "react";
 import { IconCircleArrowLeft } from "@tabler/icons-react";
 import { ActionIcon, rem } from "@mantine/core";
 import "./class-preview.css";
 import "../../course-tag.css";
-import Preview from "./Preview";
-import SuggestedConnections from "./SuggestedConnections";
-import ChatBox from "./ChatBox";
+import Preview from "./preview";
+import SuggestedConnections from "./suggested-connections";
+import ChatBox from "./chat-box";
 import { redirect } from "next/navigation";
 
 const IndividualCourse = ({

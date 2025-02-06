@@ -8,7 +8,7 @@ import axios from "axios";
 const Sidebar = () => {
   const { user } = useAuth();
   const [data, setData] = useState({
-    prof_pic: "",
+    prof_pic: null,
     full_name: "",
     major: "",
     minor: "",

@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import "./course-tag.css";
-import starFilled from "../Icons/starFilled.svg";
-import starEmpty from "../Icons/starEmpty.svg";
 import tinycolor from "tinycolor2";
 import { redirect } from "next/navigation";
 
@@ -24,9 +22,9 @@ function CourseTag({ data }) {
     .map((_, index) => (
       <span key={index} className='star'>
         {index < data.rating ? (
-          <img className='star' src={starFilled} alt='S' />
+          <img className='star' src="/icons/star-filled.svg" alt='S' />
         ) : (
-          <img src={starEmpty} alt='E' />
+          <img src="/icons/star-empty.svg" alt='E' />
         )}
       </span>
     ));

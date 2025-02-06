@@ -1,0 +1,147 @@
+.suggested-connection-user-profile {
+    display: flex;
+    align-items: center;
+    background-color: #f7f7f7;
+    border-radius: 31px;
+    padding: 15px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    height: 57px;
+    width: 474px;
+}
+
+.suggested-connection-user-profile:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    background-color: #fffafa;
+}
+
+.name-major {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 5px;
+    margin-top: 8px;
+    height: 17px;
+}
+
+.name-major h3 {
+    font-size: 1.2em;
+    margin: 0;
+    font-weight: bold;
+    color: #333333;
+}
+
+.name-major p {
+    margin: 0;
+    font-size: 1em;
+    color: #555555;
+}
+
+.rating-saved {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.9em;
+    color: #555555;
+    height: 16px;
+}
+
+.rating-saved .rating {
+    color: #000;
+}
+
+.rating-saved .saved {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.profile-image {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.profile-details {
+    flex: 1;
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #333333;
+    height: 57px;
+}
+
+.profile-details h3 {
+    font-size: 1.2em;
+    margin: 5px 0;
+    font-weight: bold;
+    color: #333333;
+}
+
+.profile-details p {
+    margin: 3px 0;
+    color: #555555;
+    font-size: 1em;
+}
+
+.profile-details p img {
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.view-profile-button {
+    background-color: white;
+    border: 1px solid red;
+    border-radius: 20px;
+    padding: 7px 20px;
+    font-size: 0.9em;
+    color: red;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.view-profile-button:hover {
+    background-color: #ffe6e6;
+    color: darkred;
+    border-color: darkred;
+}
+
+@media (max-width: 600px) {
+    .suggested-connection-user-profile {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: center;
+    }
+
+    .profile-details {
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    /* .view-profile-button {
+        width: 100%;
+        margin-top: 10px;
+    } */
+}
+
+@media (max-width: 768px) {
+    .view-profile-button {
+        padding: 5px 15px;
+        font-size: 0.85em;
+    }
+}
+
+@media (max-width: 480px) {
+    .view-profile-button {
+        padding: 4px 10px;
+        font-size: 0.8em;
+        width: 100%;
+        margin-top: 10px;
+    }
+}
