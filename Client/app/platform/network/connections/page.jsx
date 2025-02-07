@@ -84,13 +84,14 @@ export default function ConnectionsPage() {
 
   useEffect(() => {
     if (user) {
-      console.log(user);
+      console.log(user.accessToken);
       axios
-      .get("/api/connections/", {
+      .get('/api/connections/', {
         headers: {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${user.accessToken}`,
         },
+        withCredentials: true,
       })
       .then((response) => setFollowers(response.data))
       .catch((err) => console.error("Error fetching connections", err));
