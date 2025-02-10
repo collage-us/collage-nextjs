@@ -142,7 +142,7 @@
     margin-left: auto;
     padding: 5px 10px;
     color: black;
-    border: 1px solid #000000;
+    border: 1px solid #28292C;
     font-size: 12px;
     border-radius: 8px;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -240,13 +240,13 @@
 }
 
 .tag {
-    background-color: #d7d7d7;
+    background-color: #EAEAEA;
     border-radius: 8px;
     padding: 4px 10px;
     align-items: flex-end;
     align-content: flex-end;
     /* font-size: 8px; */
-    border: 1px solid #000000;
+    border: 1px solid #28292C;
 }
 
 /*

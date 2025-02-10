@@ -4,16 +4,20 @@ from datetime import datetime, timedelta
 import io
 import mysql.connector
 import collage_server as collage
+from collage_server.firebase import auth
+from collage_server.server.main import firebase_jwt_required
 from flask_jwt_extended import jwt_required, get_jwt
 
 # Route to get registration information
-@collage.app.route('/api/registration-info/', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/registration-info', methods=['GET'])
+@firebase_jwt_required
 def get_registration_info():
-    user_id = request.args.get('user_id')
-    if not user_id:
-        return jsonify({'error': 'user_id is required'}), 400
+    # user_info = request.user
+    # email = user_info['email']
 
+    email = request.args.get('email')
+    if not email:
+        return jsonify({'error': 'email is required'}), 400
     connection = collage.model.get_db()
     try:
         with connection.cursor(dictionary=True) as cursor:
@@ -21,9 +25,9 @@ def get_registration_info():
                 SELECT users.profile_img_url, users.full_name, users.pronouns, users.major, users.minor, users.college, users.graduation_year, users.enrollment_date, users.email, users.linkedin_url,
                 (SELECT COUNT(*) FROM connections c WHERE c.followed_id = users.user_id AND relationship = 'following') AS follower_count,
                 (SELECT COUNT(*) FROM connections c WHERE c.follower_id = users.user_id AND relationship = 'following') AS following_count
-                FROM users WHERE users.user_id = %s
+                FROM users WHERE users.email = %s
             """
-            cursor.execute(personal_info_query, (user_id,))
+            cursor.execute(personal_info_query, (email,))
             personal_data = cursor.fetchone()
 
             return jsonify({'personal': personal_data})
@@ -34,10 +38,10 @@ def get_registration_info():
 
 
 @collage.app.route('/api/update-pfp', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def update_pfp():
-    jwt_data = get_jwt()
-    email = jwt_data['email']
+    user_info = request.user
+    user_id = user_info['db_user_id']
 
     data = request.get_json()
     connection = collage.model.get_db()
@@ -53,7 +57,7 @@ def update_pfp():
 
 
 @collage.app.route('/api/update-schedule', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def update_schedule():
     data = request.get_json()
     connection = collage.model.get_db()
@@ -68,21 +72,23 @@ def update_schedule():
 
 
 @collage.app.route('/api/update-resume', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def update_resume():
+    user_info = request.user
+    user_id = user_info['db_user_id']
     data = request.get_json()
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
         update_query = """
             UPDATE users SET resume_url = %s WHERE user_id = %s
         """
-        cursor.execute(update_query, (data['resume_url'], data['user_id']))
+        cursor.execute(update_query, (data['resume_url'], user_id))
     connection.commit()
     return jsonify(success=True), 200
 
 
 @collage.app.route('/api/get-schedule/', methods=['GET'])
-@jwt_required()
+@firebase_jwt_required
 def get_schedule():
     user_id = request.args.get('user_id')
     if not user_id:
@@ -99,10 +105,10 @@ def get_schedule():
 
 
 @collage.app.route('/api/test-pfp', methods=['GET'])
-@jwt_required()
+@firebase_jwt_required
 def get_test_pfp():
-    jwt_data = get_jwt()
-    email = jwt_data['email']
+    user_info = request.user
+    email = user_info['email']
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -115,7 +121,7 @@ def get_test_pfp():
 
 
 @collage.app.route('/api/update-profile', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def update_profile():
     data = request.get_json()
     info = data['profile']
@@ -135,10 +141,10 @@ def update_profile():
     return jsonify({'message': 'Profile updated successfully'}), 200
 
 @collage.app.route('/api/activity-glimpse', methods=['GET'])
-@jwt_required()
+@firebase_jwt_required
 def activity_glimpse():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
