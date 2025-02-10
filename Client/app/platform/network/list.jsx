@@ -52,7 +52,7 @@ export default function List({
       <div className='followers-list'>
         {people.length > 0
           ? people.map((user) => (
-              <Link key={user.id} href={`/platform/profile/view-profile/${user.id}`} className='user-result-row'> {/* TURN THIS INTO A LINK THAT LINKS TO THE USER'S PROFILE */}
+              <Link key={user.id} href={`/platform/profile/${user.email}`} className='user-result-row'> {/* TURN THIS INTO A LINK THAT LINKS TO THE USER'S PROFILE */}
                 <img
                   src={user.profileImage || "/images/box-logo.png"}
                   alt=''

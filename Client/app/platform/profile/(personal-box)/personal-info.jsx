@@ -10,8 +10,9 @@ import EditProfilePopup from "./edit-profile-popup";
 import CameraPopover from "./camera-popover";
 import { majors } from "../../../data/majors";
 import { auth } from "@/components/firebase-client";
+import axios from "axios";
 
-const Personal = ({ loggedIn, userId }) => {
+const Personal = ({ loggedIn, email }) => {
   const [isPopupVisible, setPopupVisible] = useState(false);
   const [minor, setMinor] = useState("");
   const [major, setMajor] = useState("");
@@ -34,23 +35,26 @@ const Personal = ({ loggedIn, userId }) => {
   const { user } = useAuth();
 
   useEffect(() => {
-    // GET USER INFORMATION USING USERID
-    setMajor("Computer Science"); // Placeholder
-    setMinor("Business"); // Placeholder
-    setProfile({
-      name: "Alex Wang",
-      college: "",
-      graduation_year: "2026",
-      enrollment_date: "",
-      linkedin_url: "",
-      email: "alxswang@umich.edu",
-      pronouns: "he/him",
-      full_name: "Alex Wang",
-      follower_count: 20,
-      following_count: 0,
-      profile_img_url:
-        "https://media.licdn.com/dms/image/v2/D5603AQF2xB0FqaZkkg/profile-displayphoto-shrink_400_400/B56ZNwaEpRGwAg-/0/1732757703705?e=1743033600&v=beta&t=GUxi7Y_i13Wu1eB6s8_wlk7Rt2tHhTY4yjT6ocbp6yY",
-    });
+    axios
+      .get(`/api/registration-info?email=${encodeURIComponent(email)}`, 
+      {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => {
+        const fetchedProfile = response.data["personal"];
+        fetchedProfile.enrollment_date = formatDate(
+          fetchedProfile.enrollment_date || null
+        );
+        setMajor(fetchedProfile.major);
+        setMinor(fetchedProfile.minor);
+        setProfile(fetchedProfile);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
   }, []);
 
   const parseEmail = (email) => {
@@ -96,6 +100,27 @@ const Personal = ({ loggedIn, userId }) => {
       console.error("Eror on Sign out:", error);
     }
   };
+
+  function formatDate(dateString) {
+    if (!dateString) return "Not Available";
+
+    const date = new Date(dateString);
+    
+    if (isNaN(date)) {
+      throw new Error("Invalid date format");
+    }
+
+    const year = date.getUTCFullYear();
+    const month = String(date.getUTCMonth() + 1).padStart(2, "0"); // Months are zero-based
+    const day = String(date.getUTCDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  }
+
+  function isValidDateFormat(date) {
+    const regex = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+    return regex.test(date);
+  }
 
   return (
     <>
