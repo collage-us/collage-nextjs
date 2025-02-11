@@ -1,10 +1,14 @@
 'use client'
 
+import { useAuth } from "@/components/auth-provider";
 import React, { useEffect } from 'react';
 import { IconX } from "@tabler/icons-react";
 import './schedule.css';
+import axios from "axios";
 
 const Calendar = ({ events, setEvents, editMode, save, cancel }) => {
+  const { user } = useAuth();
+
   const weekdayMap = {
     MO: 1,
     TU: 2,
@@ -63,21 +67,20 @@ const Calendar = ({ events, setEvents, editMode, save, cancel }) => {
       const newEvents = [...prevEvents];
       // Optionally call API for classes marked deleted
       newEvents.forEach((classInfo) => {
-        if (classInfo.deleted) {
-          console.log("Delete selected classes from db")
-          // axios
-          //   .delete("/api/delete-schedule-course", {
-          //     data: {
-          //       course_code: classInfo.course_code,
-          //       course_type: classInfo.course_type,
-          //     },
-          //     headers: {
-          //       "Content-Type": "application/json",
-          //     },
-          //     withCredentials: true,
-          //   })
-          //   .then((response) => console.log(response.data))
-          //   .catch((err) => console.error(err));
+        if (classInfo.deleted && user) {
+          axios
+            .delete("/api/delete-schedule-course", {
+              data: {
+                course_code: classInfo.course_code,
+                course_type: classInfo.course_type,
+              },
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${user.accessToken}`,
+              },
+            })
+            .then((response) => console.log(response.data))
+            .catch((err) => console.error(err));
         }
       });
   

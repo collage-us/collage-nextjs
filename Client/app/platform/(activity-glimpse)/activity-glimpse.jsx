@@ -1,7 +1,9 @@
 'use client'
 
+import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import axios from "axios";
 import "./activity-glimpse.css";
 
 const fakeUserList = {
@@ -38,10 +40,25 @@ const fakeUserList = {
 export default function ActivityGlimpse() {
   const [scheduleUsers, setScheduleUsers] = useState([]);
   const [resumeUsers, setResumeUsers] = useState([]);
+  const { user } = useAuth();
 
   useEffect(() => {
-    setScheduleUsers(fakeUserList['schedule_users']);
-    setResumeUsers(fakeUserList['resume_users']);
+    if (user) {
+      axios
+        .get(`/api/activity-glimpse`, {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        })
+        .then((response) => {
+          setScheduleUsers(response.data["schedule_users"]);
+          setResumeUsers(response.data["resume_users"]);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
   }, [])
 
   const handleExploreMore = () => {

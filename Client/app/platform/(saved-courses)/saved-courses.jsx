@@ -1,5 +1,5 @@
 'use client'
-
+import { useAuth } from "@/components/auth-provider";
 import { Image, Button, Rating, ActionIcon } from "@mantine/core";
 import { IconBookmarkFilled } from "@tabler/icons-react";
 import React, { useState, useEffect } from "react";
@@ -22,24 +22,27 @@ const stars = (numStars) => {
   return starComponent;
 };
 
-const SavedCourses = ({ loggedIn, userId }) => {
+const SavedCourses = ({ loggedIn, email }) => {
   const [courses, setCourses] = useState([]);
   const [collection, setCollection] = useState("Current");
+  const { user } = useAuth();
 
   useEffect(() => {
     //Use userId
-    console.log(collection);
-    axios
-      .post("/api/get-saved-courses", {
-        data: { 
-          user_id: userId,
+    if (user) {
+      axios
+      .post("/api/get-saved-courses",
+        { 
+          email: email,
           collection: collection
         },
-        headers: {
-          "Content-Type": "application/json",
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          } 
         },
-        // withCredentials: true,
-      })
+      )
       .then((response) => {
         setCourses(response.data.courses);
         console.log(courses);
@@ -47,10 +50,12 @@ const SavedCourses = ({ loggedIn, userId }) => {
       .catch((err) => {
         console.error(err);
       });
+    }
   }, [collection]);
 
   const removeSave = (course_id) => {
-    axios
+    if (user) {
+      axios
       .delete("/api/delete-saved-course", {
         data: { 
           course_id: course_id,
@@ -58,6 +63,7 @@ const SavedCourses = ({ loggedIn, userId }) => {
         },
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
         },
         withCredentials: true,
       })
@@ -69,6 +75,7 @@ const SavedCourses = ({ loggedIn, userId }) => {
       .catch((err) => {
         console.error(err);
       });
+    }
   };
 
   return (

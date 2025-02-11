@@ -39,8 +39,14 @@
 .user-result-row {
     display: flex;
     align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px solid #eee;
+    padding: 10px 10px;
+    /* border-bottom: 1px solid #eee; */
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.user-result-row:hover {
+    background-color: white; /* Makes the box white */
+    transform: scale(1.02);
 }
 
 .network-profile-image {

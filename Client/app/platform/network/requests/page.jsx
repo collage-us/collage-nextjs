@@ -1,111 +1,106 @@
 'use client'
 
+import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
 import List from "../list";
+import axios from "axios";
 import "../network-list.css";
-
-const fakeUserList = [
-  {
-    id: 1,
-    name: "Alice Johnson",
-    email: "alice.johnson@example.com",
-    major: "Computer Science",
-    gradYear: 2025,
-  },
-  {
-    id: 2,
-    name: "Bob Smith",
-    email: "bob.smith@example.com",
-    major: "Mechanical Engineering",
-    gradYear: 2024,
-  },
-  {
-    id: 3,
-    name: "Charlie Lee",
-    email: "charlie.lee@example.com",
-    major: "Business Administration",
-    gradYear: 2026,
-  },
-  {
-    id: 4,
-    name: "Diana Torres",
-    email: "diana.torres@example.com",
-    major: "Biology",
-    gradYear: 2023,
-  },
-  {
-    id: 5,
-    name: "Ethan Patel",
-    email: "ethan.patel@example.com",
-    major: "Data Science",
-    gradYear: 2025,
-  },
-  {
-    id: 6,
-    name: "Fiona Carter",
-    email: "fiona.carter@example.com",
-    major: "Psychology",
-    gradYear: 2024,
-  },
-  {
-    id: 7,
-    name: "George Kim",
-    email: "george.kim@example.com",
-    major: "Electrical Engineering",
-    gradYear: 2026,
-  },
-  {
-    id: 8,
-    name: "Hannah Brown",
-    email: "hannah.brown@example.com",
-    major: "Physics",
-    gradYear: 2023,
-  },
-  {
-    id: 9,
-    name: "Ian White",
-    email: "ian.white@example.com",
-    major: "Mathematics",
-    gradYear: 2025,
-  },
-  {
-    id: 10,
-    name: "Julia Martinez",
-    email: "julia.martinez@example.com",
-    major: "Environmental Science",
-    gradYear: 2024,
-  },
-];
 
 export default function RequestsPage() {
   const [requests, setRequests] = useState([]);
   const [outgoing, setOutgoing] = useState([]);
+  const { user } = useAuth();
 
   useEffect(() => {
-    setRequests(fakeUserList);
-    setOutgoing(fakeUserList);
-    // REPLACE WITH DB CALL
+    if (user) {
+      axios
+        .get("/api/requests", {
+          params: {
+            requestType: "incoming",
+          },
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        })
+        .then((response) => {
+          setRequests(response.data);
+          // updateRequestCount(response.data.length);
+        })
+        .catch((err) => console.error(err));
+      
+      axios
+        .get("/api/requests", {
+          params: {
+            requestType: "outgoing",
+          },
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        })
+        .then((response) => setOutgoing(response.data))
+        .catch((err) => console.error(err));
+    }
+
   }, []);
 
   const handleDismiss = (requestId) => {
-    setRequests((prevRequests) =>
-      prevRequests.filter((request) => request.id !== requestId)
-    );
-    // REPLACE WITH DB CALL
+    axios
+      .delete("/api/remove_user", {
+        params: { follow_id: requestId },
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => {
+        setRequests((prevRequests) => {
+          const updatedRequests = prevRequests.filter(request => request.id !== requestId);
+          // updateRequestCount(updatedRequests.length);
+          return updatedRequests;
+        });
+      })
+      .catch((err) => console.error(err));
   }
 
   const handleConnect = (requestId) => {
-    setRequests((prevRequests) =>
-      prevRequests.filter((request) => request.id !== requestId)
-    );
-    // REPLACE WITH DB CALL
+    const payload = {
+      follow_id: requestId,
+    };
+
+    axios
+      .post(`/api/accept`, payload, {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => {
+        setRequests((prevRequests) => {
+          const updatedRequests = prevRequests.filter((request) => request.id !== requestId)
+          // updateRequestCount(updatedRequests);
+          return updatedRequests;
+        });
+      })
+      .catch((err) => console.error(err));
   }
 
   const handleDeleteRequest = (requestId) => {
-    setOutgoing((prevOutgoing) => 
-      prevOutgoing.filter((out) => out.id !== requestId)
-    );
-    // REPLACE WITH DB CALL
+    axios
+      .delete('/api/unrequest', {
+        params: { follow_id: requestId },
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => {
+        setOutgoing((prevOutgoing) => 
+          prevOutgoing.filter((out) => out.id !== requestId)
+        );
+      })
+      .catch((err) => console.error(err));
   }
 
 

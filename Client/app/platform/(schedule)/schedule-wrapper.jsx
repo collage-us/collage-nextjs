@@ -1,5 +1,6 @@
 'use client'
 
+import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect, lazy } from "react";
 import "./schedule.css";
 import FileUpload from "../profile/(upload)/file-upload";
@@ -8,78 +9,28 @@ import EmptyWarning from "./warning-popup/empty-warning";
 import PopupOne from "./warning-popup/popup-one";
 import PopupTwo from "./warning-popup/popup-two";
 import PopupThree from "./warning-popup/popup-three";
+import axios from "axios";
 
-const fakeClasses = [
-  {
-    course_code: "BCOM350",
-    weekdays: ["MO"],
-    start_time: "10:00:00",
-    end_time: "11:30:00",
-    location: "R0420 BUS",
-  },
-  {
-    course_code: "BL300",
-    weekdays: ["TU", "TH"],
-    start_time: "14:30:00",
-    end_time: "16:00:00",
-    location: "R1210 BUS",
-  },
-  {
-    course_code: "MO300",
-    weekdays: ["TU", "TH"],
-    start_time: "13:00:00",
-    end_time: "14:30:00",
-    location: "R2230 BUS",
-  },
-  {
-    course_code: "TO313",
-    weekdays: ["MO", "WE"],
-    start_time: "13:00:00",
-    end_time: "14:30:00",
-    location: "R2220 BUS",
-  },
-  {
-    course_code: "TO300",
-    weekdays: ["TU", "TH"],
-    start_time: "11:30:00",
-    end_time: "13:00:00",
-    location: "R2240 BUS",
-  },
-  {
-    course_code: "EECS485",
-    weekdays: ["WE"],
-    start_time: "16:30:00",
-    end_time: "18:30:00",
-    location: "1017 DOW",
-  },
-  {
-    course_code: "BA319",
-    weekdays: ["WE", "FR"],
-    start_time: "14:30:00",
-    end_time: "16:00:00",
-    location: "B1570 BUS",
-  },
-];
-
-const ScheduleWrapper = ({ loggedIn, userId }) => {
+const ScheduleWrapper = ({ loggedIn, email }) => {
   const [editMode, setEditMode] = useState(false); // Set to true when edit button clicked, set to false when save button or cancel button clicked
   const [save, setSave] = useState(false); // Toggle back and forth to indicate a save
   const [cancel, setCancel] = useState(false); // Toggle back and forth to indicate a cancel
   const [warningPage, setWarningPage] = useState(0);
   const [classes, setClasses] = useState([]);
+  const { user } = useAuth();
 
   const clearSchedule = () => {
-    console.log("API call to clear schedule");
-    setClasses([]);
-    // axios.
-    //   delete('/api/delete-schedule', {
-    //     headers: {
-    //       "Content-Type": "application/json",
-    //     },
-    //     withCredentials: true,
-    //   })
-    //   .then((response) => setClasses([]))
-    //   .catch((err) => console.error(err));
+    if (user) {
+      axios.
+        delete('/api/delete-schedule', {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        })
+        .then((response) => setClasses([]))
+        .catch((err) => console.error(err));
+    }
   };
 
   const handleNext = () => {
@@ -95,9 +46,24 @@ const ScheduleWrapper = ({ loggedIn, userId }) => {
   };
 
   useEffect(() => {
-    // Use UserId to get it if not logged in, else just use user's token id
-    console.log("Fetch class data from db");
-    setClasses(fakeClasses);
+    if (user) {
+      axios
+        .get('/api/get-schedule-courses', {
+          params: {
+            email: email,
+          },
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        })
+        .then((response) => {
+          setClasses(response.data);
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
   }, []);
 
   return (
