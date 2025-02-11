@@ -36,8 +36,8 @@ function CourseTag({ data }) {
   };
 
   const manageCourseName = (text) => {
-    if (text.length > 14) return "14px";
-    return "14px";
+    if (text.length > 14) return "12px";
+    return "12px";
   };
 
   return (

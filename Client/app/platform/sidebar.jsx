@@ -1,6 +1,7 @@
+'use client'
+
 import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
-import Cookies from "js-cookie";
 import { IconCalendarWeekFilled } from "@tabler/icons-react";
 import "./sidebar.css";
 import axios from "axios";
@@ -28,12 +29,11 @@ const Sidebar = () => {
           "Content-Type": "application/json",
           Authorization: `Bearer ${user.accessToken}`,
         },
-        withCredentials: true,
       })
       .then((response) => setData(response.data))
       .catch((err) => console.error(err));
     }
-  }, []);
+  }, [user]);
 
   function formatDate(dateString) {
     // Create a new Date object from the date string
