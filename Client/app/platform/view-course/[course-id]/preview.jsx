@@ -1,5 +1,6 @@
 'use client'
 
+import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
 import { Button, Popover, Modal } from "@mantine/core";
 import { IconBookmark, IconStar, IconStarFilled, IconCirclePlus } from "@tabler/icons-react";
@@ -56,29 +57,38 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
   const [addTagsModalOpen, setAddTagsModalOpen] = useState(false);
 
   const collection_list = ["Current", "Past", "Planned"];
+  const { user } = useAuth();
 
   useEffect(() => {
-    axios
-      .get(`/api/is-course-saved/${courseId}`, {
-        headers: { "Content-Type": "application/json" },
-        withCredentials: true,
-      })
-      .then((response) => {
-        setSaved(response.data["is_saved"]);
-      })
-      .catch((err) => console.error(err));
+    if (user) {
+      axios
+        .get(`/api/is-course-saved/${courseId}`, {
+          headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        })
+        .then((response) => {
+          setSaved(response.data["is_saved"]);
+        })
+        .catch((err) => console.error(err));
+    }
   }, [saved, courseId]);
 
   useEffect(() => {
-    axios
-      .get(`/api/is-course-rated/${courseId}`, {
-        headers: { "Content-Type": "application/json" },
-        withCredentials: true,
-      })
-      .then((response) => {
-        setRated(response.data["is_rated"]);
-      })
-      .catch((err) => console.error(err));
+    if (user) {
+      axios
+        .get(`/api/is-course-rated/${courseId}`, {
+          headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        })
+        .then((response) => {
+          setRated(response.data["is_rated"]);
+        })
+        .catch((err) => console.error(err));
+    }
   }, [rated, courseId]);
 
   const handleSave = async (collection) => {
@@ -86,8 +96,16 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
       axios
         .post(
           "/api/save-course",
-          { course_id: courseId, collection },
-          { headers: { "Content-Type": "application/json" }, withCredentials: true }
+          { 
+            course_id: courseId, 
+            collection 
+          },
+          { 
+            headers: { 
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${user.accessToken}`,
+            }, 
+          }
         )
         .then(() => {
           setSaved(true);
@@ -98,11 +116,18 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
         });
     } else {
       axios
-        .delete("/api/delete-saved-course", {
-          data: { course_id: courseId, collection },
-          headers: { "Content-Type": "application/json" },
-          withCredentials: true,
-        })
+        .delete("/api/delete-saved-course", 
+          { 
+            course_id: courseId, 
+            collection 
+          },
+          { 
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${user.accessToken}`,
+            }
+          },
+        )
         .then(() => {
           setSaved(false);
         })
@@ -124,7 +149,12 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
           comprehension,
           resume_booster: resumeBooster
         },
-        { headers: { "Content-Type": "application/json" }, withCredentials: true }
+        { 
+          headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`, 
+          },
+        }
       )
       .then(() => {
         setOpened(false);
@@ -154,7 +184,12 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
             tags: courseData.tags || [],
           },
         },
-        { headers: { "Content-Type": "application/json" }, withCredentials: true }
+        { 
+          headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        }
       );
       setAISummary(response.data.response);
     } catch (error) {
@@ -164,10 +199,15 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
 
   const fetchPreview = async () => {
     try {
-      const response = await axios.get(`/api/individual-course/${courseId}`, {
-        headers: { "Content-Type": "application/json" },
-        withCredentials: true,
-      });
+      const response = await axios.get(
+        `/api/individual-course/${courseId}`, 
+        {
+          headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        }
+      );
       setCourseData(response.data);
       fetchAISummary(response.data);
     } catch (error) {
@@ -177,10 +217,15 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
 
   const fetchManualTags = async () => {
     try {
-      const res = await axios.get(`/api/manual-tags/${courseId}`, {
-        headers: { "Content-Type": "application/json" },
-        withCredentials: true,
-      });
+      const res = await axios.get(
+        `/api/manual-tags/${courseId}`, 
+        {
+          headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        }
+      );
       setManualTags(res.data.manual_tags || []);
     } catch (error) {
       console.error("Error fetching manual tags:", error);
