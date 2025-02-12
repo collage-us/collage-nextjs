@@ -1,13 +1,12 @@
 import React from "react";
-import Link from "next/link";
 import "./landing.css";
-import Footer from "./footer.jsx";
 import LandingOne from "./landing-one";
 import LandingTwo from "./landing-two";
 import LandingThree from "./landing-three";
 import LandingFour from "./landing-four";
 import LandingFive from "./landing-five";
 import LandingSix from "./landing-six";
+import Footer from "./footer.jsx";
 
 const Landing = () => {
   return (
@@ -18,6 +17,7 @@ const Landing = () => {
       <LandingFour />
       <LandingFive />
       <LandingSix />
+      <Footer />
     </div>
   );
 };

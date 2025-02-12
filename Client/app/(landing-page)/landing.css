@@ -335,6 +335,7 @@ Landing Section Five
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     gap: 10px;
 }
 
@@ -381,5 +382,57 @@ Landing Section Six
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 100px 0;
+    padding: 90px 0;
 }
+
+.section-six-header {
+    font-size: 35px;
+}
+
+.section-six-reviews {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 80px;
+
+    padding: 100px 100px;
+    margin: 30px 100px;
+
+    border: 2px solid #A0C1FF;
+    border-radius: 12px;
+    background: #E5EDFF;
+}
+
+.section-six-review-bio {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.reviewer-pic {
+    width: 4.5vw;
+    border: 3px solid white;
+    border-radius: 12px;
+}
+
+.reviewer-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.reviewer-name {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.reviewer-school {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.reviewer-major-year {
+    font-size: 14px;
+}
+
