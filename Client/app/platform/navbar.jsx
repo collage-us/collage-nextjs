@@ -20,6 +20,7 @@ import {
     IconChevronDown,
     IconChevronUp,
     IconAdjustmentsHorizontal,
+    IconSettings
   } from "@tabler/icons-react";
 import axios from "axios";
 import "./navbar.css";
@@ -387,7 +388,15 @@ export default function navbar() {
               href = "/platform/profile/my-profile"
               className={`nav-link ${usePathname().startsWith("/platform/profile/my-profile") ? "active profile" : ""}`}
             >
-              My Profile
+              Profile
+            </Link>
+            <Link
+              href = "/platform/settings"
+              style={{ display: "flex", alignItems: "center" }}
+            >
+              <IconSettings 
+                className={`${usePathname().startsWith("/platform/settings") ? "active settings" : "settings"}`}
+              />
             </Link>
           </Group>
         </Group>
@@ -419,7 +428,7 @@ export default function navbar() {
           href = "/platform/profile/my-profile"
           className={`nav-link ${usePathname().startsWith("/platform/profile/my-profile") ? "active profile" : ""}`}
         >
-          My Profile
+          Profile
         </Link>
       </div>
       {pathname === "/platform" && <Catalog currData={currData}/>}
