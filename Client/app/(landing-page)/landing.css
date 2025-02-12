@@ -148,6 +148,7 @@ Landing Section Two
     justify-content: center;
     align-items: center;
     padding: 150px 0;
+    background-color: #FBFBFB;
 }
 
 .section-two-header{
@@ -260,3 +261,125 @@ Landing Section Three
 Landing Section Four
 -------------------------------------------------*/
 
+.section-four {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 100px 0;
+}
+
+.section-four-header {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.section-four-title {
+    font-size: 35px;
+    text-align: center;
+    color: #F00;
+}
+
+.section-four-icon {
+    width: 28px;
+    height: auto;
+}
+
+.section-four-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    color: white;
+    width: 300px;
+    height: 50px;
+
+    background: #424B5C;
+
+    border: none;
+    border-radius: 12px;
+
+    cursor: pointer;
+    text-align: center;
+
+    transition: opacity 0.2s ease;
+}
+
+.section-four-button:hover{
+    opacity: 80%;
+}
+
+/*-----------------------------------------------
+Landing Section Four
+-------------------------------------------------*/
+
+/*-----------------------------------------------
+Landing Section Five
+-------------------------------------------------*/
+
+.section-five {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: space-around;
+    gap: 150px;
+    padding: 100px 200px;
+    background-color: #FBFBFB;
+}
+
+.section-five-mission-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.section-five-header {
+    color: #FF7C7C;
+    font-size: 30px;
+}
+
+.section-five-tagline {
+    font-weight: bold;
+}
+
+
+.ellipsis-two {
+    position: absolute;
+    top: 50%;
+    left: 73%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 200px;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(141, 173, 255, 0.70) 0%, rgba(255, 124, 124, 0.70) 100%);
+    filter: blur(73.88045501708984px);
+}
+
+.section-five-video {
+    width: 40%;
+    /* height: auto; */
+    border-radius: 4.974px 4.974px 0.622px 0.622px;
+    /* border: 0.435px solid #242424; */
+    z-index: 1;
+}
+
+/*-----------------------------------------------
+Landing Section Five
+-------------------------------------------------*/
+
+/*-----------------------------------------------
+Landing Section Six
+-------------------------------------------------*/
+
+.section-six {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 0;
+}

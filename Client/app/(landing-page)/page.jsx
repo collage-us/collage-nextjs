@@ -5,6 +5,9 @@ import Footer from "./footer.jsx";
 import LandingOne from "./landing-one";
 import LandingTwo from "./landing-two";
 import LandingThree from "./landing-three";
+import LandingFour from "./landing-four";
+import LandingFive from "./landing-five";
+import LandingSix from "./landing-six";
 
 const Landing = () => {
   return (
@@ -12,6 +15,9 @@ const Landing = () => {
       <LandingOne />
       <LandingTwo />
       <LandingThree />
+      <LandingFour />
+      <LandingFive />
+      <LandingSix />
     </div>
   );
 };
