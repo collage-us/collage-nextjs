@@ -4,12 +4,14 @@ import "./landing.css";
 import Footer from "./footer.jsx";
 import LandingOne from "./landing-one";
 import LandingTwo from "./landing-two";
+import LandingThree from "./landing-three";
 
 const Landing = () => {
   return (
     <div className="landing-background">
       <LandingOne />
       <LandingTwo />
+      <LandingThree />
     </div>
   );
 };
