@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Profile from "./profile";
-import Notifications from "./notifications";
+import Notifications from "./(notifications)/notifications";
 import { IconBellFilled, IconUserCircle } from "@tabler/icons-react";
 import "./settings.css";
 
