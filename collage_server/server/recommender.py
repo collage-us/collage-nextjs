@@ -104,11 +104,19 @@ def calculate_similarity(user_keywords, course_keywords):
 @collage.app.route('/api/search', methods=['POST'])
 @firebase_jwt_required
 def search_with_filters():
+    print("🔥 API search_with_filters called!")  # Check if API is hit
+
     connection = collage.model.get_db()  # Open DB
     data = flask.request.get_json()
+    print("📌 Received JSON Data:", data)  # Check request body
+
+    if data is None:
+        return jsonify({"error": "Invalid or missing JSON body"}), 400
+
     user_major = data.get('user_major', '').lower()
     filters = data.get('filters', [])
     search_string = data.get('search_string', "").lower()
+    print("🔎 Extracted Fields:", {"user_major": user_major, "filters": filters, "search_string": search_string})
 
     # Build filters into the SQL query
     filter_class_conditions = []
@@ -123,20 +131,16 @@ def search_with_filters():
             credit_hour = int(credit_hour.split()[0])
             filter_credit_conditions.append(f"credit_hours = {credit_hour}")
 
-    # Combine filter conditions
     class_clause = f"({' OR '.join(filter_class_conditions)})" if filter_class_conditions else ""
     credit_clause = f"({' OR '.join(filter_credit_conditions)})" if filter_credit_conditions else ""
 
     # Add search_string condition
     search_conditions = []
     if search_string:
-        search_conditions.append(
-            f"LOWER(c.course_code) LIKE '%{search_string}%'")
-        search_conditions.append(
-            f"LOWER(c.course_name) LIKE '%{search_string}%'")
+        search_conditions.append(f"LOWER(c.course_code) LIKE '%{search_string}%'")
+        search_conditions.append(f"LOWER(c.course_name) LIKE '%{search_string}%'")
         for i in range(1, 6):
-            search_conditions.append(
-                f"LOWER(c.tag_{i}) LIKE '%{search_string}%'")
+            search_conditions.append(f"LOWER(c.tag_{i}) LIKE '%{search_string}%'")
 
     search_clause = f"({' OR '.join(search_conditions)})" if search_conditions else ""
 
@@ -162,48 +166,38 @@ def search_with_filters():
         {where_clause}
         GROUP BY c.course_id
     """
+    print("📄 Final SQL Query:", query)  # Check SQL query
 
     final_agg = []
-# {'name': 'Hun Jin Choi', 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocI0Vj7uJc0ykTHY0f1ZODM6rRITXvDyvUtE8dMV81uVti0z0A=s96-c', 'iss': 'https://securetoken.google.com/collage-849c3', 'aud': 'collage-849c3', 'auth_time': 1738365287, 'user_id': '7afK3hF83LeK0kWIP2dNn27S0YF3', 'sub': '7afK3hF83LeK0kWIP2dNn27S0YF3', 'iat': 1738365287, 'exp': 1738368887, 'email': 'leohchoi@umich.edu', 'email_verified': True, 'firebase': {'identities': {'google.com': ['117416155628625319825'], 'email': ['leohchoi@umich.edu']}, 'sign_in_provider': 'google.com'}, 'uid': '7afK3hF83LeK0kWIP2dNn27S0YF3'}
 
     with connection.cursor(dictionary=True) as cursor:
         cursor.execute(query)
         results = cursor.fetchall()
 
+        if not results:
+            return jsonify({"error": "No results found"}), 404  # Handle empty query results
+
         with connection.cursor(dictionary=True) as cursor:
             user_keywords = update_user_keywords(request.user)
-            if (user_keywords != ""):
+            if user_keywords:
                 user_keywords = user_keywords.split(',')
 
         for item in results:
-            # Extract course tags
-            course_tags = [item[f'tag_{str(i)}'] for i in range(
-                1, 6) if item[f'tag_{str(i)}']]
+            course_tags = [item[f'tag_{str(i)}'] for i in range(1, 6) if item[f'tag_{str(i)}']]
             item['tags'] = course_tags
 
-            # Calculate average rating
             item['rating'] = 0
             if item['num_ratings'] != 0:
                 item['rating'] = item['total_rating'] / item['num_ratings']
 
-            # Calculate semantic match for tags
             semantic_score = calculate_similarity(user_keywords, course_tags)
-            # if (semantic_score > 0):
-            # print(f"Semantic score is greater than 0: {semantic_score}")
-            # print(f"semantic score: {semantic_score}")
-
-            # Normalize the number of saves
-            max_saves = max([r['save_count']
-                            for r in results]) if results else 1
-            if max_saves > 0:
-                save_score = item['save_count'] / max_saves
-            else:
-                save_score = 0
+            max_saves = max([r['save_count'] for r in results]) if results else 1
+            save_score = item['save_count'] / max_saves if max_saves > 0 else 0
 
             semantic_weight = 0.5
             rating_weight = 0.3
             save_weight = 1 - semantic_weight - rating_weight
-            # Combine semantic score, rating, and save score for percent match
+
             item['percent_match'] = round((
                 semantic_weight * semantic_score +
                 rating_weight * (item['rating'] / 5) +
@@ -230,8 +224,10 @@ def search_with_filters():
             final_agg.append(item)
 
     final_agg.sort(key=lambda x: x['percent_match'], reverse=True)
+
     response = jsonify({
-        "reuslts": final_agg
+        "results": final_agg
     })
     response.headers.add("Access-Control-Allow-Origin", "http://localhost:3000")
     return response, 200
+

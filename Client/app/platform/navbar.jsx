@@ -384,8 +384,8 @@ export default function navbar() {
               Activity
             </Link>
             <Link
-              href = "/platform/my-profile"
-              className={`nav-link ${usePathname().startsWith("/platform/my-profile") ? "active profile" : ""}`}
+              href = "/platform/profile/my-profile"
+              className={`nav-link ${usePathname().startsWith("/platform/profile/my-profile") ? "active profile" : ""}`}
             >
               My Profile
             </Link>
@@ -416,8 +416,8 @@ export default function navbar() {
           Activity
         </Link>
         <Link
-          href = "/platform/my-profile"
-          className={`nav-link ${usePathname().startsWith("/platform/my-profile") ? "active profile" : ""}`}
+          href = "/platform/profile/my-profile"
+          className={`nav-link ${usePathname().startsWith("/platform/profile/my-profile") ? "active profile" : ""}`}
         >
           My Profile
         </Link>

@@ -6,10 +6,12 @@ from collage_server.server.agent import collage_ai_agent, form_prompt_2, form_ai
 from flask_jwt_extended import jwt_required, get_jwt
 from firebase_admin import storage
 from collage_server.server.pdf_parser import extract_text_from_pdf
+from collage_server.firebase import auth
+from collage_server.server.main import firebase_jwt_required
 
 
 @collage.app.route('/api/course/<int:course_id>', methods=['GET'])
-@jwt_required()
+@firebase_jwt_required
 def get_course(course_id):
     try:
         connection = collage.model.get_db()
@@ -35,7 +37,7 @@ def get_course(course_id):
 
 # Route to get Collage Board friends
 @collage.app.route('/api/friends', methods=['GET'])
-@jwt_required()
+@firebase_jwt_required
 def get_friends():
     try:
         connection = collage.model.get_db()
@@ -62,11 +64,11 @@ def get_friends():
 
 
 @collage.app.route('/api/ai-course-finder', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def ai_course_finder():
-    jwt_data = get_jwt()
-    uid = jwt_data['uid']
-    user_email = jwt_data['email']
+    user_info = request.user
+    uid = user_info['uid']
+    user_email = user_info['email']
 
     user_input = request.json.get('query')
     course_data = request.json.get('course', {})
@@ -125,11 +127,11 @@ def ai_course_finder():
 
 
 @collage.app.route('/api/ai-summary', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def ai_summary():
-    jwt_data = get_jwt()
-    uid = jwt_data['uid']
-    user_email = jwt_data['email']
+    user_info = request.user
+    uid = user_info['uid']
+    user_email = user_info['email']
 
     course_data = request.json.get('course', {})
     course_name = course_data.get('name', '')
@@ -203,10 +205,10 @@ def ai_summary():
 
 # Route to save a course for a user
 @collage.app.route('/api/save-course', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def save_course():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
 
     course_id = request.json.get('course_id')
     collection = request.json.get('collection')
@@ -234,17 +236,25 @@ def save_course():
 
 
 @collage.app.route('/api/get-saved-courses', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def get_saved_courses():
-    data = request.get_json()['data']
-    user_id = data['user_id']
-    collection_name = data['collection'].lower()
+    data = request.get_json()
+    email = data.get('email')
+    collection_name = data.get('collection').lower()
     full_table_name = "saved_courses_" + collection_name
-    if not user_id:
-        return jsonify({'error': 'user_id is required'}), 400
+    if not email:
+        return jsonify({'error': 'email is required'}), 400
     try:
         connection = collage.model.get_db()
         with connection.cursor(dictionary=True) as cursor:
+            id_query = """
+                SELECT user_id
+                FROM users
+                WHERE email = %s
+            """
+            cursor.execute(id_query, (email,))
+            user_id = cursor.fetchone()['user_id']
+
             query = f"""
                 SELECT course_id
                 FROM `{full_table_name}`
@@ -291,10 +301,10 @@ def get_saved_courses():
 
 
 @collage.app.route('/api/is-course-saved/<int:course_id>', methods=['GET'])
-@jwt_required()
+@firebase_jwt_required
 def is_course_saved(course_id):
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     try:
         connection = collage.model.get_db()
         with connection.cursor(dictionary=True) as cursor:
@@ -324,10 +334,10 @@ def is_course_saved(course_id):
 
 
 @collage.app.route('/api/is-course-rated/<int:course_id>', methods=['GET'])
-@jwt_required()
+@firebase_jwt_required
 def is_course_rated(course_id):
-    jwt_data = get_jwt()
-    email = jwt_data['email']
+    user_info = request.user
+    email = user_info['email']
 
     try:
         connection = collage.model.get_db()
@@ -349,10 +359,10 @@ def is_course_rated(course_id):
 
 
 @collage.app.route('/api/delete-saved-course', methods=['DELETE'])
-@jwt_required()
+@firebase_jwt_required
 def delete_saved_course():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
 
     course_id = flask.request.json.get('course_id')
     collection_name = flask.request.json.get('collection')
@@ -401,10 +411,10 @@ def delete_saved_course():
 
 
 @collage.app.route('/api/top-six-followers', methods=['GET'])
-@jwt_required()
+@firebase_jwt_required
 def top_six_followers():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -473,10 +483,10 @@ def top_six_followers():
 
 
 @collage.app.route('/api/suggested-connections/<int:course_id>', methods=['GET'])
-@jwt_required()
+@firebase_jwt_required
 def get_suggested_connections(course_id):
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']  # Logged-in user ID from JWT token
+    user_info = request.user
+    user_id = user_info['db_user_id']  # Logged-in user ID from JWT token
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:

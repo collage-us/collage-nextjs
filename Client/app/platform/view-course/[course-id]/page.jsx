@@ -19,6 +19,7 @@ const IndividualCourse = ({
   setCurrPage,
   setProfileUser,
 }) => {
+
   return (
     <div className='full-page'>
       <div className='course-grid'>

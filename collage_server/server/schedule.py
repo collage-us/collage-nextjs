@@ -6,19 +6,21 @@ import mysql.connector
 import collage_server as collage
 from flask_jwt_extended import jwt_required, get_jwt
 from charset_normalizer import from_bytes
+from collage_server.firebase import auth
+from collage_server.server.main import firebase_jwt_required
 
 # INPUT: .ics calendar file
 # WORK: parses file, saves unique classes and information into class_schedule table
 # TO DO: figure out if a class is half semester or full semester and save that info as well
 # RETURNS: list of events for that week
 @collage.app.route('/api/upload-ics', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def upload_ics():
     if 'file' not in request.files:
         return jsonify({"error": "No file provided"}), 400
 
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
 
     file = request.files['file']
     print(f"Received file: {file.filename}")
@@ -140,14 +142,22 @@ def get_course_id(course_code):
     return result['course_id'] if result else None
 
 @collage.app.route('/api/get-schedule-courses', methods=['GET'])
-@jwt_required()
+@firebase_jwt_required
 def get_schedule_courses():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
-    profile_id = request.args.get('profileId')
+    # user_info = request.user
+    # user_id = user_info['db_user_id']
+    email = request.args.get('email')
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
+        user_id_query = """
+            SELECT user_id
+            FROM users
+            WHERE email = %s
+        """
+        cursor.execute(user_id_query, (email,))
+        user_id = cursor.fetchone()['user_id']
+
         get_schedule_query = """
             SELECT 
                 c.schedule_id AS schedule_id, 
@@ -164,7 +174,7 @@ def get_schedule_courses():
             WHERE c.user_id = %s
             GROUP BY c.schedule_id
         """
-        cursor.execute(get_schedule_query, (profile_id,))
+        cursor.execute(get_schedule_query, (user_id,))
         result = cursor.fetchall()
     
     for row in result:
@@ -177,10 +187,11 @@ def get_schedule_courses():
 # Input: course id, weekdays, start_time, end_time, location
 # Adds course to schedule
 @collage.app.route('/api/add-course-schedule', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def add_course_schedule():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
+
     data = request.get_json()
     course_id = data['course_id']
     start_time = data['start_time']
@@ -211,10 +222,11 @@ def add_course_schedule():
 # Update class information for schedule
 # NEED TO CONSIDER HOW TO UPDATE WEEKDAYS
 @collage.app.route('/api/update-schedule-course', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def update_schedule_course():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
+
     data = request.get_json()
     required_fields = ['course_id', 'start_time', 'end_time', 'location', 'weekdays']
     if not all(field in data for field in required_fields):
@@ -267,10 +279,10 @@ def update_schedule_course():
 # Input: course id
 # Delete course from schedule
 @collage.app.route('/api/delete-schedule-course', methods=['DELETE'])
-@jwt_required()
+@firebase_jwt_required
 def delete_schedule_course():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     course_code = request.get_json().get('course_code')
     course_type = request.get_json().get('course_type')
     if not course_code:
@@ -294,10 +306,10 @@ def delete_schedule_course():
 
 # Delete schedule
 @collage.app.route('/api/delete-schedule', methods=['DELETE'])
-@jwt_required()
+@firebase_jwt_required
 def delete_schedule():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     try:
         connection = collage.model.get_db()
         with connection.cursor(dictionary=True) as cursor:

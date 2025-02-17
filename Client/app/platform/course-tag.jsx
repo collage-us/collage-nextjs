@@ -3,7 +3,7 @@ import "./course-tag.css";
 import tinycolor from "tinycolor2";
 import { redirect } from "next/navigation";
 
-function CourseTag({ data }) {
+function CourseTag({ id, data }) {
   // Calculate total length of characters in tags
   let totalLength = 0;
   data.tags.forEach((tag) => {
@@ -35,13 +35,8 @@ function CourseTag({ data }) {
     return "11px";
   };
 
-  const manageCourseName = (text) => {
-    if (text.length > 14) return "14px";
-    return "14px";
-  };
-
   return (
-    <div className='course-tag' onClick={() => redirect("/platform/view-course/" + data.course_code)}>
+    <div className='course-tag' onClick={() => redirect("/platform/view-course/" + data.course_id)}>
       <div className='header' style={{ backgroundColor: data.header_color }}>
         <img
           src={data.icon_url}
@@ -75,7 +70,7 @@ function CourseTag({ data }) {
 
           <h4
             className='course-name'
-            style={{ fontSize: manageCourseName(data.course_name) }}
+            style={{ fontSize: '12' }}
           >
             {data.course_name}
           </h4>

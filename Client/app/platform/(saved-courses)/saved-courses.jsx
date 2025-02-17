@@ -22,7 +22,7 @@ const stars = (numStars) => {
   return starComponent;
 };
 
-const SavedCourses = ({ loggedIn, userId }) => {
+const SavedCourses = ({ loggedIn, email }) => {
   const [courses, setCourses] = useState([]);
   const [collection, setCollection] = useState("Current");
   const { user } = useAuth();
@@ -31,17 +31,18 @@ const SavedCourses = ({ loggedIn, userId }) => {
     //Use userId
     if (user) {
       axios
-      .post("/api/get-saved-courses", {
-        data: { 
-          user_id: userId,
+      .post("/api/get-saved-courses",
+        { 
+          email: email,
           collection: collection
         },
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.accessToken}`,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          } 
         },
-        // withCredentials: true,
-      })
+      )
       .then((response) => {
         setCourses(response.data.courses);
         console.log(courses);

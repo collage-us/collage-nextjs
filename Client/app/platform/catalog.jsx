@@ -43,7 +43,7 @@ const Catalog = ({ currData }) => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [currData, hasMore]);
-  
+
   return (
     <>
       <div className="left-col">

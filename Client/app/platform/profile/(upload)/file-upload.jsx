@@ -1,11 +1,13 @@
 'use client'
 
+import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
 import { Group, Text, rem } from "@mantine/core";
 import { Dropzone, PDF_MIME_TYPE } from "@mantine/dropzone";
 import "./file-upload.css";
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
+import axios from "axios";
 import {
   getStorage,
   ref,
@@ -46,113 +48,156 @@ const FileUpload = ({classes, setClasses}) => {
   const [transcriptFile, setTranscriptFile] = useState();
   const [scheduleFile, setScheduleFile] = useState();
   const [uid, setUid] = useState("");
+  const { user } = useAuth();
+
 
   // ----------------- Fetch Resume and Transcript files from DB -----------------
   const fetchFiles = async (fetchUid) => {
-    console.log("Get resume and transcript files from db if they exist")
+    try {
+      // const user = await firebase.auth().currentUser;
+      const resumeRef = ref(storage, `users/${fetchUid}/resume.pdf`);
+      const resumeMetadata = await getMetadata(resumeRef);
+
+      if (resumeMetadata) {
+        setResumeFileName(resumeMetadata.name);
+        setResumeText("Upload new resume");
+      }
+    } catch (error) {}
+
+    try {
+      // const user = firebase.auth().currentUser;
+      const transcriptRef = ref(storage, `users/${fetchUid}/transcript.pdf`);
+      const transcriptMetadata = await getMetadata(transcriptRef);
+      if (transcriptMetadata) {
+        setTranscriptFileName(transcriptMetadata.name);
+        setTranscriptText("Upload new transcript");
+      }
+    } catch (error) {}
   };
 
   // ----------------- Get UID from Token and set -----------------
   useEffect(() => {
-    console.log("Get UID from jwt token for file upload url")
+    axios
+      .get(`/api/current-user`, {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => {
+        setUid(response.data.uid);
+        fetchFiles(response.data.uid);
+      })
+      .catch((err) => console.error(err));
   }, []);
 
   // ----------------- Save resume URL to DB -----------------
   const saveResumeUrl = (url) => {
-    console.log("Save resume url to db")
+    const payload = {
+      resume_url: url,
+    };
+
+    axios
+      .post(`/api/update-resume`, payload, {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => {})
+      .catch((err) => console.error(err));
   };
 
   // ----------------- Handle resume upload to firebase -----------------
   const handleResumeUpload = (files) => {
-    console.log("Handle resume upload");
-    // if (files && files[0]) {
-    //   setResumeFile(files[0]);
-    //   setResumeText("Upload new resume");
-    //   setResumeFileName(files[0].name);
+    if (files && files[0]) {
+      setResumeFile(files[0]);
+      setResumeText("Upload new resume");
+      setResumeFileName(files[0].name);
 
-    //   const storageRef = ref(storage, `users/${uid}/resume.pdf`);
-    //   const uploadTask = uploadBytesResumable(storageRef, files[0]);
+      const storageRef = ref(storage, `users/${uid}/resume.pdf`);
+      const uploadTask = uploadBytesResumable(storageRef, files[0]);
 
-    //   uploadTask.on(
-    //     "state_changed",
-    //     (snapshot) => {
-    //       //can track progress here
-    //     },
-    //     (error) => {
-    //       console.error("Resume upload failed:", error);
-    //     },
-    //     () => {
-    //       getDownloadURL(uploadTask.snapshot.ref).then((url) => {
-    //         saveResumeUrl(url);
-    //       });
-    //     }
-    //   );
-    // }
+      uploadTask.on(
+        "state_changed",
+        (snapshot) => {
+          //can track progress here
+        },
+        (error) => {
+          console.error("Resume upload failed:", error);
+        },
+        () => {
+          getDownloadURL(uploadTask.snapshot.ref).then((url) => {
+            saveResumeUrl(url);
+          });
+        }
+      );
+    }
   };
   
   // ----------------- Handle transcript upload to DB -----------------
   const handleTranscriptUpload = (files) => {
     if (files && files[0]) {
-      console.log("Handle transcript upload");
-      // setTranscriptFile(files[0]);
-      // setTranscriptText("Upload new transcript");
-      // setTranscriptFileName(files[0].name);
+      setTranscriptFile(files[0]);
+      setTranscriptText("Upload new transcript");
+      setTranscriptFileName(files[0].name);
 
-      // // Upload the file to Firebase Storage
-      // const storageRef = ref(storage, `users/${uid}/transcript.pdf`);
-      // const uploadTask = uploadBytesResumable(storageRef, files[0]);
+      // Upload the file to Firebase Storage
+      const storageRef = ref(storage, `users/${uid}/transcript.pdf`);
+      const uploadTask = uploadBytesResumable(storageRef, files[0]);
 
-      // uploadTask.on(
-      //   "state_changed",
-      //   (snapshot) => {
-      //     // You can track progress here if needed
-      //   },
-      //   (error) => {
-      //     console.error("Transcript upload failed:", error);
-      //   },
-      //   () => {
-      //     // Upload completed successfully
-      //     getDownloadURL(uploadTask.snapshot.ref).then((url) => {
-      //     });
-      //   }
-      // );
+      uploadTask.on(
+        "state_changed",
+        (snapshot) => {
+          // You can track progress here if needed
+        },
+        (error) => {
+          console.error("Transcript upload failed:", error);
+        },
+        () => {
+          // Upload completed successfully
+          getDownloadURL(uploadTask.snapshot.ref).then((url) => {
+          });
+        }
+      );
     }
   };
 
   // ----------------- Handle schedule ics upload to DB -----------------
   const handleScheduleUpload = (files) => {
-    console.log("Handle schedule upload");
-    // if (classes.length === 0) {
-    //   if (files && files[0]) {
-    //     setScheduleFile(files[0]);
-    //     setScheduleText("Upload new Atlas schedule");
-    //     setScheduleFileName(files[0].name);
+    if (classes.length === 0) {
+      if (files && files[0]) {
+        setScheduleFile(files[0]);
+        setScheduleText("Upload new Atlas schedule");
+        setScheduleFileName(files[0].name);
   
-    //     if (!files[0].name.endsWith(".ics")) {
-    //       alert("Please upload a valid .ics file.");
-    //       return;
-    //     }
+        if (!files[0].name.endsWith(".ics")) {
+          alert("Please upload a valid .ics file.");
+          return;
+        }
   
-    //     const formData = new FormData();
-    //     formData.append("file", files[0]);
+        const formData = new FormData();
+        formData.append("file", files[0]);
   
-    //     axios
-    //       .post("/api/upload-ics", formData, {
-    //         withCredentials: true,
-    //       })
-    //       .then((response) => {
-    //         setClasses(response.data);
-    //         setUpload(true)
-    //         console.log("Uploaded and received events:", response.data);
-    //       })
-    //       .catch((error) => {
-    //         console.error("Error uploading .ics file:", error);
-    //         alert("Failed to upload .ics file. Please try again.");
-    //       })
-    //   }
-    // } else {
-    //   alert("Please delete schedule before uploading new ics file")
-    // }
+        axios
+          .post("/api/upload-ics", formData, {
+            headers: {
+              "Authorization": `Bearer ${user.accessToken}`,
+            },
+          })
+          .then((response) => {
+            setClasses(response.data);
+            // setUpload(true)
+            console.log("Uploaded and received events:", response.data);
+          })
+          .catch((error) => {
+            console.error("Error uploading .ics file:", error);
+            alert("Failed to upload .ics file. Please try again.");
+          })
+      }
+    } else {
+      alert("Please delete schedule before uploading new ics file")
+    }
   };
 
   return (

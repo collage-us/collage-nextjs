@@ -3,15 +3,16 @@ from flask import request, jsonify
 import flask
 import collage_server as collage
 from flask_jwt_extended import jwt_required, get_jwt
-
+from collage_server.firebase import auth
+from collage_server.server.main import firebase_jwt_required
 
 # Return all followers for a given user.
-@collage.app.route('/api/followers/', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/connections', methods=['GET'])
+@firebase_jwt_required
 def get_followers():
     # MAKE SURE TO SET THE ...id NAME AS "id" SO THE NETWORK COMPONENT WORKS
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
         cursor.execute("""
@@ -49,11 +50,11 @@ def get_followers():
 
 
 # Return all users a given user is following.
-@collage.app.route('/api/following/', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/following', methods=['GET'])
+@firebase_jwt_required
 def get_following():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
         cursor.execute("""
@@ -91,11 +92,11 @@ def get_following():
 
 
 # Return all follow requests a user has
-@collage.app.route('/api/requests/', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/requests', methods=['GET'])
+@firebase_jwt_required
 def get_requests():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
 
     request_type = request.args.get("requestType", default="incoming")
 
@@ -150,11 +151,11 @@ def get_requests():
         return jsonify({'message': 'No requests'})
 
 
-@collage.app.route('/api/discover/', methods=['GET'])
-@jwt_required()
+@collage.app.route('/api/discover', methods=['GET'])
+@firebase_jwt_required
 def get_discover():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     connection = collage.model.get_db()
 
     with connection.cursor(dictionary=True) as cursor:
@@ -218,10 +219,10 @@ def get_discover():
 
 # Follow a user by adding an entry in the connections table
 @collage.app.route('/api/follow', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def follow_user():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     data = request.get_json()
     follower_id = user_id
     followed_id = data['follow_id']
@@ -241,9 +242,11 @@ def follow_user():
 
 
 @collage.app.route('/api/accept', methods=['POST'])
+@firebase_jwt_required
 def accept_user():
+    user_info = request.user
+    followed_id = user_info['db_user_id'] # The user who received the request
     data = request.get_json()
-    followed_id = data['user_id']  # The user who received the request
     follower_id = data['follow_id']  # The user who sent the request
     connection = collage.model.get_db()
     try:
@@ -270,10 +273,10 @@ def accept_user():
 
 # Remove a follower
 @collage.app.route('/api/remove_user', methods=['DELETE'])
-@jwt_required()
+@firebase_jwt_required
 def remove_request():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     follower_id = request.args.get('follow_id')
 
     connection = collage.model.get_db()
@@ -296,10 +299,10 @@ def remove_request():
         return jsonify({'error': str(e)}), 500
 
 @collage.app.route('/api/unrequest', methods=['DELETE'])
-@jwt_required()
+@firebase_jwt_required
 def unrequest():
-    jwt_data = get_jwt()
-    user_id = jwt_data['user_id']
+    user_info = request.user
+    user_id = user_info['db_user_id']
     followed_id = request.args.get('follow_id')
 
     if not followed_id:

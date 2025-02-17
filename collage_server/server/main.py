@@ -44,7 +44,6 @@ def firebase_jwt_required(f):
             return jsonify({'error': 'Missing authorization token'}), 401
             
         id_token = auth_header.split('Bearer ')[1]
-        
         try:
             decoded_token = auth.verify_id_token(id_token)
             request.user = decoded_token
