@@ -1,10 +1,30 @@
-import React from 'react'
+'use client'
+import React, { useEffect } from 'react'
 import Navbar from './navbar'
+import { useAuth } from '@/components/auth-provider';
+import { useRouter } from 'next/navigation';
+
 export default function RootLayout({ children }) {
+  const router = useRouter();
+  const { user, loading } = useAuth();
+
+  // Prevent access of platform if not logged in
+  useEffect(() => {
+    if (!user) {
+      router.replace('/');
+    }
+  }, [user, router]);
+  if (loading || !user) {
     return (
       <div>
-        <Navbar/>
-        {children}
+        Loading...
       </div>
-    );
+    )
   }
+  return (
+    <div>
+      <Navbar/>
+      {children}
+    </div>
+  );
+}
