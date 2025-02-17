@@ -1,8 +1,10 @@
 'use client'
 
+import { useAuth } from "@/components/auth-provider";
 import React, {useState, useEffect} from "react";
 import { Switch, Button } from '@mantine/core';
 import "./notifications.css";
+import axios from "axios";
 
 
 const preferencesList = [
@@ -15,21 +17,26 @@ const preferencesList = [
   { key: "support_notifs", title: "Support notifications" },
 ];
 
-const testPreferences = {
-  "email_notifs": true,
-  "friend_requests": true,
-  "feedback_notifs": false, 
-  "scheduling_reminders": true,
-  "news_notifs": false,
-  "app_updates": false,
-  "support_notifs": false
-};
-
 export default function Notifications() {
-  const [preferences, setPreferences] = useState(testPreferences);
+  const [preferences, setPreferences] = useState({});
+  const { user } = useAuth();
 
   useEffect(() => {
-    console.log("Fetch list of preferences")
+    axios
+      .get('/api/get-notifications-preferences',
+      {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        }
+      })
+      .then((response) => {
+        console.log(response.data);
+        setPreferences(response.data);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
   }, [])
 
   const handleToggle = (key) => {
@@ -39,8 +46,24 @@ export default function Notifications() {
     }));
   };
 
-  const handleSave = () => {
-
+  const handleSave = async () => {
+    try {
+      const response = await axios.post(
+        "/api/update-notifications-preferences",
+        {
+          preferences: preferences
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        }
+      );
+      console.log("Preferences updated successfully:", response.data);
+    } catch (error) {
+      console.error("Error updating preferences:", error);
+    }
   }
 
   return (
@@ -61,7 +84,7 @@ export default function Notifications() {
         ))}
       </div>
 
-      <Button className="save-button" color="#A0C1FF">
+      <Button className="save-button" color="#A0C1FF" onClick={handleSave}>
         Save Preferences
       </Button>
     </div>
