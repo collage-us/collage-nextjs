@@ -1,7 +1,7 @@
 'use client'
 
 import { useAuth } from "@/components/auth-provider";
-import React, {useState, useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import { Switch, Button } from '@mantine/core';
 import "./notifications.css";
 import axios from "axios";
@@ -61,6 +61,7 @@ export default function Notifications() {
         }
       );
       console.log("Preferences updated successfully:", response.data);
+      //add a popup to confirm completion
     } catch (error) {
       console.error("Error updating preferences:", error);
     }

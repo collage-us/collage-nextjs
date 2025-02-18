@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from "react";
-import Profile from "./profile";
+import Profile from "./(profile)/profile";
 import Notifications from "./(notifications)/notifications";
 import { IconBellFilled, IconUserCircle } from "@tabler/icons-react";
 import "./settings.css";
