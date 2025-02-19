@@ -153,14 +153,12 @@
   position: absolute;
   bottom: -39px;
   left: 19%;
-  padding: 0;
+  padding: 5px;
   margin-left: 3.5vw;
-  width: 2vw;
-  height: 2vw;
-  min-width: 20px;
-  min-height: 20px;
-  background-color: white;
-  border: none;
+  width: 30px;
+  height: 30px;
+  background: #A0C1FF;
+  border: 1px solid #FFF;
   border-radius: 50px;
   object-fit: cover;
 }

@@ -3,7 +3,8 @@
 import React from "react";
 import { Popover, Group, Button, Text, rem } from "@mantine/core";
 import { Dropzone, IMAGE_MIME_TYPE } from "@mantine/dropzone";
-import { IconUpload, IconX } from "@tabler/icons-react";
+import { IconUpload, IconX, IconCameraPlus } from "@tabler/icons-react";
+import "./personal-info.css";
 
 export default function CameraPopover({
   opened,
@@ -26,7 +27,17 @@ export default function CameraPopover({
       {/* Popover Trigger Button */}
       <Popover.Target>
         <button onClick={onOpen} className="camera-button">
-          <img src="/images/camera-button.png" alt="Camera" className="camera" />
+          <img src="/icons/camera-button.svg" alt="Camera" className="camera" />
+          {/* <IconCameraPlus 
+            style={{
+              width: "80%",
+              height: "80%",
+              color: "#42527C",
+              background: "#A0C1FF"
+            }}
+            className="camera" 
+          /> */}
+          
         </button>
       </Popover.Target>
 
