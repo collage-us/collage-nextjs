@@ -17,7 +17,8 @@ CREATE TABLE users (
     schedule_ics_url VARCHAR(255),
     linkedin_url VARCHAR(255),
     subscribed BOOLEAN DEFAULT true,
-    followers_count INT DEFAULT 0
+    followers_count INT DEFAULT 0,
+    activities JSON
 );
 
 CREATE TABLE user_keywords (
@@ -145,4 +146,11 @@ CREATE TABLE demo_users (
     demo_id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) NOT NULL UNIQUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE actions (
+    action_id INT PRIMARY KEY AUTO_INCREMENT,
+    type VARCHAR(255) NOT NULL UNIQUE, 
+    description TEXT,
+    performed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
