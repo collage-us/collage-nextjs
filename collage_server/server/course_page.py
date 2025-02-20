@@ -225,6 +225,20 @@ def save_course():
             cursor.execute(query, (user_id, course_id))
             connection.commit()
 
+            # update action
+            try:
+                with connection.cursor(dictionary=True) as cursor:
+                    # insert new action
+                    query = """
+                        INSERT INTO actions (user_id, type, action_key)
+                        VALUES (%s, 'saved_course', %s)
+                    """
+                    cursor.execute(query, (user_id, course_id))
+                    connection.commit()
+                    cursor.close()
+            except Exception as e:
+                print(f"Error logging action: {e}")
+
             return jsonify({'message': 'Course saved successfully'})
 
     except mysql.connector.Error as err:
