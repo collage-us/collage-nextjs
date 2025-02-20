@@ -3,7 +3,7 @@ import { auth, provider } from "@/components/firebase-client";
 import React, { useState } from "react";
 import { useRouter } from 'next/navigation';
 import { Image, Title, Dialog, Text, TextInput, Button } from "@mantine/core";
-import "../auth-flow.css";
+import "../(css)/login.css";
 import { getAuth, getIdToken, signInWithPopup } from "firebase/auth";
 import axios from "axios";
 
@@ -32,7 +32,6 @@ const Login = () => {
       if (response.status == 200) {
         getIdToken(user, true);
         const data = response.data;
-        console.log(data)
         // If user has an account or not
         if (data.status === "unregistered") {
           router.push("/signup");

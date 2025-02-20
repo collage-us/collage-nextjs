@@ -10,7 +10,7 @@ export default function RootLayout({ children }) {
 
   // Prevent access of platform if not logged in
   useEffect(() => {
-    if (!user) {
+    if (!loading && !user) {
       router.replace('/');
     }
   }, [user, router]);
