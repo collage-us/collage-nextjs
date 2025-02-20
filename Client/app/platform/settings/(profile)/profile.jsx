@@ -1,0 +1,148 @@
+'use client'
+
+import { useAuth } from "@/components/auth-provider";
+import React, { useState, useEffect } from "react";
+import { TextInput, Select, Button } from '@mantine/core';
+import { DateInput } from '@mantine/dates';
+import dayjs from 'dayjs';
+import { majors } from "../../../data/majors";
+import "./profile.css";
+import axios from "axios";
+
+const profileList = [
+  { key: "full_name", title: "Name" },
+  { key: "major", title: "Major" },
+  { key: "minor", title: "Minor" },
+  { key: "college", title: "College" },
+  { key: "graduation_year", title: "Graduation Year" },
+  { key: "linkedin_url", title: "LinkedIn" },
+  { key: "enrollment_date", title: "Enrollment Date" },
+];
+
+export default function Profile() {
+  const [profile, setProfile] = useState({});
+  const [editedProfile, setEditedProfile] = useState({});
+  const { user } = useAuth();
+
+  useEffect(() => {
+    axios
+      .get('/api/get-profile-settings', {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        }
+      })
+      .then((response) => {
+        const data = response.data;
+
+        // Convert MySQL date string to a Date object for DateInput
+        if (data.enrollment_date) {
+          data.enrollment_date = new Date(data.enrollment_date);
+        }
+
+        setProfile(data);
+        setEditedProfile(data); // Initialize editedProfile with the fetched profile data
+      })
+      .catch((error) => {
+        console.error("Error fetching profile data:", error);
+      });
+  }, []);
+
+  // Handle input changes
+  const handleChange = (key, value) => {
+    setEditedProfile((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
+  // Check if any changes were made
+  const hasChanges = Object.keys(editedProfile).some(
+    (key) => profile[key] !== editedProfile[key]
+  );
+
+  // Handle form submission
+  const handleSave = async () => {
+    if (!hasChanges) return;
+
+    const updatedFields = {};
+    
+    // Only include changed fields in the request
+    Object.keys(editedProfile).forEach((key) => {
+      if (profile[key] !== editedProfile[key]) {
+        updatedFields[key] = key === "enrollment_date" 
+          ? dayjs(editedProfile[key]).format("YYYY-MM-DD") // Convert Date to MySQL format
+          : editedProfile[key];
+      }
+    });
+
+    try {
+      const response = await axios.post(
+        "/api/update-profile-info",
+        { profile: updatedFields },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        }
+      );
+
+      console.log("Profile updated successfully:", response.data);
+      setProfile(editedProfile); // Update local profile state after successful save
+    } catch (error) {
+      console.error("Error updating profile:", error);
+    }
+  };
+
+  return (
+    <div className="profile-container">
+      <h2>Edit Profile</h2>
+      <div className="profile-list">
+        {profileList.map(({ key, title }) => (
+          <div key={key} className="profile-item">
+            <span className="profile-label">{title}</span>
+
+            {key === "major" || key === "minor" ? (
+              <Select
+                placeholder={`Select your ${key}`}
+                data={majors} // Assuming `majors` is an array of major names
+                searchable
+                value={editedProfile[key] || ""}
+                onChange={(value) => handleChange(key, value)}
+                styles={{
+                  dropdown: {
+                    zIndex: 1100, // Ensure dropdown is above popups
+                  },
+                }}
+              />
+            ) : key === "enrollment_date" ? (
+              <DateInput
+                valueFormat="YYYY-MM-DD"
+                value={editedProfile[key] || null}
+                onChange={(date) => handleChange(key, date)}
+                placeholder={profile[key] ? dayjs(profile[key]).format("YYYY-MM-DD") : "Select a date"}
+              />
+            ) : (
+              <TextInput
+                value={editedProfile[key] || ""}
+                placeholder={profile[key] || ""}
+                onChange={(e) => handleChange(key, e.target.value)}
+              />
+            )}
+
+          </div>
+        ))}
+      </div>
+
+      <Button 
+        className="save-button" 
+        color="#A0C1FF" 
+        onClick={handleSave} 
+        disabled={!hasChanges} // Disable button if no changes
+      >
+        Save Profile
+      </Button>
+    </div>
+  );
+};

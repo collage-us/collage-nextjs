@@ -16,7 +16,7 @@ export default function ProfileWrapper({ loggedIn, email }) {
         {/* Profile Title */}
         <Grid.Col span={12}>
           <div>
-            <h1>{loggedIn && "My "} Profile</h1>
+            <h1 style={{ marginTop: "40px" }}>{loggedIn && "My "} Profile</h1>
           </div>
         </Grid.Col>
 

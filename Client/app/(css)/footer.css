@@ -2,11 +2,12 @@
 .footer {
     color: white;
     font-size: 0.85rem; /* Slightly smaller font size */
-    padding: 1rem 1rem; /* Minimal padding for compactness */
+    padding: 2rem 1rem; /* Minimal padding for compactness */
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
+    background: #242424;
 }
 
 /* Flex Container */

@@ -3,285 +3,297 @@
 /* --------------------------------------- */
 
 ::placeholder {
-    color: "#242424";
+  color: "#242424";
+}
+
+a:link, a:visited {
+  text-decoration: none;
+  color: black;
+}
+
+.main-grid {
+  height: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  grid-template-rows: 80px;
+}
+
+
+.navbar {
+  grid-row-start: 1;
+  grid-row-end: 2;
+  grid-column-start: 2;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  padding-right: 20px;
+}
+
+.searchbar {
+  grid-column-start: 1;
+}
+
+.filterbutton {
+  grid-column-start: 2;
+}
+
+.links {
+  grid-column-start: 3;
+}
+
+.sidebar {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  grid-row-start: 1;
+  grid-row-end: 2;
+  grid-column-start: 1;
+  grid-column-end: 2;
+  width: 100%;
+  min-width: 200px;
+  background-color: #404040;
+}
+
+.left-col {
+  grid-row-start: 2;
+  grid-column-start: 1;
+  grid-column-end: 2;
+  position: sticky; /* Makes the element sticky */
+  top: 0; /* Distance from the top of the viewport */
+  height: calc(100vh - 80px); /* Adjust to ensure it fills the viewport excluding navbar */
+  overflow-y: auto;
+}
+
+.right-col {
+  grid-row-start: 2;
+  grid-column-start: 2;
+}
+
+.full-page {
+  grid-row-start: 2;
+  grid-column: 1/3;
+}
+
+.collage-header{
+  width: 50%;
+  height: auto;
+}
+
+.profile {
+  grid-column-start: 1;
+  grid-column-end: 2;
+  grid-row-start: 1;
+}
+
+.search {
+  margin: auto;
+}
+
+.wrapper-grid {
+  display: grid;
+  column-gap: 20px;
+  align-items: center;
+  padding: 0 20px;
+  row-gap: 20px;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: auto;
+  margin-top: 25px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.card {
+  grid-column-start: auto span 1;
+  grid-row-start: auto span 1;
+}
+
+.card:hover {
+  cursor: pointer;
+}
+
+.card-header {
+  padding: 10px;
+}
+
+.filter-borders {
+  border-width: thin;
+  border-style: solid;
+  border-radius: 10px;
+  margin: 10px;
+  padding: 10px;
+}
+
+.filters-footer {
+  display: inline-flex;
+  width: 100%;
+  margin-right: 10px;
+  justify-content: right;
+}
+
+.confirm-button {
+  padding: 15px 5px 0px 0px;
+}
+
+.cancel-button {
+  padding: 15px 5px 0px 5px;
+}
+
+.nav-link {
+  display: inline-block;
+  color: inherit;
+  padding: 3px 10px;
+  border-radius: 30px;
+}
+
+.nav-link.active {
+  border-style: solid;
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  margin: 0;
+}
+
+.nav-link.active.explore{
+  border-color: #FF7C7C;
+  background-color: #F7E2E2;
+}
+
+.nav-link.active.network{
+  border-color: #424B5C;
+  background-color: #A0C1FF;
+}
+
+.nav-link.active.messages{
+  border-color: #87D097;
+  background-color: #C0FFC6;
+}
+
+.nav-link.active.profile{
+  border-color: #675D4D;
+  background-color: #FFE6C1;
+}
+
+.active.settings {
+  border-color:#A0C1FF;
+  color: #A0C1FF;
+}
+
+.settings {
+  border: 1px solid #747474;
+  background: #F0F0F0;
+  border-radius: 7px;
+  padding: 2px 2px;
+}
+
+@media screen and (min-width: 1700px){
+  .wrapper-grid {
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
   }
-  
-  a:link, a:visited {
-    text-decoration: none;
-    color: black;
+}
+
+@media screen and (max-width: 1200px) {
+  .wrapper-grid {
+    grid-template-columns: 1fr 1fr 1fr;
   }
-  
-  .main-grid {
-    height: 100%;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 4fr;
-    grid-template-rows: 80px;
+}
+
+@media screen and (max-width: 1000px) {
+  .wrapper-grid {
+    grid-template-columns: 1fr 1fr;
   }
-  
-  
-  .navbar {
-    grid-row-start: 1;
-    grid-row-end: 2;
-    grid-column-start: 2;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    justify-content: center;
-    width: 100%;
-    padding-right: 20px;
-  }
-  
-  .searchbar {
-    grid-column-start: 1;
-  }
-  
-  .filterbutton {
-    grid-column-start: 2;
-  }
-  
-  .links {
-    grid-column-start: 3;
-  }
-  
+}
+
+/* MOBILE TOPBAR */
+.mobile-topbar {
+  display: none;
+}
+
+.mobile-profile-pic {
+  display: none;
+}
+
+/* MOBILE FOOTER - FIXED AT BOTTOM */
+.mobile-footer {
+  display: none; 
+}
+
+.mobile-popover {
+  display: none;
+}
+
+/* --------------------------------------- */
+/* MEDIA QUERIES FOR MOBILE               */
+/* --------------------------------------- */
+@media screen and (max-width: 768px) {
+  /* Hide the sidebar in mobile */
   .sidebar {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    justify-content: center;
-    grid-row-start: 1;
-    grid-row-end: 2;
-    grid-column-start: 1;
-    grid-column-end: 2;
-    width: 100%;
-    min-width: 200px;
-    background-color: #404040;
+    padding-top: 20px;
+    padding-bottom: 15px;
   }
-  
-  .left-col {
-    grid-row-start: 2;
-    grid-column-start: 1;
-    grid-column-end: 2;
-    position: sticky; /* Makes the element sticky */
-    top: 0; /* Distance from the top of the viewport */
-    height: calc(100vh - 80px); /* Adjust to ensure it fills the viewport excluding navbar */
-    overflow-y: auto;
-  }
-  
-  .right-col {
-    grid-row-start: 2;
-    grid-column-start: 2;
-  }
-  
-  .full-page {
-    grid-row-start: 2;
-    grid-column: 1/3;
-  }
-  
+
   .collage-header{
-    width: 50%;
+    width: 30%;
     height: auto;
   }
-  
-  .profile {
-    grid-column-start: 1;
-    grid-column-end: 2;
-    grid-row-start: 1;
-  }
-  
-  .search {
-    margin: auto;
-  }
-  
-  .wrapper-grid {
-    display: grid;
-    column-gap: 20px;
-    align-items: center;
-    padding: 0 20px;
-    row-gap: 20px;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    grid-template-rows: auto;
-    margin-top: 25px;
-    margin-left: 10px;
-    margin-right: 10px;
-  }
-  
-  .card {
-    grid-column-start: auto span 1;
-    grid-row-start: auto span 1;
-  }
-  
-  .card:hover {
-    cursor: pointer;
-  }
-  
-  .card-header {
-    padding: 10px;
-  }
-  
-  .filter-borders {
-    border-width: thin;
-    border-style: solid;
-    border-radius: 10px;
-    margin: 10px;
-    padding: 10px;
-  }
-  
-  .filters-footer {
-    display: inline-flex;
-    width: 100%;
-    margin-right: 10px;
-    justify-content: right;
-  }
-  
-  .confirm-button {
-    padding: 15px 5px 0px 0px;
-  }
-  
-  .cancel-button {
-    padding: 15px 5px 0px 5px;
-  }
-  
-  .nav-link {
-    display: inline-block;
-    color: inherit;
-    padding: 3px 10px;
-    border-radius: 30px;
-  }
-  
-  .nav-link.active {
-    border-style: solid;
-    font-size: inherit;
-    font-family: inherit;
-    font-weight: inherit;
-    margin: 0;
-  }
-  
-  .nav-link.active.explore{
-    border-color: #FF7C7C;
-    background-color: #F7E2E2;
-  }
-  
-  .nav-link.active.network{
-    border-color: #424B5C;
-    background-color: #A0C1FF;
-  }
-  
-  .nav-link.active.messages{
-    border-color: #87D097;
-    background-color: #C0FFC6;
-  }
-  
-  .nav-link.active.profile{
-    border-color: #675D4D;
-    background-color: #FFE6C1;
-  }
-  
-  @media screen and (min-width: 1700px){
-    .wrapper-grid {
-      grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-    }
-  }
-  
-  @media screen and (max-width: 1200px) {
-    .wrapper-grid {
-      grid-template-columns: 1fr 1fr 1fr;
-    }
-  }
-  
-  @media screen and (max-width: 1000px) {
-    .wrapper-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  
-  /* MOBILE TOPBAR */
-  .mobile-topbar {
-    display: none;
+
+  /* Use Flexbox for .main-grid to stack content */
+  .main-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    /* Add padding-bottom so your content is above the fixed footer */
+    padding-bottom: 70px; 
   }
 
-  .mobile-profile-pic {
-    display: none;
-  }
-
-  /* MOBILE FOOTER - FIXED AT BOTTOM */
-  .mobile-footer {
+  /* The original .navbar will be hidden or replaced, so no changes needed unless you want to remove it altogether. */
+  .navbar {
     display: none; 
   }
-
+  
   .mobile-popover {
-    display: none;
+    display: block;
   }
+  
 
-  /* --------------------------------------- */
-  /* MEDIA QUERIES FOR MOBILE               */
-  /* --------------------------------------- */
-  @media screen and (max-width: 768px) {
-    /* Hide the sidebar in mobile */
-    .sidebar {
-      padding-top: 20px;
-      padding-bottom: 15px;
-    }
-  
-    .collage-header{
-      width: 30%;
-      height: auto;
-    }
-  
-    /* Use Flexbox for .main-grid to stack content */
-    .main-grid {
+  @media screen and (max-width: 768px){
+    .mobile-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #eee;
       display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      /* Add padding-bottom so your content is above the fixed footer */
-      padding-bottom: 70px; 
+      justify-content: space-around;
+      align-items: center;
+      padding: 5px 0;
+      border-top: 1px solid #ccc;
+      z-index: 999;
     }
-  
-    /* The original .navbar will be hidden or replaced, so no changes needed unless you want to remove it altogether. */
-    .navbar {
-      display: none; 
-    }
-    
-    .mobile-popover {
-      display: block;
-    }
-    
 
-    @media screen and (max-width: 768px){
-      .mobile-footer {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        background-color: #eee;
-        display: flex;
-        justify-content: space-around;
-        align-items: center;
-        padding: 5px 0;
-        border-top: 1px solid #ccc;
-        z-index: 999;
-      }
-
-      .mobile-footer a {
-        text-decoration: none;
-        color: black;
-      }
-
-      .mobile-topbar {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-evenly;
-        background-color: #f5f5f5;
-        padding: 10px;
-        gap: 10px;
-      }
+    .mobile-footer a {
+      text-decoration: none;
+      color: black;
     }
-  
-    /* Make cards single column if you prefer */
-    .wrapper-grid {
+
+    .mobile-topbar {
+      width: 100%;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      background-color: #f5f5f5;
       padding: 10px;
+      gap: 10px;
     }
   }
+
+  /* Make cards single column if you prefer */
+  .wrapper-grid {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+  }
+}

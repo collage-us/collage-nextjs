@@ -5,6 +5,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import "./globals.css";
 import '@mantine/core/styles.css';
 import '@mantine/dropzone/styles.css';
+import '@mantine/dates/styles.css';
 
 
 const geistSans = Geist({
