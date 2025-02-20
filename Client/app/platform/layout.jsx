@@ -13,7 +13,7 @@ export default function RootLayout({ children }) {
     if (!loading && !user) {
       router.replace('/');
     }
-  }, [user, router]);
+  }, [user, loading, router]);
   if (loading || !user) {
     return (
       <div>
