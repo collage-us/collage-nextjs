@@ -116,6 +116,40 @@ def upload_ics():
                         cursor.execute(insert_days_query, (schedule_id, day))
 
                 connection.commit()
+
+                # update actions
+                try:
+                    with connection.cursor(dictionary=True) as cursor:
+                        # make sure there are only 5 actions
+                        count_query = """
+                            SELECT COUNT(*) AS action_count
+                            FROM actions
+                            WHERE user_id = %s
+                        """
+                        cursor.execute(count_query, (user_id,))
+                        action_count = cursor.fetchone()['action_count']
+
+                        # if there are >= 5, delete the oldest action
+                        if action_count >= 5:
+                            deletion = """
+                                DELETE FROM actions
+                                WHERE user_id = %s
+                                ORDER BY performed_at ASC
+                                LIMIT 1
+                            """
+                            cursor.execute(deletion, (user_id,))
+                            cursor.commit()
+
+                        # insert new action
+                        query = """
+                            INSERT INTO actions (user_id, action_type)
+                            VALUES (%s, 'sched_upload')
+                        """
+                        cursor.execute(query, (user_id,))
+                        connection.commit()
+                        cursor.close()
+                except Exception as e:
+                    print(f"Error logging schedule upload action: {e}")
             
             except Exception as e:
                 connection.rollback()

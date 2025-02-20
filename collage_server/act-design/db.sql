@@ -150,7 +150,7 @@ CREATE TABLE demo_users (
 CREATE TABLE actions (
     action_id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,
-    type VARCHAR(255) NOT NULL, 
+    action_type VARCHAR(255) NOT NULL, 
     action_key INT,
     performed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(user_id)
