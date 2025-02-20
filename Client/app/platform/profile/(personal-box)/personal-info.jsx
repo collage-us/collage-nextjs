@@ -230,16 +230,16 @@ const Personal = ({ loggedIn, email }) => {
               <div className='logout'>
                 <Link
                   style={{
-                    padding: "10px 15px",
-                    backgroundColor: "rgba(189, 189, 189, 1)",
-                    borderRadius: "20px",
-                    color: "white",
-                    textDecoration: "none",
+                    // padding: "10px 15px",
+                    // backgroundColor: "rgba(189, 189, 189, 1)",
+                    // borderRadius: "20px",
+                    color: "red",
+                    textDecoration: "underline",
                   }}
                   onClick={() => logout()}
                   href="/"
                 >
-                  Logout
+                  logout
                 </Link>
               </div>
             }

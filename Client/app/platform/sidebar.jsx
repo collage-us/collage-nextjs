@@ -20,6 +20,7 @@ const Sidebar = () => {
     credits_completed: "",
     enrollment_date: "",
   });
+  const [registration, setRegistration] = useState("");
 
   useEffect(() => {
     if (user) {
@@ -30,7 +31,7 @@ const Sidebar = () => {
           Authorization: `Bearer ${user.accessToken}`,
         },
       })
-      .then((response) => setData(response.data))
+      .then((response) => {setData(response.data); setRegistration("WN '25");})
       .catch((err) => console.error(err));
     }
   }, [user]);
@@ -91,7 +92,7 @@ const Sidebar = () => {
           <p>{data.graduation_year}</p>
           <p>{data.credits_completed}</p>
           {/* <p>23</p> */}
-          <p>WN '25</p>
+          <p>{registration}</p>
         </div>
       </div>
 
