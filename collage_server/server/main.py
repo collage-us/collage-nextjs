@@ -89,7 +89,11 @@ def login():
             result = cursor.fetchone()
 
             # If user hasn't registered before
-            if result is None:
+            if result is None or result['full_name'] == "placeholder":
+                if result is not None and result['full_name'] == "placeholder":
+                    cursor.execute("DELETE FROM users WHERE email = %s",
+                      (result["email"],))
+                    connection.commit()
                 # Insert placeholder user info to get user_id
                 insert_new_query = """
                     INSERT INTO users (email, profile_img_url, full_name, is_demo)
@@ -122,7 +126,7 @@ def login():
                 }
                 auth.set_custom_user_claims(user_info['uid'], custom_claims)
                 return response, 200
-
+            
             user_id = result['user_id']
             
             # Alex made a mistake, keep this query here to reupdate everyone's profile picture information
@@ -136,7 +140,7 @@ def login():
 
                 connection.commit()
             # ----------------------------------- Keep this here -----------------------------------
-            jwt_token = create_access_token(
+            jwt_token = create_access_token( # get rid of jwt tokens soon, using firebase auth now
                 identity=user_info['email'],
                 additional_claims={
                     "user_id": user_id,
@@ -422,7 +426,8 @@ def get_user_stats():
         WHERE user_id = %s
     """
     cursor.execute(credits_completed_query, (user_id,))
-    credits_completed = cursor.fetchone()['credits_completed']
+    credits = cursor.fetchone()
+    credits_completed = 0 if credits is None else credits['credits_completed']
 
     enrollment_date_query = """
         SELECT enrollment_date
@@ -430,7 +435,9 @@ def get_user_stats():
         WHERE user_id = %s
     """
     cursor.execute(enrollment_date_query, (user_id,))
-    enrollment_date = cursor.fetchone()['enrollment_date']
+    enrollment_date = cursor.fetchone()
+    print(enrollment_date)
+    enrollment_date = datetime.date(2020,1,1) if enrollment_date is None else enrollment_date['enrollment_date']
 
     connection.close()
 
@@ -528,7 +535,7 @@ def delete():
 
     # Execute a query
     cursor.execute("DELETE FROM users WHERE email = %s",
-                   ('jadensun@umich.edu',))
+                   ('leohchoi@utexas.edu',))
     conn.commit()
     conn.close()
     print('jaden deleted')

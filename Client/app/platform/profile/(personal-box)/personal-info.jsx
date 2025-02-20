@@ -95,7 +95,8 @@ const Personal = ({ loggedIn, email }) => {
           }
         }
       );
-      navigate("/");
+      console.log(response)
+      user.accessToken = "-1";
     } catch (error) {
       console.error("Eror on Sign out:", error);
     }
@@ -235,7 +236,8 @@ const Personal = ({ loggedIn, email }) => {
                     color: "white",
                     textDecoration: "none",
                   }}
-                  href='/'
+                  onClick={() => logout()}
+                  href="/"
                 >
                   Logout
                 </Link>
