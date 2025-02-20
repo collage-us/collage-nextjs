@@ -5,50 +5,85 @@ import React, { useState, useEffect } from "react";
 import { IconCalendarWeekFilled } from "@tabler/icons-react";
 import "./sidebar.css";
 import axios from "axios";
+import useSWR from 'swr';
+
+// --- SWR Fetcher for /api/student ---
+async function studentFetcher([url, token]) {
+  if (!url || !token) return null;
+  const response = await axios.get(url, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return response.data;
+}
+
+function formatDate(dateString) {
+  const date = new Date(dateString);
+  const month = date.toLocaleString("en-US", {
+    month: "long",
+    timeZone: "UTC",
+  });
+  const day = date.getUTCDate();
+  return `${month} ${day}`;
+}
 
 const Sidebar = () => {
   const { user } = useAuth();
-  const [data, setData] = useState({
-    prof_pic: null,
-    full_name: "",
-    major: "",
-    minor: "",
-    college: "",
-    profile_viewers: 0,
-    follower_count: 0,
-    graduation_year: "",
-    credits_completed: "",
-    enrollment_date: "",
-  });
-  const [registration, setRegistration] = useState("");
+  // const [data, setData] = useState({
+  //   prof_pic: null,
+  //   full_name: "",
+  //   major: "",
+  //   minor: "",
+  //   college: "",
+  //   profile_viewers: 0,
+  //   follower_count: 0,
+  //   graduation_year: "",
+  //   credits_completed: "",
+  //   enrollment_date: "",
+  // });
+  const [registration, setRegistration] = useState('');
+
+  const {
+    data: userData,
+    error,
+    isLoading,
+  } = useSWR(
+    user ? ['/api/student', user.accessToken] : null,
+    studentFetcher
+  );
 
   useEffect(() => {
-    if (user) {
-      axios
-      .get(`/api/student`, {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${user.accessToken}`,
-        },
-      })
-      .then((response) => {setData(response.data); setRegistration("WN '25");})
-      .catch((err) => console.error(err));
+    if (userData) {
+      setRegistration("WN '25");
     }
-  }, [user]);
+  }, [userData]);
 
-  function formatDate(dateString) {
-    // Create a new Date object from the date string
-    const date = new Date(dateString);
-
-    // Extract the month and day in UTC
-    const month = date.toLocaleString("en-US", {
-      month: "long",
-      timeZone: "UTC",
-    });
-    const day = date.getUTCDate();
-
-    return `${month} ${day}`;
+  if (isLoading) {
+    return <div className="full-bar">Loading profile...</div>;
   }
+
+  if (error) {
+    return (
+      <div className="full-bar">
+        <p style={{ color: 'red' }}>Error loading user data.</p>
+      </div>
+    )
+  }
+
+  const data = userData || {
+    prof_pic: null,
+    full_name: '',
+    major: '',
+    minor: '',
+    college: '',
+    profile_viewers: 0,
+    follower_count: 0,
+    graduation_year: '',
+    credits_completed: '',
+    enrollment_date: '',
+  };
 
   return (
     <div className='full-bar'>

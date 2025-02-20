@@ -1,135 +1,148 @@
-'use client'
-import { useAuth } from "@/components/auth-provider";
-import React, { useState, useEffect } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { 
-    Popover,
-    Checkbox,
-    CheckboxGroup,
-    ScrollArea,
-    TextInput,
-    Button,
-    rem,
-    Group,
-    Text,
-    Image } from "@mantine/core";
-import "@mantine/core/styles/Button.css";
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import axios from 'axios';
+import useSWR from 'swr';          // <-- SWR import
+import { useAuth } from '@/components/auth-provider';
 import {
-    IconSearch,
-    IconChevronDown,
-    IconChevronUp,
-    IconAdjustmentsHorizontal,
-    IconSettings
-  } from "@tabler/icons-react";
-import axios from "axios";
-import "./navbar.css";
-import Catalog from "./catalog"
+  Popover,
+  Checkbox,
+  CheckboxGroup,
+  ScrollArea,
+  TextInput,
+  Button,
+  rem,
+  Group,
+  Text,
+  Image,
+} from '@mantine/core';
+import {
+  IconSearch,
+  IconChevronDown,
+  IconChevronUp,
+  IconAdjustmentsHorizontal,
+  IconSettings,
+} from '@tabler/icons-react';
+import '@mantine/core/styles/Button.css';
+import './navbar.css';
+import Catalog from './catalog';
 
+// --- SWR Fetchers ---
+async function filtersFetcher([url, token]) {
+  if (!url || !token) return [];
 
-export default function navbar() {
-  //pass in a state to navbar that reflects the page being selected
-  //also pass in search query and filters to navbar
-  const pathname = usePathname();
-  const searchIcon = <IconSearch style={{ width: rem(16), height: rem(16) }} />;
-  const filterIcon = (
-    <IconAdjustmentsHorizontal style={{ width: rem(16), height: rem(16) }} />
+  const response = await axios.post(
+    url,
+    { Filter: 'Filtering' },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+    }
   );
-  const [opened, setOpened] = useState(false);
-  const [mobileOpened, setMobileOpened] = useState(false);
-  const [value, setValue] = useState([]);
-  const [filters, setFilters] = useState([]);
-  const [search, setSearch] = useState("");
-  const [currData, setCurrData] = useState([]);
-  const [fetchedFilters, setFetchedFilters] = useState([]);
-  // const [profImg, setProfImg] = useState("");
-  const profImg = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1R945WJ8P9hrDKd9WcXf0wmYbj4LodxpiwQ&s";
+  return response.data;
+}
+
+async function searchFetcher([url, token, searchString, filters]) {
+  if (!url || !token) return { results: [] };
+
+  const response = await axios.post(
+    url,
+    {
+      search_string: searchString,
+      filters,
+    },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+  return response.data;
+}
+
+
+export default function Navbar() {
+  const pathname = usePathname();
   const { user } = useAuth();
 
-  const fetchFilters = async () => {
-    if (user) {
-      try {
-        const response = await axios.post(
-          "/api/filters",
-          {
-            "Filter": "Filtering"
-          },
-          {
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${user.accessToken}`,
-            },
-          }
-        );
-        setFetchedFilters(response.data);
-      } catch (error) {
-        console.error("Error fetching filters:", error);
-      }
+  // Local states for search UI
+  const [search, setSearch] = useState('');
+  const [filters, setFilters] = useState([]);
+  const [value, setValue] = useState([]); // used for temporary filter UI
+  const [opened, setOpened] = useState(false);
+  const [mobileOpened, setMobileOpened] = useState(false);
+
+  // --- SWR for Filters ---
+  const {
+    data: swrFilters,        // The fetched filters
+    error: filtersError,
+    isLoading: filtersLoading,
+  } = useSWR(
+    // Key: only fetch if user is present
+    user ? ['/api/filters', user.accessToken] : null,
+    filtersFetcher
+  );
+
+  // We'll store them in a local variable (or you could store them in state if needed):
+  const fetchedFilters = swrFilters || [];
+
+  // --- SWR for Search ---
+  const {
+    data: searchData,        // The fetched search results
+    error: searchError,
+    isLoading: searchLoading,
+  } = useSWR(
+    // Key: only fetch if user is present
+    user ? ['/api/search', user.accessToken, search, filters] : null,
+    searchFetcher
+  );
+
+  // If the search endpoint returns { results: [...] }, we can destructure that:
+  const currData = searchData?.results || [];
+
+  // Example placeholder image
+  const profImg =
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1R945WJ8P9hrDKd9WcXf0wmYbj4LodxpiwQ&s';
+
+  // Called on Enter key in search input
+  function handleEnterKey(e) {
+    if (e.key === 'Enter') {
+      // Optionally do something here—SWR will already re-fetch whenever
+      // `search` changes, so you might not need an explicit call.
+      console.log('Enter pressed, searching...');
     }
-  };
-
-  const handleSearch = async () => {
-    if (user) {
-      try {
-        const response = await axios.post(
-          "/api/search",
-          {
-            search_string: search,
-            filters: filters,
-          },
-          {
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${user.accessToken}`,
-            },
-          }
-        );
-        setCurrData(response.data.results); 
-      } catch (error) {
-        console.error("Error fetching search results:", error);
-      }
-    }
-  };
-  
-
-  useEffect(() => {
-    handleSearch();
-  }, [filters, user]);
-
-  useEffect(() => {
-    fetchFilters();
-  }, [user]);
+  }
 
   return (
     <div className='main-grid'>
       <div className='sidebar'>
-        <Image src="/images/full-logo-white.png" className='collage-header' />
+        <Image src='/images/full-logo-white.png' className='collage-header' />
       </div>
-      {/* -------------------------------------------- */}
-      {/* MOBILE TOP-BAR: profile pic, search, filters */}
-      {/* -------------------------------------------- */}
-      {usePathname() === "/platform" && (
+
+      {/* MOBILE TOP-BAR */}
+      {pathname === '/platform' && (
         <div className='mobile-topbar'>
-          {/* Example placeholder image or user profile pic */}
           <img src={profImg} alt='Profile' className='mobile-profile-pic' />
 
           <TextInput
             styles={{
-              input: { backgroundColor: "#E4E4E4" },
-              section: { color: "black" },
-              root: { width: "100%" },
+              input: { backgroundColor: '#E4E4E4' },
+              section: { color: 'black' },
+              root: { width: '100%' },
             }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                handleSearch();
-              }
-            }}
+            onKeyDown={handleEnterKey}
             value={search}
             onChange={(e) => setSearch(e.currentTarget.value)}
-            leftSection={searchIcon}
+            leftSection={<IconSearch style={{ width: rem(16), height: rem(16) }} />}
             radius='xl'
             placeholder='Search...'
           />
+
           <Popover
             width={300}
             opened={mobileOpened}
@@ -145,50 +158,47 @@ export default function navbar() {
               <Button
                 styles={{
                   root: {
-                    color: "#242424",
-                    fontWeight: "normal",
-                    width: "90px",
+                    color: '#242424',
+                    fontWeight: 'normal',
+                    width: '90px',
                   },
                 }}
-                autoContrast='false'
                 variant='filled'
                 color='#E4E4E4'
                 radius='xl'
                 onClick={() => {
-                  if (mobileOpened === false) {
+                  if (!mobileOpened) {
                     setMobileOpened(true);
                   } else {
                     setMobileOpened(false);
                     setValue(filters);
                   }
                 }}
-                leftSection={filterIcon}
-                rightSection={
-                  opened ? (
-                    <IconChevronUp size={14} />
-                  ) : (
-                    <IconChevronDown size={14} />
-                  )
-                }
-              ></Button>
+                leftSection={<IconAdjustmentsHorizontal style={{ width: rem(16), height: rem(16) }} />}
+                rightSection={opened ? <IconChevronUp size={14} /> : <IconChevronDown size={14} />}
+              />
             </Popover.Target>
             <Popover.Dropdown
               styles={{
-                dropdown: { color: "black", backgroundColor: "white" },
+                dropdown: { color: 'black', backgroundColor: 'white' },
               }}
               radius='md'
             >
+              {/* Check if filters are loading or error */}
+              {filtersLoading && <Text>Loading filters...</Text>}
+              {filtersError && <Text color='red'>Error loading filters!</Text>}
+
               <CheckboxGroup value={value} onChange={setValue}>
                 {fetchedFilters.map((category) => (
                   <div key={category.category}>
                     <Text ta='center'>{category.category}</Text>
                     <div className='filter-borders'>
                       <ScrollArea h={200} offsetScrollbars>
-                        {category.filters.map((filter) => (
+                        {category.filters.map((f) => (
                           <Checkbox
-                            key={filter.filter_name}
-                            value={filter.filter_name}
-                            label={filter.filter_value}
+                            key={f.filter_name}
+                            value={f.filter_name}
+                            label={f.filter_value}
                           />
                         ))}
                       </ScrollArea>
@@ -196,11 +206,11 @@ export default function navbar() {
                   </div>
                 ))}
               </CheckboxGroup>
+
               <div className='filters-footer'>
                 <div className='confirm-button'>
                   <Button
-                    styles={{ root: { color: "black" } }}
-                    autoContrast='false'
+                    styles={{ root: { color: 'black' } }}
                     variant='filled'
                     color='#D9D9D9'
                     radius='xl'
@@ -215,8 +225,7 @@ export default function navbar() {
                 </div>
                 <div className='cancel-button'>
                   <Button
-                    styles={{ root: { color: "black" } }}
-                    autoContrast='false'
+                    styles={{ root: { color: 'black' } }}
                     variant='filled'
                     color='#D9D9D9'
                     radius='xl'
@@ -231,29 +240,24 @@ export default function navbar() {
               </div>
             </Popover.Dropdown>
           </Popover>
-          </div>
+        </div>
       )}
-      {/* ------------------------------------------------- */}
-      {/* DESKTOP NAVBAR: remains at the top-right as before */}
-      {/* ------------------------------------------------- */}
+
+      {/* DESKTOP NAVBAR */}
       <div className='navbar'>
-        <Group grow justify='space-between' style={{ width: "100%" }}>
-          {usePathname() === "/platform" && (
+        <Group grow justify='space-between' style={{ width: '100%' }}>
+          {pathname === '/platform' && (
             <>
               <TextInput
                 styles={{
-                  input: { backgroundColor: "#E4E4E4" },
-                  section: { color: "black" },
-                  root: { width: "90%", marginLeft: "30px" },
+                  input: { backgroundColor: '#E4E4E4' },
+                  section: { color: 'black' },
+                  root: { width: '90%', marginLeft: '30px' },
                 }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    handleSearch();
-                  }
-                }}
+                onKeyDown={handleEnterKey}
                 value={search}
                 onChange={(e) => setSearch(e.currentTarget.value)}
-                leftSection={searchIcon}
+                leftSection={<IconSearch style={{ width: rem(16), height: rem(16) }} />}
                 radius='xl'
                 placeholder='Search for a course, professor, subject, etc.'
               />
@@ -272,17 +276,16 @@ export default function navbar() {
                   <Button
                     styles={{
                       root: {
-                        color: "#242424",
-                        fontWeight: "normal",
-                        width: "90px",
+                        color: '#242424',
+                        fontWeight: 'normal',
+                        width: '90px',
                       },
                     }}
-                    autoContrast='false'
                     variant='filled'
                     color='#E4E4E4'
                     radius='xl'
                     onClick={() => {
-                      if (opened === false) {
+                      if (!opened) {
                         setOpened(true);
                       } else {
                         setOpened(false);
@@ -290,11 +293,7 @@ export default function navbar() {
                       }
                     }}
                     rightSection={
-                      opened ? (
-                        <IconChevronUp size={14} />
-                      ) : (
-                        <IconChevronDown size={14} />
-                      )
+                      opened ? <IconChevronUp size={14} /> : <IconChevronDown size={14} />
                     }
                   >
                     All filters
@@ -302,21 +301,24 @@ export default function navbar() {
                 </Popover.Target>
                 <Popover.Dropdown
                   styles={{
-                    dropdown: { color: "black", backgroundColor: "white" },
+                    dropdown: { color: 'black', backgroundColor: 'white' },
                   }}
                   radius='md'
                 >
+                  {filtersLoading && <Text>Loading filters...</Text>}
+                  {filtersError && <Text color='red'>Error loading filters!</Text>}
+
                   <CheckboxGroup value={value} onChange={setValue}>
                     {fetchedFilters.map((category) => (
                       <div key={category.category}>
                         <Text ta='center'>{category.category}</Text>
                         <div className='filter-borders'>
                           <ScrollArea h={200} offsetScrollbars>
-                            {category.filters.map((filter) => (
+                            {category.filters.map((f) => (
                               <Checkbox
-                                key={filter.filter_name}
-                                value={filter.filter_name}
-                                label={filter.filter_value}
+                                key={f.filter_name}
+                                value={f.filter_name}
+                                label={f.filter_value}
                               />
                             ))}
                           </ScrollArea>
@@ -327,8 +329,7 @@ export default function navbar() {
                   <div className='filters-footer'>
                     <div className='confirm-button'>
                       <Button
-                        styles={{ root: { color: "black" } }}
-                        autoContrast='false'
+                        styles={{ root: { color: 'black' } }}
                         variant='filled'
                         color='#D9D9D9'
                         radius='xl'
@@ -343,8 +344,7 @@ export default function navbar() {
                     </div>
                     <div className='cancel-button'>
                       <Button
-                        styles={{ root: { color: "black" } }}
-                        autoContrast='false'
+                        styles={{ root: { color: 'black' } }}
                         variant='filled'
                         color='#D9D9D9'
                         radius='xl'
@@ -364,74 +364,85 @@ export default function navbar() {
           <Group
             gap='xs'
             justify='right'
-            style={{ marginRight: "10px", width: "30%" }}
+            style={{ marginRight: '10px', width: '30%' }}
           >
             <Link
-              href = "/platform"
-              className={`nav-link ${usePathname() === "/platform" ? "active explore" : ""}`}
+              href='/platform'
+              className={`nav-link ${pathname === '/platform' ? 'active explore' : ''}`}
             >
               Explore
             </Link>
             <Link
-              href = "/platform/network"
-              className={`nav-link ${usePathname().startsWith("/platform/network") ? "active network" : ""}`}
+              href='/platform/network'
+              className={`nav-link ${
+                pathname.startsWith('/platform/network') ? 'active network' : ''
+              }`}
             >
               Network
             </Link>
             <Link
-              href = "/platform/messages"
-              className={`nav-link ${usePathname().startsWith("/platform/messages") ? "active messages" : ""}`}
+              href='/platform/messages'
+              className={`nav-link ${
+                pathname.startsWith('/platform/messages') ? 'active messages' : ''
+              }`}
             >
               Activity
             </Link>
             <Link
-              href = "/platform/profile/my-profile"
-              className={`nav-link ${usePathname().startsWith("/platform/profile/my-profile") ? "active profile" : ""}`}
+              href='/platform/profile/my-profile'
+              className={`nav-link ${
+                pathname.startsWith('/platform/profile/my-profile') ? 'active profile' : ''
+              }`}
             >
               Profile
             </Link>
-            <Link
-              href = "/platform/settings"
-              style={{ display: "flex", alignItems: "center" }}
-            >
-              <IconSettings 
-                className={`${usePathname().startsWith("/platform/settings") ? "active settings" : "settings"}`}
+            <Link href='/platform/settings' style={{ display: 'flex', alignItems: 'center' }}>
+              <IconSettings
+                className={`${
+                  pathname.startsWith('/platform/settings') ? 'active settings' : 'settings'
+                }`}
               />
             </Link>
           </Group>
         </Group>
       </div>
 
-      {/* --------------------------------------- */}
-      {/* MOBILE FOOTER: fixed links at the bottom */}
-      {/* --------------------------------------- */}
+      {/* MOBILE FOOTER */}
       <div className='mobile-footer'>
         <Link
-          href = "/platform"
-          className={`nav-link ${usePathname() === "/platform" ? "active explore" : ""}`}
+          href='/platform'
+          className={`nav-link ${pathname === '/platform' ? 'active explore' : ''}`}
         >
           Explore
         </Link>
         <Link
-          href = "/platform/network"
-          className={`nav-link ${usePathname().startsWith("/platform/network") ? "active network" : ""}`}
+          href='/platform/network'
+          className={`nav-link ${
+            pathname.startsWith('/platform/network') ? 'active network' : ''
+          }`}
         >
           Network
         </Link>
         <Link
-          href = "/platform/messages"
-          className={`nav-link ${usePathname().startsWith("/platform/messages") ? "active messages" : ""}`}
+          href='/platform/messages'
+          className={`nav-link ${
+            pathname.startsWith('/platform/messages') ? 'active messages' : ''
+          }`}
         >
           Activity
         </Link>
         <Link
-          href = "/platform/profile/my-profile"
-          className={`nav-link ${usePathname().startsWith("/platform/profile/my-profile") ? "active profile" : ""}`}
+          href='/platform/profile/my-profile'
+          className={`nav-link ${
+            pathname.startsWith('/platform/profile/my-profile') ? 'active profile' : ''
+          }`}
         >
           Profile
         </Link>
       </div>
-      {pathname === "/platform" && <Catalog currData={currData}/>}
+
+      {/* Renders the search results (already fetched & cached via SWR) */}
+      {pathname === '/platform' && <Catalog currData={currData} />}
     </div>
-  )
+  );
 }

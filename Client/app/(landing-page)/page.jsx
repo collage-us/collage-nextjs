@@ -1,5 +1,5 @@
 import React from "react";
-import "../(css)/landing.css"
+import "./landing.css"
 import LandingOne from "./landing-one";
 import LandingTwo from "./landing-two";
 import LandingThree from "./landing-three";
