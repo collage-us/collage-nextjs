@@ -277,7 +277,8 @@ def accept_user():
 def remove_request():
     user_info = request.user
     user_id = user_info['db_user_id']
-    follower_id = request.args.get('follow_id')
+    data = request.get_json()
+    follower_id = data.get('follow_id')
 
     connection = collage.model.get_db()
     try:

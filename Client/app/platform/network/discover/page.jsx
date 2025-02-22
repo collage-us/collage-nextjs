@@ -1,56 +1,78 @@
-'use client'
+'use client';
 
-import { useAuth } from "@/components/auth-provider";
-import React, { useState, useEffect } from "react";
-import List from "../list";
-import axios from "axios";
+import React from 'react';
+import axios from 'axios';
+import useSWR from 'swr';
+import { useAuth } from '@/components/auth-provider';
+import List from '../list';
+
+// --- SWR fetcher for /api/discover ---
+async function discoverFetcher([url, token]) {
+  if (!url || !token) return [];
+  const response = await axios.get(url, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return response.data; // e.g. an array of users to discover
+}
 
 export default function DiscoverPage() {
-  const [discover, setDiscover] = useState([]);
   const { user } = useAuth();
 
-  useEffect(() => {
-    axios
-    .get("/api/discover", {
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${user.accessToken}`,
-      },
-    })
-    .then((response) => setDiscover(response.data))
-    .catch((err) => console.error(err));
-  }, []);
+  // 1) Use SWR to fetch discover data
+  const {
+    data: discover = [],
+    error,
+    isLoading,
+    mutate,
+  } = useSWR(
+    user ? ['/api/discover', user.accessToken] : null,
+    discoverFetcher
+  );
 
-  const handleConnect = (connection) => {
-    const payload = {
-      follow_id: connection,
-    };
+  // 2) Handle connect request
+  const handleConnect = async (connectionId) => {
+    const previousDiscover = mutate((prevDiscover) => {
+      if (!prevDiscover) return [];
+      return prevDiscover.filter((u) => u.id !== connectionId);
+    }, false);
 
-    axios
-      .post("/api/follow", payload, {
+    try {
+      const payload = { follow_id: connectionId };
+      await axios.post('/api/follow', payload, {
         headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.accessToken}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${user.accessToken}`,
         },
-      })
-      .then((response) => {
-        setDiscover((prevDiscover) =>
-          prevDiscover.filter((user) => user.id !== connection)
-        );
-      })
-      .catch((err) => console.error(err));
+      });
+
+      // 3) **Force a re-fetch** from the server to get the freshest data
+      await mutate(); 
+    } catch (err) {
+      console.error(err);
+      mutate(previousDiscover, false);
+    }
   };
+
+  if (isLoading) {
+    return <div>Loading discover list...</div>;
+  }
+  if (error) {
+    return <div style={{ color: 'red' }}>Error loading discover list!</div>;
+  }
 
   return (
     <div>
       <List
         userList={discover}
         search={true}
-        buttonText1='Request'
+        buttonText1="Request"
         handleButton1={handleConnect}
-        headerText='Discover other Collagers'
-        subText='Find meaningful connections based on your followers and interests'
-        searchText='Search Collagers'
+        headerText="Discover other Collagers"
+        subText="Find meaningful connections based on your followers and interests"
+        searchText="Search Collagers"
       />
     </div>
   );
