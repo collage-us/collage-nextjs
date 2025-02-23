@@ -166,7 +166,7 @@ def search_with_filters():
         {where_clause}
         GROUP BY c.course_id
     """
-    print("📄 Final SQL Query:", query)  # Check SQL query
+    # print("📄 Final SQL Query:", query)  # Check SQL query
 
     final_agg = []
 
