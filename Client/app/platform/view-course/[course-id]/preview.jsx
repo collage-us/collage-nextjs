@@ -10,6 +10,20 @@ import "./class-preview.css";
 import "../../course-tag.css";
 import MUIRating from '@mui/material/Rating';
 
+// // Preview.jsx
+// import React, { useState, useEffect } from "react";
+// import { Button, Popover, Modal } from "@mantine/core";
+// import { IconBookmark, IconStar, IconStarFilled } from "@tabler/icons-react";
+// import Cookies from "js-cookie";
+// import axios from "axios";
+// import "../CSS/Search.css";
+// import "../CSS/ClassPreview.css";
+// import "../CSS/CourseTag.css";
+// import icon from "../images/plus.png";
+// import MUIRating from '@mui/material/Rating';
+// import starFilled from "../Icons/starFilled.svg";
+// import starEmpty from "../Icons/starEmpty.svg";
+
 const ALL_MANUAL_TAGS = [
   "Seasonal",
   "Participation heavy",
@@ -57,38 +71,29 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
   const [addTagsModalOpen, setAddTagsModalOpen] = useState(false);
 
   const collection_list = ["Current", "Past", "Planned"];
-  const { user } = useAuth();
 
   useEffect(() => {
-    if (user) {
-      axios
-        .get(`/api/is-course-saved/${courseId}`, {
-          headers: { 
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${user.accessToken}`,
-          },
-        })
-        .then((response) => {
-          setSaved(response.data["is_saved"]);
-        })
-        .catch((err) => console.error(err));
-    }
+    axios
+      .get(`/api/is-course-saved/${courseId}`, {
+        headers: { "Content-Type": "application/json" },
+        withCredentials: true,
+      })
+      .then((response) => {
+        setSaved(response.data["is_saved"]);
+      })
+      .catch((err) => console.error(err));
   }, [saved, courseId]);
 
   useEffect(() => {
-    if (user) {
-      axios
-        .get(`/api/is-course-rated/${courseId}`, {
-          headers: { 
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${user.accessToken}`,
-          },
-        })
-        .then((response) => {
-          setRated(response.data["is_rated"]);
-        })
-        .catch((err) => console.error(err));
-    }
+    axios
+      .get(`/api/is-course-rated/${courseId}`, {
+        headers: { "Content-Type": "application/json" },
+        withCredentials: true,
+      })
+      .then((response) => {
+        setRated(response.data["is_rated"]);
+      })
+      .catch((err) => console.error(err));
   }, [rated, courseId]);
 
   const handleSave = async (collection) => {
@@ -96,16 +101,8 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
       axios
         .post(
           "/api/save-course",
-          { 
-            course_id: courseId, 
-            collection 
-          },
-          { 
-            headers: { 
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${user.accessToken}`,
-            }, 
-          }
+          { course_id: courseId, collection },
+          { headers: { "Content-Type": "application/json" }, withCredentials: true }
         )
         .then(() => {
           setSaved(true);
@@ -116,18 +113,11 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
         });
     } else {
       axios
-        .delete("/api/delete-saved-course", 
-          { 
-            course_id: courseId, 
-            collection 
-          },
-          { 
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${user.accessToken}`,
-            }
-          },
-        )
+        .delete("/api/delete-saved-course", {
+          data: { course_id: courseId, collection },
+          headers: { "Content-Type": "application/json" },
+          withCredentials: true,
+        })
         .then(() => {
           setSaved(false);
         })
@@ -149,12 +139,7 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
           comprehension,
           resume_booster: resumeBooster
         },
-        { 
-          headers: { 
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${user.accessToken}`, 
-          },
-        }
+        { headers: { "Content-Type": "application/json" }, withCredentials: true }
       )
       .then(() => {
         setOpened(false);
@@ -184,12 +169,7 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
             tags: courseData.tags || [],
           },
         },
-        { 
-          headers: { 
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${user.accessToken}`,
-          },
-        }
+        { headers: { "Content-Type": "application/json" }, withCredentials: true }
       );
       setAISummary(response.data.response);
     } catch (error) {
@@ -199,15 +179,10 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
 
   const fetchPreview = async () => {
     try {
-      const response = await axios.get(
-        `/api/individual-course/${courseId}`, 
-        {
-          headers: { 
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${user.accessToken}`,
-          },
-        }
-      );
+      const response = await axios.get(`/api/individual-course/${courseId}`, {
+        headers: { "Content-Type": "application/json" },
+        withCredentials: true,
+      });
       setCourseData(response.data);
       fetchAISummary(response.data);
     } catch (error) {
@@ -217,15 +192,10 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
 
   const fetchManualTags = async () => {
     try {
-      const res = await axios.get(
-        `/api/manual-tags/${courseId}`, 
-        {
-          headers: { 
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${user.accessToken}`,
-          },
-        }
-      );
+      const res = await axios.get(`/api/manual-tags/${courseId}`, {
+        headers: { "Content-Type": "application/json" },
+        withCredentials: true,
+      });
       setManualTags(res.data.manual_tags || []);
     } catch (error) {
       console.error("Error fetching manual tags:", error);
@@ -312,8 +282,8 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
               <div className="title-grid">
                 <img src={courseData.icon_url} alt="classicon" className="icon" />
                 <div className="middle">
-                  <h1>{courseData.course_code}</h1>
-                  <p>{courseData.course_name}</p>
+                  <h1 className="course-code">{courseData.course_code}</h1>
+                  <p className="course-name">{courseData.course_name}</p>
                   <p className="match">{percentMatch}% match</p>
                 </div>
                 <div className="rating-flex">
@@ -493,9 +463,9 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
                         .map((_, index) => (
                           <span key={index} className='star'>
                             {index < courseData.rating ? (
-                              <img className='star' src="/icons/star-filled.svg" alt='S' />
+                              <img className='star' src={starFilled} alt='S' />
                             ) : (
-                              <img src="/icons/star-empty.svg" alt='E' />
+                              <img src={starEmpty} alt='E' />
                             )}
                           </span>
                         ))}
@@ -526,8 +496,12 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
 
             {/* Description and tags section */}
             <div className="class-description">
-              <h2 className="desTitle">Course Tags</h2>
+              <h2 className="aiResponse">Course description</h2>
+              <p className="aiResponseText">
+                {aiSummary || "Waiting for AI Response ..."}
+              </p>
 
+              <h2 className="tagsTitle">Course tags</h2>
               {/* Manual Tags first */}
               <div className="course-tags-container">
                 {manualTags?.map((tag) => (
@@ -551,13 +525,12 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
                   ))}
 
                 {/* Add tags icon */}
-                <IconCirclePlus height={20} width={20} className="addTagsIcon" onClick={openAddTagsModal}/>
-                {/* <img height={20} width={20}
+                <img height={20} width={20}
                   src={icon}
                   alt="Add tags"
                   className="addTagsIcon"
                   onClick={openAddTagsModal}
-                /> */}
+                />
               </div>
 
               {/* Add tags pop-up */}
@@ -594,11 +567,6 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
                   </Button>
                 </div>
               </Modal>
-
-              <h2 className="aiResponse">Course description</h2>
-              <p className="aiResponse">
-                {aiSummary || "Waiting for AI Response ..."}
-              </p>
             </div>
           </div>
         )}

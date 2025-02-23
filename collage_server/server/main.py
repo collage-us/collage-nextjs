@@ -1,25 +1,16 @@
 import os
 import flask
 from flask import jsonify, request
-import collage_server as collage
+import collage
 from dotenv import load_dotenv
-from flask_jwt_extended import create_access_token, get_jwt, jwt_required, JWTManager, jwt_required, set_access_cookies, unset_jwt_cookies
+from flask_jwt_extended import create_access_token, get_jwt, get_jwt_identity, jwt_required, JWTManager, jwt_required, set_access_cookies, unset_jwt_cookies
 from flask_cors import CORS
-from firebase_admin import credentials, auth, initialize_app
+from firebase_admin import credentials, auth, initialize_app, storage
 import json
 from itsdangerous import URLSafeSerializer, BadData
 from datetime import datetime, timedelta, timezone
-from functools import wraps
-from collage_server.firebase import auth
 
-CORS(
-    collage.app,
-    resources={r"/*": {"origins": "*"}},
-    expose_headers=["Authorization"],
-    allow_headers=["Content-Type", "Authorization"],
-    origins=["http://localhost:3000"],  # Frontend origin
-    supports_credentials=True  # Allow credentials
-)
+CORS(collage.app)
 
 # If JWT_COOKIE_SECURE is true, this will only allow the cookies that contain your JWTs to be sent
 # over https. In production, this should always be set to True
@@ -29,54 +20,59 @@ collage.app.config['JWT_COOKIE_CSRF_PROTECT'] = False
 collage.app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY')  # Replace with your own secret key
 collage.app.config['JWT_TOKEN_LOCATION'] = ['cookies']
 collage.app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(minutes=30)
-collage.app.config["JWT_SESSION_COOKIE"] = False 
 # Initialize JWTManager
 jwt = JWTManager(collage.app)
 
 load_dotenv()  # Load the environment variables from the .env file
 
+GOOGLE_CLIENT_ID = os.environ['GOOGLE_CLIENT_ID']
+GOOGLE_SECRET_KEY = os.environ['GOOGLE_SECRET_KEY']
 
-def firebase_jwt_required(f):
-    @wraps(f)
-    def wrapper(*args, **kwargs):
-        auth_header = request.headers.get('Authorization')
-        if not auth_header or 'Bearer ' not in auth_header:
-            return jsonify({'error': 'Missing authorization token'}), 401
-            
-        id_token = auth_header.split('Bearer ')[1]
-        try:
-            decoded_token = auth.verify_id_token(id_token)
-            request.user = decoded_token
-            return f(*args, **kwargs)
-        except auth.ExpiredIdTokenError:
-            return jsonify({'error': 'Token expired'}), 401
-        except auth.InvalidIdTokenError:
-            return jsonify({'error': 'Invalid token'}), 401
-    return wrapper
+initialize_app(
+    credentials.Certificate(json.loads(os.environ['FIREBASE_CONFIG'])),
+    {
+        "storageBucket": "collage-849c3.appspot.com"
+    }
+)
+
+# For refreshing our tokens
+@collage.app.after_request
+def refresh_expiring_jwts(response):
+    try:
+      token = get_jwt()
+      exp_timestamp = token["exp"]
+      now = datetime.now(timezone.utc)
+      target_timestamp = datetime.timestamp(now + timedelta(minutes=15))
+      if target_timestamp > exp_timestamp:
+          jwt_token = create_access_token(
+              identity=token["sub"],
+              additional_claims={
+                  "user_id": token["user_id"],
+                  "uid": token["uid"],
+                  "email": token["email"]
+              }
+          )
+          set_access_cookies(response, jwt_token)
+      return response
+    except (RuntimeError, KeyError):
+        # in case non valid jwt token or when it doesn't exist or expired
+        return response
+
 
 @collage.app.route('/api/', methods=['GET'])
 def home():
     return jsonify(working=True), 200
 
 
-@collage.app.route('/api/login', methods=['POST']) # done
+@collage.app.route('/api/login/', methods=['POST'])
 def login():
-    auth_header = request.headers.get('Authorization')
-    if not auth_header or not auth_header.startswith('Bearer '):
-        return jsonify({"error": "Unauthorized, no Auth"}), 401
-    id_token = auth_header.split('Bearer ')[1]
+    id_token = request.json.get("idToken")
     user_info = auth.verify_id_token(id_token)
     user_email = user_info['email'].lower()
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
-        demo_query = """
-            SELECT 1 FROM demo_users WHERE email = %s
-        """
-        cursor.execute(demo_query, (user_email,))
-        is_demo_user = cursor.fetchone() is not None
-
-        if user_email.endswith(".edu") or is_demo_user:
+        if user_email.endswith(".edu") or user_email in os.getenv("DEMO_USERS"):
             """
                 check here if user exists in database, if not, mark user as unregistered, otherwise mark user as registered.
             """
@@ -89,19 +85,15 @@ def login():
             result = cursor.fetchone()
 
             # If user hasn't registered before
-            if result is None or result['full_name'] == "placeholder":
-                if result is not None and result['full_name'] == "placeholder":
-                    cursor.execute("DELETE FROM users WHERE email = %s",
-                      (result["email"],))
-                    connection.commit()
+            if result is None:
                 # Insert placeholder user info to get user_id
                 insert_new_query = """
                     INSERT INTO users (email, profile_img_url, full_name, is_demo)
                     VALUES (%s, %s, %s, %s)
                 """
                 cursor.execute(insert_new_query, (
-                    user_info['email'], user_info['picture'], "placeholder",
-                    1 if is_demo_user else 0
+                    user_info['email'], user_info['picture'], "Demo User",
+                    1 if (user_email in os.getenv("DEMO_USERS")) else 0
                 ))
                 new_id = cursor.lastrowid
                 connection.commit()
@@ -121,14 +113,10 @@ def login():
                     "access": jwt_token
                 })
                 set_access_cookies(response, jwt_token)
-                custom_claims = {
-                    "db_user_id": new_id
-                }
-                auth.set_custom_user_claims(user_info['uid'], custom_claims)
                 return response, 200
-            
+
             user_id = result['user_id']
-            
+
             # Alex made a mistake, keep this query here to reupdate everyone's profile picture information
             if not result['profile_img_url'] or result['profile_img_url'].startswith("https://media.licdn.com"):
                 fix_query = """
@@ -140,7 +128,7 @@ def login():
 
                 connection.commit()
             # ----------------------------------- Keep this here -----------------------------------
-            jwt_token = create_access_token( # get rid of jwt tokens soon, using firebase auth now
+            jwt_token = create_access_token(
                 identity=user_info['email'],
                 additional_claims={
                     "user_id": user_id,
@@ -152,27 +140,23 @@ def login():
             response = jsonify({
                 "status": "success",
                 "registered": True,
-                # "access": jwt_token
+                "access": jwt_token
             })
             set_access_cookies(response, jwt_token)
-            custom_claims = {
-                "db_user_id": user_id
-            }
-            auth.set_custom_user_claims(user_info['uid'], custom_claims)
             return response, 200
         # If email is not allowed
         return jsonify({"status": "failed"}), 400
 
 
-@collage.app.route('/api/signup', methods=['POST']) # done
-@firebase_jwt_required
+@collage.app.route('/api/signup/', methods=['POST'])
+@jwt_required()
 def signup():
     """
         Users will be redirected here after a successful login if the login endpoint
         includes an 'unregistered' flag in the response.
     """
-    user_info = request.user
-    user_id = user_info['db_user_id']
+    jwt_data = get_jwt()
+    user_id = jwt_data['user_id']
     data = flask.request.get_json()
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -186,6 +170,15 @@ def signup():
             data['graduation_year'], data['credits_completed'],
             data['all_majors'], user_id
         ))
+
+        interests = data.get('interests', [])
+        interests += [None] * (5 - len(interests)) #incase of less than 5 interests
+        interest_query = """
+            INSERT INTO user_interests (user_id, interest_1, interest_2, interest_3, interest_4, interest_5)
+            VALUES (%s, %s, %s, %s, %s, %s)
+        """
+        cursor.execute(interest_query, (user_id, *interests))
+
         connection.commit()
 
     response = jsonify({
@@ -196,39 +189,44 @@ def signup():
     return response, 200
 
 
-@collage.app.route('/api/current-user', methods=['GET']) # done
-@firebase_jwt_required
+@collage.app.route('/api/current-user/', methods=['GET'])
+@jwt_required()
 def current_user():
-    user_info = request.user
-    email = user_info['email']
-    uid = user_info['uid'] # which uid is this? user_id, db_user_id, or uid?
+    jwt_data = get_jwt()
+    email = jwt_data['email']
+    uid = jwt_data['uid']
     return jsonify({'current_user': email.split('@')[0], 'uid': uid}), 200
 
 
-@collage.app.route('/api/current-user-id', methods=['GET']) # done
-@firebase_jwt_required
+@collage.app.route('/api/current-user-id/', methods=['GET'])
+@jwt_required()
 def current_user_id():
-    user_info = request.user
-    user_id = user_info.get("db_user_id")
+    jwt_data = get_jwt()
+    user_id = jwt_data.get("user_id")
     connection = collage.model.get_db()
     if not user_id:
         return jsonify({"error": "User ID not found in token"}), 400
     return jsonify({"user_id": user_id}), 200
 
 
-@collage.app.route('/api/logout', methods=['POST']) # done
-@firebase_jwt_required
+@collage.app.route('/api/logout/', methods=['POST'])
+@jwt_required()
 def logout():
     # verify_user()
-    try:
-      auth.revoke_refresh_tokens(request.user["sub"])
-      return jsonify({"status": "success", "registered": False, "message": "logout successful"}), 200
-    except Exception as e:
-        return jsonify({"error signing out": str(e)}), 401
+    flask.session['registered'] = False
+    flask.session['current_user'] = None
+    flask.session['user_id'] = None
+    flask.session['uid'] = None
+    response = jsonify({"message": "logout successful", "registered": False})
+    unset_jwt_cookies(response)
+    # Demonstration how to get the cookie
+    # jwt_token = flask.request.cookies.get('access_token')
+    # current_user = get_jwt_identity()
+    return response, 200
 
 
-@collage.app.route('/api/filters', methods=['POST']) # done
-@firebase_jwt_required
+@collage.app.route('/api/filters/', methods=['GET'])
+@jwt_required()
 def get_filters():
     # verify_user()
     connection = collage.model.get_db()  # open db
@@ -250,11 +248,11 @@ def get_filters():
     return jsonify(response), 200
 
 
-@collage.app.route('/api/individual-course/<int:course_id>', methods=['GET']) # done
-@firebase_jwt_required
+@collage.app.route('/api/individual-course/<int:course_id>', methods=['GET'])
+@jwt_required()
 def get_individual_course(course_id):
-    user_info = request.user
-    user_id = user_info['db_user_id']
+    jwt_data = get_jwt()
+    user_id = jwt_data['user_id']
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -280,52 +278,139 @@ def get_individual_course(course_id):
     return jsonify(results), 200
 
 
-@collage.app.route('/api/rate', methods=['POST']) # done
-@firebase_jwt_required
-def update_rating():
-    user_info = request.user
-    email = user_info['email']
-    data = request.get_json()
+@collage.app.route('/api/rate', methods=['POST'])
+@jwt_required()
+def update_rating_new():
+    """
+    Store or update a multi-dimensional rating for the user in user_ratings_new.
+    Also optionally update the 'courses' table total_rating and num_ratings
+    by computing the average of the five dimensions.
+    """
+    jwt_data = get_jwt()
+    email = jwt_data['email']
+    data = request.get_json()  # should contain course_id and the 5 rating fields
+
+    course_id = data.get('course_id')
+    difficulty = data.get('difficulty')
+    workload = data.get('workload')
+    enjoyability = data.get('enjoyability')
+    comprehension = data.get('comprehension')
+    resume_booster = data.get('resume_booster')
+
+    # Compute an overall "average rating" if you want to keep courses table in sync
+    overall_rating = (difficulty + workload + enjoyability + comprehension + resume_booster) / 5.0
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
+        # 1) Check if user has already rated in user_ratings_new
         check_query = """
-                    SELECT * FROM user_ratings WHERE user_email = %s AND course_id = %s
-                """
-        cursor.execute(
-            check_query, (email, data['course_id']))
-        results = cursor.fetchall()
-        # print(results)
+            SELECT * FROM user_ratings_new
+             WHERE user_email = %s AND course_id = %s
+        """
+        cursor.execute(check_query, (email, course_id))
+        existing = cursor.fetchone()
+
+        # 2) Retrieve old total_rating, num_ratings from courses if you want to track overall
         rating_query = """
-                    SELECT total_rating, num_ratings FROM courses WHERE course_id = %s
+            SELECT total_rating, num_ratings
+              FROM courses
+             WHERE course_id = %s
+        """
+        cursor.execute(rating_query, (course_id,))
+        course_row = cursor.fetchone()
+
+        # If the course doesn't exist or something is off
+        if not course_row:
+            return jsonify({"error": "Course not found"}), 404
+
+        old_total = course_row['total_rating']
+        old_num_ratings = course_row['num_ratings']
+
+        if existing:
+            # 3a) If user already rated, update user_ratings_new
+            update_query = """
+                UPDATE user_ratings_new
+                   SET difficulty=%s,
+                       workload=%s,
+                       enjoyability=%s,
+                       comprehension=%s,
+                       resume_booster=%s,
+                       updated_at=NOW()
+                 WHERE user_email=%s
+                   AND course_id=%s
+            """
+            cursor.execute(
+                update_query,
+                (difficulty, workload, enjoyability, comprehension, resume_booster, email, course_id)
+            )
+
+            # 3b) Also adjust total_rating in courses to reflect the updated average
+            #     First, subtract out the old average, then add the new average.
+            #     But we need the *previous* dimensions to recalc the difference,
+            #     so we do a 2-step approach or re-calc from scratch. For brevity,
+            #     we can re-calc the average across all user entries in user_ratings_new:
+            recalc_query = """
+                SELECT AVG((difficulty + workload + enjoyability + comprehension + resume_booster)/5) AS new_avg,
+                       COUNT(*) AS new_count
+                  FROM user_ratings_new
+                 WHERE course_id = %s
+            """
+            cursor.execute(recalc_query, (course_id,))
+            row = cursor.fetchone()
+            new_avg = row['new_avg']
+            new_count = row['new_count']
+
+            if new_avg is not None:
+                update_course = """
+                  UPDATE courses
+                     SET total_rating=%s,
+                         num_ratings=%s
+                   WHERE course_id=%s
                 """
-        cursor.execute(rating_query, (data['course_id'],))
-        rating_results = cursor.fetchall()[0]
-        # if user has already rated then replace old data
-        if len(results) > 1:
-            update_course = """UPDATE courses SET total_rating = %s WHERE course_id = %s"""
-            udpate_rating = """UPDATE user_ratings SET rating = %s WHERE user_email = %s AND course_id = %s"""
-            new_rating = rating_results['total_rating'] - \
-                results[0]['rating'] + data['rating']
-            cursor.execute(update_course, (new_rating, data['course_id']))
-        # if user has not rated then update with new data
+                cursor.execute(update_course, (new_avg * new_count, new_count, course_id))
+
         else:
-            update_course = """UPDATE courses SET total_rating = %s, num_ratings = %s WHERE course_id = %s"""
-            new_rating = rating_results['total_rating'] + data['rating']
-            num_ratings = rating_results['num_ratings'] + 1
-            udpate_rating = """INSERT INTO user_ratings (rating, user_email, course_id) VALUES (%s, %s, %s)"""
-            cursor.execute(update_course, (new_rating,
-                           num_ratings, data['course_id'],))
-        cursor.execute(udpate_rating, (data['rating'],
-                       email, data['course_id']))
+            # 4a) Insert a brand new row in user_ratings_new
+            insert_query = """
+                INSERT INTO user_ratings_new (
+                    course_id, user_email, difficulty, workload,
+                    enjoyability, comprehension, resume_booster
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s)
+            """
+            cursor.execute(
+                insert_query,
+                (course_id, email, difficulty, workload, enjoyability, comprehension, resume_booster)
+            )
+            # 4b) Update total_rating in courses by re-calc or using the old approach
+            new_num_ratings = old_num_ratings + 1
+            new_total_rating = old_total + overall_rating  # old approach
+            # Alternatively, re-calc using the aggregator approach again:
+            recalc_query = """
+                SELECT AVG((difficulty + workload + enjoyability + comprehension + resume_booster)/5) AS new_avg,
+                       COUNT(*) AS new_count
+                  FROM user_ratings_new
+                 WHERE course_id = %s
+            """
+            cursor.execute(recalc_query, (course_id,))
+            row = cursor.fetchone()
+            new_avg = row['new_avg']
+            new_count = row['new_count']
+
+            if new_avg is not None and new_count is not None:
+                update_course = """
+                  UPDATE courses
+                     SET total_rating=%s,
+                         num_ratings=%s
+                   WHERE course_id=%s
+                """
+                cursor.execute(update_course, (new_avg * new_count, new_count, course_id))
 
     connection.commit()
-    # also send back any other needed information later
     return jsonify(success=True), 200
 
 
-@collage.app.route('/api/update-courses', methods=['GET']) # done
-@firebase_jwt_required
+@collage.app.route('/api/update-courses/', methods=['GET'])
+@jwt_required()
 def updatecourse():
     updates = [{'icon_url': 'comms', 'subjects': ['AERO', 'ALA', 'WRITING', 'URP', 'POLSCI', 'UC', 'RCCWLIT', 'COMM', 'MILSCI', 'COMPFOR', 'LSWA', 'COMPlIT', 'EEB', 'INTLSTD', 'EHS', 'ELI']},
                {'icon_url': 'cs', 'subjects': [
@@ -364,8 +449,8 @@ def updatecourse():
     return jsonify(status='success'), 200
 
 
-@collage.app.route('/api/courses', methods=['GET']) # done
-@firebase_jwt_required
+@collage.app.route('/api/courses/', methods=['GET'])
+@jwt_required()
 def getcourse():
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -376,12 +461,12 @@ def getcourse():
     return jsonify(query_results=results), 200
 
 
-@collage.app.route('/api/student', methods=['GET']) # done
-@firebase_jwt_required
+@collage.app.route('/api/student', methods=['GET'])
+@jwt_required()
 def get_user_stats():
     # verify_user()
-    user_info = request.user
-    user_id = user_info['db_user_id']
+    jwt_data = get_jwt()
+    user_id = jwt_data['user_id']
 
     connection = collage.model.get_db()
     cursor = connection.cursor(dictionary=True)
@@ -426,8 +511,7 @@ def get_user_stats():
         WHERE user_id = %s
     """
     cursor.execute(credits_completed_query, (user_id,))
-    credits = cursor.fetchone()
-    credits_completed = 0 if credits is None else credits['credits_completed']
+    credits_completed = cursor.fetchone()['credits_completed']
 
     enrollment_date_query = """
         SELECT enrollment_date
@@ -435,9 +519,7 @@ def get_user_stats():
         WHERE user_id = %s
     """
     cursor.execute(enrollment_date_query, (user_id,))
-    enrollment_date = cursor.fetchone()
-    print(enrollment_date)
-    enrollment_date = datetime.date(2020,1,1) if enrollment_date is None else enrollment_date['enrollment_date']
+    enrollment_date = cursor.fetchone()['enrollment_date']
 
     connection.close()
 
@@ -457,11 +539,12 @@ def get_user_stats():
     return jsonify(response)
 
 
-@collage.app.route('/api/get-prof-pic', methods=['GET']) # done
-@firebase_jwt_required
+@collage.app.route('/api/get-prof-pic', methods=['GET'])
+@jwt_required()
 def get_prof_pic():
-    user_info = request.user
-    user_id = user_info['db_user_id']
+    jwt_data = get_jwt()
+
+    user_id = jwt_data.get("user_id")
 
     connection = collage.model.get_db()
     cursor = connection.cursor(dictionary=True)
@@ -478,11 +561,11 @@ def get_prof_pic():
     return jsonify(info)
 
 
-@collage.app.route('/api/view-profile', methods=['POST']) # done
-@firebase_jwt_required
+@collage.app.route('/api/view-profile', methods=['POST'])
+@jwt_required()
 def view_profile():
-    user_info = request.user
-    user_id = user_info['db_user_id']
+    jwt_data = get_jwt()
+    user_id = jwt_data['user_id']
     viewed_id = request.get_json()['viewed_id']
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -535,11 +618,10 @@ def delete():
 
     # Execute a query
     cursor.execute("DELETE FROM users WHERE email = %s",
-                   ('leohchoi@utexas.edu',))
+                   ('jaden.sunny@gmail.com',))
     conn.commit()
     conn.close()
-    print('jaden deleted')
-    return jsonify({"flag": "success"})
+    return flask.jsonify({"flag": "success"})
 
 
 @collage.app.route('/collage/login')
@@ -551,6 +633,81 @@ def login_refresh():
 @collage.app.route('/collage/<path:path>')
 def catch_refresh(path):
     return flask.render_template('index.html')
+
+
+@collage.app.route('/api/manual-tags/<int:course_id>', methods=['GET'])
+@jwt_required()
+def get_manual_tags(course_id):
+    """
+    Returns all manual tags for a given course_id.
+    """
+    connection = collage.model.get_db()
+    cursor = connection.cursor(dictionary=True)
+
+    query = """
+        SELECT tag_name
+        FROM manual_tags
+        WHERE course_id = %s
+    """
+    cursor.execute(query, (course_id,))
+    tags = [row["tag_name"] for row in cursor.fetchall()]
+    connection.close()
+
+    return jsonify({"manual_tags": tags})
+
+
+@collage.app.route('/api/manual-tags', methods=['POST'])
+@jwt_required()
+def update_manual_tags():
+    """
+    Adds or removes a manual tag for a given course.
+    Expects JSON: { "course_id": <int>, "tag_name": <str>, "action": "add"|"remove" }
+    """
+    data = request.get_json()
+    course_id = data.get("course_id")
+    tag_name = data.get("tag_name")
+    action = data.get("action")
+
+    if not course_id or not tag_name or not action:
+        return jsonify({"error": "Missing fields"}), 400
+
+    connection = collage.model.get_db()
+    cursor = connection.cursor(dictionary=True)
+
+    if action == "add":
+        # Check if it already exists
+        check_query = """
+            SELECT manual_tag_id FROM manual_tags
+            WHERE course_id = %s AND tag_name = %s
+        """
+        cursor.execute(check_query, (course_id, tag_name))
+        existing = cursor.fetchone()
+
+        if existing:
+            # Already in DB; do nothing or return some message
+            connection.close()
+            return jsonify({"message": "Tag already added"}), 200
+        else:
+            # Insert new row
+            insert_query = """
+                INSERT INTO manual_tags (course_id, tag_name)
+                VALUES (%s, %s)
+            """
+            cursor.execute(insert_query, (course_id, tag_name))
+            connection.commit()
+
+    elif action == "remove":
+        # Delete if it exists
+        delete_query = """
+            DELETE FROM manual_tags
+            WHERE course_id = %s AND tag_name = %s
+        """
+        cursor.execute(delete_query, (course_id, tag_name))
+        connection.commit()
+
+    connection.close()
+
+    return jsonify({"message": "Success"}), 200
 
 
 """--------------- DO NOT DELETE THIS !!! --------------"""

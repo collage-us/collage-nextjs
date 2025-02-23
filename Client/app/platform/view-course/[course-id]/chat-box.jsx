@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import Cookies from "js-cookie";
 import styled from "styled-components";
 import "./class-preview.css";
+import icon from "./chatbot_icon.png";
 
 const ChatSection = styled.div`
+  font-family: "Helvetica Neue";
   background-color: #f0f4ff;
   padding: 20px;
   flex: 2;
@@ -16,10 +19,11 @@ const ChatSection = styled.div`
 `;
 
 const TabButton = styled.button`
+  font-family: "Helvetica Neue";
   padding: 10px;
   font-size: 14px;
-  background-color: ${({ active }) => (active ? "#333" : "#f0f0f0")};
-  color: ${({ active }) => (active ? "#fff" : "#333")};
+  background-color: ${({ active }) => (active ? "#A0C1FF" : "#f0f0f0")};
+  color: ${({ active }) => (active ? "#333" : "#242424")};
   border: none;
   border-radius: 10px;
   cursor: pointer;
@@ -52,7 +56,7 @@ const Header = styled.div`
 const SubHeader = styled.div`
   font-family: 'Helvetica Neue', sans-serif;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 18px;
   color: rgba(0, 0, 0, 0.6); /* #000000 with 60% opacity */
   width: 95%;
@@ -191,8 +195,8 @@ const ChatBox = ({ courseId }) => {
     <div className='chat-box'>
       <ChatSection>
         <Header>
-          <img src="/images/chatbot-icon.png" style={{ width: "18.86px", height: "18.86px", marginRight: "5px"}} />
-          Meet Your AI College Advisor
+          <img src={icon} style={{ width: "18.86px", height: "18.86px", marginRight: "5px"}} />
+          AI College Advisor
         </Header>
         <SubHeader>
           Get personalized answers to your questions in real time based on your academic needs and professional goals. Please meet with school advisor as well for best outcomes.
@@ -233,13 +237,14 @@ const ChatBox = ({ courseId }) => {
               style={{
                 margin: "10px 0",
                 textAlign: msg.role === "user" ? "right" : "left",
+                font: "Helvetica Neue",
               }}
             >
               <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong>{" "}
               {msg.content}
             </div>
           ))}
-          {loading && <div>Thinking...</div>}
+          {loading && <div style={{font: "Helvetica Neue"}}>Thinking...</div>}
         </div>
         <ChatInput
           type='text'
@@ -258,6 +263,7 @@ const ChatBox = ({ courseId }) => {
             border: "none",
             marginTop: "10px",
             cursor: "pointer",
+            font: "Helvetica Neue"
           }}
         >
           Ask Collage AI

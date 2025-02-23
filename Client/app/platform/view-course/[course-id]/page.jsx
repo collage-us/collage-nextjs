@@ -19,7 +19,6 @@ const IndividualCourse = ({
   setCurrPage,
   setProfileUser,
 }) => {
-
   return (
     <div className='full-page'>
       <div className='course-grid'>
@@ -28,7 +27,7 @@ const IndividualCourse = ({
             variant='subtle'
             aria-label='Back'
             size='xl'
-            onClick={() => redirect("/platform")}
+            onClick={() => handleBack()}
           >
             <IconCircleArrowLeft
               stroke={1}

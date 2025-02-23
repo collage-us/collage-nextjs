@@ -76,7 +76,7 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
       {/* Collage Board Section */}
       <div className="suggested-connections-header">
         <h2>The Collage Board</h2>
-        <p>
+        <p className="collage-board-intro">
           Check out advice from other Collagers who have taken {courseName} and
           see what they have to say about the course.
         </p>
@@ -84,7 +84,7 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
 
       <div className="profile-grid">
         {topProfiles.map((profile) => (
-          <ConnectionProfile
+          <SuggestedConnectionUserProfile
             key={profile.id}
             profileImage={profile.profileImage}
             name={profile.name}
@@ -121,7 +121,7 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
             <h2>All Collagers</h2>
             <div className="profile-grid">
               {allProfiles.map((profile) => (
-                <ConnectionProfile
+                <SuggestedConnectionUserProfile
                   key={profile.id}
                   profileImage={profile.profileImage}
                   name={profile.name}
