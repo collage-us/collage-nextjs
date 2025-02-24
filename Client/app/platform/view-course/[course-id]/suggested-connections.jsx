@@ -2,12 +2,16 @@ import React, { useState, useEffect } from "react";
 import ConnectionProfile from "./connection-profile";
 import "./suggested-connections.css";
 import axios from "axios";
+import { useAuth } from "@/components/auth-provider";
+import SuggestedConnectionUserProfile from "./connection-profile";
 
 const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
   const [topProfiles, setTopProfiles] = useState([]); // Profiles for the Collage Board (Top 3)
   const [allProfiles, setAllProfiles] = useState([]); // Profiles for the popup (All connections)
   const [showAll, setShowAll] = useState(false);
   const [courseName, setCourseName] = useState("");
+
+  const { user } = useAuth();
 
   const handleViewProfile = (userId) => {
     // Update the current page and user profile state
@@ -35,9 +39,9 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
         `/api/suggested-connections/${courseId}`,
         {
           headers: {
-            "Content-Type": "application/json",
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${user.accessToken}`,
           },
-          withCredentials: true,
         }
       );
 
@@ -56,8 +60,8 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
       const response = await axios.get(`/api/course/${courseId}`, {
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
         },
-        withCredentials: true,
       });
       setCourseName(response.data.course_code || ""); // Ensure courseName is a string
     } catch (error) {

@@ -9,20 +9,9 @@ import "../../search.css";
 import "./class-preview.css";
 import "../../course-tag.css";
 import MUIRating from '@mui/material/Rating';
-
-// // Preview.jsx
-// import React, { useState, useEffect } from "react";
-// import { Button, Popover, Modal } from "@mantine/core";
-// import { IconBookmark, IconStar, IconStarFilled } from "@tabler/icons-react";
-// import Cookies from "js-cookie";
-// import axios from "axios";
-// import "../CSS/Search.css";
-// import "../CSS/ClassPreview.css";
-// import "../CSS/CourseTag.css";
-// import icon from "../images/plus.png";
-// import MUIRating from '@mui/material/Rating';
-// import starFilled from "../Icons/starFilled.svg";
-// import starEmpty from "../Icons/starEmpty.svg";
+import starFilled from "@/app/(static-assets)/images/starFilled.svg";
+import starEmpty from "@/app/(static-assets)/images/starEmpty.svg";
+import icon from "@/app/(static-assets)/images/plus.png";
 
 const ALL_MANUAL_TAGS = [
   "Seasonal",
@@ -305,7 +294,7 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
                 <div className="middle">
                   <h1 className="course-code">{courseData.course_code}</h1>
                   <p className="course-name">{courseData.course_name}</p>
-                  <p className="match">{percentMatch}% match</p>
+                  <p className="match_in">{percentMatch}% match</p>
                 </div>
                 <div className="rating-flex">
                   <div className="rate-and-save">

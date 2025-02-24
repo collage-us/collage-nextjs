@@ -3,7 +3,8 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import styled from "styled-components";
 import "./class-preview.css";
-import icon from "./chatbot_icon.png";
+import icon from "@/app/(static-assets)/images/chatbot_icon.png";
+import { useAuth } from "@/components/auth-provider";
 
 const ChatSection = styled.div`
   font-family: "Helvetica Neue";
@@ -103,6 +104,8 @@ const ChatBox = ({ courseId }) => {
   const [courseData, setCourseData] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  const { user } = useAuth();
+
   const placeholderQuestions = {
     Academic: "How intense is the course load in this course?",
     Content: "Tell more about the main topics covered in this course?",
@@ -120,8 +123,8 @@ const ChatBox = ({ courseId }) => {
             {
               headers: {
                 "Content-Type": "application/json",
+                "Authorization": `Bearer ${user.accessToken}`,
               },
-              withCredentials: true,
             }
           );
           setCourseData(response.data);
