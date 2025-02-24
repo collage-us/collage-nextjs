@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import "./landing.css";
+import "../(css)/landing.css"
 import Footer from "./footer.jsx";
 
 const Landing = () => {

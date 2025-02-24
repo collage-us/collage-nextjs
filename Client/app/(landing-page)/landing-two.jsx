@@ -1,6 +1,5 @@
 import React from "react";
-import Link from "next/link";
-import "./landing.css";
+import "../(css)/landing.css"
 
 const LandingTwo = () => {
   return (
