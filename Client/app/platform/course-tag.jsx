@@ -1,9 +1,19 @@
 import React, { useState } from "react";
 import "./course-tag.css";
 import tinycolor from "tinycolor2";
-import { redirect } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 
 function CourseTag({ id, data }) {
+  const router = useRouter();
+
+  const handleRedirect = () => {
+    const query = new URLSearchParams({
+      percentMatch: data.percent_match,
+    }).toString();
+
+    router.push(`/platform/view-course/${data.course_id}?${query}`);
+  };
+
   // Calculate total length of characters in tags
   let totalLength = 0;
   data.tags.forEach((tag) => {
@@ -36,7 +46,7 @@ function CourseTag({ id, data }) {
   };
 
   return (
-    <div className='course-tag' onClick={() => redirect("/platform/view-course/" + data.course_id)}>
+    <div className='course-tag' onClick={handleRedirect}>
       <div className='header' style={{ backgroundColor: data.header_color }}>
         <img
           src={data.icon_url}

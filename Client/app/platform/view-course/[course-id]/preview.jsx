@@ -72,11 +72,15 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
 
   const collection_list = ["Current", "Past", "Planned"];
 
+  const { user } = useAuth();
+
   useEffect(() => {
     axios
       .get(`/api/is-course-saved/${courseId}`, {
-        headers: { "Content-Type": "application/json" },
-        withCredentials: true,
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
       })
       .then((response) => {
         setSaved(response.data["is_saved"]);
@@ -87,8 +91,10 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
   useEffect(() => {
     axios
       .get(`/api/is-course-rated/${courseId}`, {
-        headers: { "Content-Type": "application/json" },
-        withCredentials: true,
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
       })
       .then((response) => {
         setRated(response.data["is_rated"]);
@@ -102,7 +108,10 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
         .post(
           "/api/save-course",
           { course_id: courseId, collection },
-          { headers: { "Content-Type": "application/json" }, withCredentials: true }
+          { headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          }, }
         )
         .then(() => {
           setSaved(true);
@@ -115,8 +124,10 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
       axios
         .delete("/api/delete-saved-course", {
           data: { course_id: courseId, collection },
-          headers: { "Content-Type": "application/json" },
-          withCredentials: true,
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
         })
         .then(() => {
           setSaved(false);
@@ -139,7 +150,10 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
           comprehension,
           resume_booster: resumeBooster
         },
-        { headers: { "Content-Type": "application/json" }, withCredentials: true }
+        { headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        }, }
       )
       .then(() => {
         setOpened(false);
@@ -169,7 +183,10 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
             tags: courseData.tags || [],
           },
         },
-        { headers: { "Content-Type": "application/json" }, withCredentials: true }
+        { headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        }, }
       );
       setAISummary(response.data.response);
     } catch (error) {
@@ -180,8 +197,10 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
   const fetchPreview = async () => {
     try {
       const response = await axios.get(`/api/individual-course/${courseId}`, {
-        headers: { "Content-Type": "application/json" },
-        withCredentials: true,
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
       });
       setCourseData(response.data);
       fetchAISummary(response.data);
@@ -193,8 +212,10 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
   const fetchManualTags = async () => {
     try {
       const res = await axios.get(`/api/manual-tags/${courseId}`, {
-        headers: { "Content-Type": "application/json" },
-        withCredentials: true,
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
       });
       setManualTags(res.data.manual_tags || []);
     } catch (error) {

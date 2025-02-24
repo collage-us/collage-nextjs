@@ -8,17 +8,22 @@ import "../../course-tag.css";
 import Preview from "./preview";
 import SuggestedConnections from "./suggested-connections";
 import ChatBox from "./chat-box";
-import { redirect } from "next/navigation";
+import { redirect, useParams, useSearchParams } from "next/navigation";
 
 const IndividualCourse = ({
-  courseId,
-  handleBack,
   refetch,
-  handleExploreMore,
-  percentMatch,
   setCurrPage,
   setProfileUser,
 }) => {
+  const params = useParams();
+  const searchParams = useSearchParams();
+
+  const courseId = params["course-id"];
+  const percentMatch = searchParams.get("percentMatch");
+
+  console.log("Course ID:", courseId);
+  console.log("Percent Match:", percentMatch);
+
   return (
     <div className='full-page'>
       <div className='course-grid'>
@@ -27,7 +32,7 @@ const IndividualCourse = ({
             variant='subtle'
             aria-label='Back'
             size='xl'
-            onClick={() => handleBack()}
+            onClick={() => redirect("/platform")}
           >
             <IconCircleArrowLeft
               stroke={1}
@@ -43,7 +48,6 @@ const IndividualCourse = ({
         />
         <SuggestedConnections
           courseId={courseId}
-          handleExploreMore={handleExploreMore}
           setCurrPage={setCurrPage}
           setProfileUser={setProfileUser}
         />
