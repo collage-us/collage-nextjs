@@ -6,7 +6,7 @@ from flask_jwt_extended import jwt_required, get_jwt
 from collage_server.firebase import auth
 from collage_server.server.main import firebase_jwt_required
 
-@collage.app.route('/api/actions', methods=['GET'])
+@collage.app.route('/api/get-activities', methods=['GET'])
 @firebase_jwt_required
 def get_activities(user_id):
     try:
