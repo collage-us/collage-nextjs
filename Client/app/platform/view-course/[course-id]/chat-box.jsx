@@ -168,8 +168,8 @@ const ChatBox = ({ courseId }) => {
       const res = await axios.post("/api/ai-course-finder", payload, {
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
         },
-        withCredentials: true,
       });
       const aiMessage = {
         role: "assistant",

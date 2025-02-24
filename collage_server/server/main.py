@@ -641,7 +641,6 @@ def catch_refresh(path):
 
 
 @collage.app.route('/api/manual-tags/<int:course_id>', methods=['GET'])
-@firebase_jwt_required
 def get_manual_tags(course_id):
     """
     Returns all manual tags for a given course_id.
