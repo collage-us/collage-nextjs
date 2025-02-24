@@ -381,9 +381,9 @@ export default function Navbar() {
               Network
             </Link>
             <Link
-              href='/platform/messages'
+              href='/platform/activity'
               className={`nav-link ${
-                pathname.startsWith('/platform/messages') ? 'active messages' : ''
+                pathname.startsWith('/platform/activity') ? 'active activity' : ''
               }`}
             >
               Activity
