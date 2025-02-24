@@ -197,7 +197,7 @@
       margin-top: 3%;
   }
 
-  .match {
+  .match_in {
       color: var(--Colors-green-utility, #439B4C);
       font-family: "Helvetica Neue";
       font-size: 18px;

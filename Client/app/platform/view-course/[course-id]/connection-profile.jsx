@@ -36,7 +36,7 @@ const SuggestedConnectionUserProfile = ({
               <img
                 width="10.29px"
                 height="13.23px"
-                src="/icon/bookmark-icon.svg"
+                src="/icons/bookmark-icon.svg"
                 alt=""
                 className="bookmark-icon"
               />
