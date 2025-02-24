@@ -1,7 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
 import "./connection-profile.css";
-import icon from "@/app/(static-assets)/images/bookmark-icon.svg"
 
 const SuggestedConnectionUserProfile = ({
   profileImage,
@@ -37,7 +36,7 @@ const SuggestedConnectionUserProfile = ({
               <img
                 width="10.29px"
                 height="13.23px"
-                src={icon}
+                src="/icons/bookmark-icon.svg"
                 alt=""
                 className="bookmark-icon"
               />

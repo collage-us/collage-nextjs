@@ -3,7 +3,6 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import styled from "styled-components";
 import "./class-preview.css";
-import icon from "@/app/(static-assets)/images/chatbot_icon.png";
 import { useAuth } from "@/components/auth-provider";
 
 const ChatSection = styled.div`
@@ -198,7 +197,7 @@ const ChatBox = ({ courseId }) => {
     <div className='chat-box'>
       <ChatSection>
         <Header>
-          <img src={icon} style={{ width: "18.86px", height: "18.86px", marginRight: "5px"}} />
+          <img src="/images/chatbot-icon.png" style={{ width: "18.86px", height: "18.86px", marginRight: "5px"}} />
           AI College Advisor
         </Header>
         <SubHeader>

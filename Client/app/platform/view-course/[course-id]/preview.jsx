@@ -9,9 +9,6 @@ import "../../search.css";
 import "./class-preview.css";
 import "../../course-tag.css";
 import MUIRating from '@mui/material/Rating';
-import starFilled from "@/app/(static-assets)/images/starFilled.svg";
-import starEmpty from "@/app/(static-assets)/images/starEmpty.svg";
-import icon from "@/app/(static-assets)/images/plus.png";
 
 const ALL_MANUAL_TAGS = [
   "Seasonal",
@@ -473,9 +470,9 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
                         .map((_, index) => (
                           <span key={index} className='star'>
                             {index < courseData.rating ? (
-                              <img className='star' src={starFilled} alt='S' />
+                              <img className='star' src="/icons/star-filled.svg" alt='S' />
                             ) : (
-                              <img src={starEmpty} alt='E' />
+                              <img src="/icons/star-empty.svg" alt='E' />
                             )}
                           </span>
                         ))}
@@ -536,7 +533,7 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
 
                 {/* Add tags icon */}
                 <img height={20} width={20}
-                  src={icon}
+                  src="/images/plus.png"
                   alt="Add tags"
                   className="addTagsIcon"
                   onClick={openAddTagsModal}
