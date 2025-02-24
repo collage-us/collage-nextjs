@@ -254,19 +254,27 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
 
     try {
       // One by one: add new, remove old
-      // (You could also do Promise.all for concurrency)
       for (const tag of tagsToAdd) {
         await axios.post(
           "/api/manual-tags",
           { course_id: courseId, tag_name: tag, action: "add" },
-          { headers: { "Content-Type": "application/json" }, withCredentials: true }
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${user.accessToken}`,
+          }, }
         );
       }
       for (const tag of tagsToRemove) {
         await axios.post(
           "/api/manual-tags",
           { course_id: courseId, tag_name: tag, action: "remove" },
-          { headers: { "Content-Type": "application/json" }, withCredentials: true }
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${user.accessToken}`,
+            },
+          }
         );
       }
 
