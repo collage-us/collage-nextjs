@@ -89,6 +89,25 @@ def get_following():
         return jsonify(following), 200
     else:
         return jsonify({'message': 'Not following anyone'})
+    
+@collage.app.route('/api/following/ids', metethods=['GET'])
+@firebase_jwt_required
+def get_following_ids_route():
+    user_info = request.user
+    user_id = user_info['db_user_id']
+    connection = collage.model.get_db()
+
+    with connection.cursor(dictionary=True) as cursor:
+        cursor.execute("""
+            SELECT u.user_id AS id
+            FROM users u
+            JOIN connections c ON u.user_id = c.followed_id
+            WHERE c.follower_id = %s AND c.relationship = 'following'               
+        """, (user_id,))
+        following_ids = [row['id'] for row in cursor.fetchall()]
+    
+    return jsonify(following_ids), 200
+
 
 
 # Return all follow requests a user has
