@@ -90,7 +90,7 @@ def get_following():
     else:
         return jsonify({'message': 'Not following anyone'})
     
-@collage.app.route('/api/following/ids', metethods=['GET'])
+@collage.app.route('/api/following_ids', methods=['GET'])
 @firebase_jwt_required
 def get_following_ids_route():
     user_info = request.user

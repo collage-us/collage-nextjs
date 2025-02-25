@@ -12,7 +12,7 @@ def get_activities():
     connections_activity = []
 
     # get user ids
-    response = request.get('api/following/ids')
+    response = request.get('api/following_ids')
     following_ids = response.json()
 
     try:
