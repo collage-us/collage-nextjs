@@ -495,6 +495,7 @@ def get_suggested_connections(course_id):
             SELECT DISTINCT
                 u.user_id AS id,
                 u.full_name AS name,
+                u.email,
                 u.major,
                 u.graduation_year,
                 u.profile_img_url AS profileImage,

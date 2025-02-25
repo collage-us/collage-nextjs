@@ -92,6 +92,7 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
             key={profile.id}
             profileImage={profile.profileImage}
             name={profile.name}
+            email={profile.email}
             major={profile.major}
             gradYear={profile.graduation_year}
             ratingText={profile.rating_text} // Pass ratingText only if present

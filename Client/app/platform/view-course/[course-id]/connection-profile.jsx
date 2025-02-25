@@ -1,10 +1,12 @@
 import React from "react";
+import { redirect } from "next/navigation";
 import PropTypes from "prop-types";
 import "./connection-profile.css";
 
 const SuggestedConnectionUserProfile = ({
   profileImage,
   name,
+  email,
   major,
   gradYear,
   ratingText,
@@ -48,7 +50,7 @@ const SuggestedConnectionUserProfile = ({
       <button
         className="view-profile-button"
         aria-label={`View profile of ${name}`}
-        onClick={() => handleViewProfile(userId)}
+        onClick={() => redirect(`/platform/profile/${email}`)}
       >
         View profile
       </button>
