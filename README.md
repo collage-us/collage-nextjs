@@ -85,22 +85,6 @@ We use Python version **3.12.3**. To check your version, run:
 $ python --version
 ```
 
-### Install the Dependencies
-
-There's a shell script that contains all the commands you need. As a result, make sure you are in the main directory and then simply run these commands:
-```
-$ chmod +x ./bin/install.sh
-```
-
-```
-$ ./bin/install.sh
-```
-
-```
-$ source env/bin/activate
-```
-
-<!-- USAGE EXAMPLES -->
 ### Run the Project
 
 To run the website locally, follow these following steps:
@@ -117,8 +101,6 @@ $ chmod +x ./bin/run.sh
 ```
 $ ./bin/run.sh
 ```
-
-Then open your browser and go to http://localhost:8001/
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
