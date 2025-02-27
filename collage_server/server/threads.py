@@ -54,15 +54,53 @@ def post_thread():
             """, (user_id,)
         )
         db_user_info = cursor.fetchone()
+
         if not db_user_info:
             return jsonify({"error": "User not found"}), 404
+
         cursor.execute(
             """
             INSERT INTO threads (course_id, user_id, full_name, profile_img_url, content)
             VALUES (%s, %s, %s, %s, %s)
             """, (course_id, user_id, db_user_info[2], db_user_info[13], content,)
         )
+        thread_id = cursor.lastrowid
         conn.commit()
+
+        # update actions
+        try:
+            with conn.cursor(dictionary=True) as cursor:
+                # make sure there are only 5 actions
+                count_query = """
+                    SELECT COUNT(*) AS action_count
+                    FROM actions
+                    WHERE user_id = %s
+                """
+                cursor.execute(count_query, (user_id,))
+                action_count = cursor.fetchone()['action_count']
+
+                # if there are >= 5, delete the oldest action
+                if action_count >= 5:
+                    deletion = """
+                        DELETE FROM actions
+                        WHERE user_id = %s
+                        ORDER BY performed_at ASC
+                        LIMIT 1
+                    """
+                    cursor.execute(deletion, (user_id,))
+                    connection.commit()
+
+                # insert new action
+                query = """
+                    INSERT INTO actions (user_id, action_type, action_key)
+                    VALUES (%s, 'comment', %s)
+                """
+                cursor.execute(query, (user_id, thread_id))
+                conn.commit()
+
+        except Exception as e:
+            print(f"Error logging thread upload action: {e}")
+
         return jsonify({"message": "Thread added successfully"}), 200
     except Exception as e:
         conn.rollback()
