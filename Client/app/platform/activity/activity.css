@@ -1,0 +1,103 @@
+.activity-page-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin-top: 40px;
+    margin-bottom: 100px;
+}
+
+.activity-notifications-box {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 43%;
+}
+
+
+/*
+---------------- SAVE COURSE STYLING ----------------
+*/
+.save-box {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.save-top-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.save-text {
+    display: flex;
+    flex-direction: row;
+    gap: 3px;
+}
+
+.time-ago {
+    color: #747474;
+    font-size: 14px;
+}
+/*
+---------------- SAVE COURSE STYLING ----------------
+*/
+
+/*
+---------------- PREMIUM PURCHASE STYLING ----------------
+*/
+
+.premium-push-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 30px;
+
+    border-radius: 15px;
+    border: 1px solid #A0C1FF;
+    background: #EFF4FF;
+}
+
+.premium-push-link {
+    display: flex;
+    padding: 10px 15px;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 100px;
+    background: linear-gradient(90deg, #8DADFF 0%, #FF7C7C 100%);
+}
+
+.premium-push-link-text {
+    color: #FFF;
+    font-weight: 500;
+}
+
+/*
+---------------- PREMIUM PURCHASE STYLING ----------------
+*/
+
+/*
+---------------- JOIN STYLING ----------------
+*/
+
+.view-network-link {
+    display: flex;
+    padding: 9px 13px;
+    margin: 10px auto;
+    justify-content: center;
+    align-items: center;
+    width: 200px;
+    height: 40px;
+
+
+    border-radius: 50px;
+    border: 1px solid #FF7C7C;
+}
+
+.view-network-text {
+    font-size: 14px;
+}

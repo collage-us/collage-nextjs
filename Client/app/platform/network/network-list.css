@@ -40,13 +40,14 @@
     display: flex;
     align-items: center;
     padding: 10px 10px;
+    border-radius: 5px;
     /* border-bottom: 1px solid #eee; */
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .user-result-row:hover {
-    background-color: white; /* Makes the box white */
-    transform: scale(1.02);
+    background-color: rgb(222, 222, 222); /* Makes the box white */
+    /* transform: scale(1); */
 }
 
 .network-profile-image {

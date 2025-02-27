@@ -143,7 +143,7 @@ def upload_ics():
                         # insert new action
                         query = """
                             INSERT INTO actions (user_id, action_type)
-                            VALUES (%s, 'sched_upload')
+                            VALUES (%s, 'schedule_upload')
                         """
                         cursor.execute(query, (user_id,))
                         connection.commit()

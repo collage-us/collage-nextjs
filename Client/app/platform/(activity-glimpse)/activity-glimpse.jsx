@@ -66,7 +66,7 @@ export default function ActivityGlimpse() {
   };
 
   return (
-    <div className='activity'>
+    <div className='activity-glimpse'>
       <div className='activity-header'>
         <h1 className='head'>Activity Glimpse</h1>
         <p className='head-description'>
