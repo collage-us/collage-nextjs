@@ -33,7 +33,7 @@ function Threads({ courseId, fetchPreview }) {
         const course_preview = await fetchPreview();
         setCourseData(course_preview.data);
         const response = await axios.get(
-          `/api/threads/${courseId}`,
+          `/api/fetch-threads/${courseId}`,
           {
             headers: {
               "Content-Type": "application/json",
@@ -41,7 +41,6 @@ function Threads({ courseId, fetchPreview }) {
             },
           }
         );
-        console.log("these are the comments from fetchcomments",response)
         setThreads(response.data.threads || []);
       } catch (error) {
         console.error("Error fetching comments:", error); 
@@ -52,7 +51,7 @@ function Threads({ courseId, fetchPreview }) {
     }
   }, [user, courseId]);
 
-  const handleSubmit = async () => {
+  const postThread = async () => {
     if (!newThread.trim()) return; // prevent empty posts
 
     try {
@@ -72,8 +71,8 @@ function Threads({ courseId, fetchPreview }) {
       setNewThread("");
 
       // either call fetch again or update only on ui -> updating on ui might be best
-      const updatedComments = await axios.get(
-        `/api/threads/${courseId}`,
+      const updatedThreads = await axios.get(
+        `/api/fetch-threads/${courseId}`,
         {
           headers: {
             "Content-Type": "application/json",
@@ -81,12 +80,37 @@ function Threads({ courseId, fetchPreview }) {
           },
         }
       );
-      console.log("these are the comments",updatedComments)
-      setThreads(updatedComments.data.threads || []);
+      setThreads(updatedThreads.data.threads || []);
     } catch (error) {
-      console.error("Error posting comment:", error);
+      console.error("Error posting thread:", error);
     }
   };
+
+  const deleteThread = async (thread_id) => {
+    try {
+      await axios.delete(
+        `/api/delete-thread/${thread_id}`, 
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        }
+      );
+      const updatedThreads = await axios.get(
+        `/api/fetch-threads/${courseId}`,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        }
+      );
+      setThreads(updatedThreads.data.threads || []);
+    } catch (error) {
+      console.error("Error deleting thread:", error);
+    }
+  }
 
   return (
     <div className="threads-container">
@@ -103,20 +127,21 @@ function Threads({ courseId, fetchPreview }) {
                 // add smt here to make styling look good e.g. good transitions
               }}
             />
-            <button onClick={handleSubmit}>Post</button>
+            <button onClick={() => postThread()}>Post</button>
           </div>
 
           <ul className="thread-list">
             {threads.map((thread) => (
               <li key={thread.thread_id} className="thread-item">
+
                 <img
                   src={thread.profile_img_url}
                   alt='User profile picture'
                   className='thread_prof_pic'
                 />
 
-                <div className="thread-header">
-                  <div className="thread-author-info">
+                <div className="thread-content">
+                  <div className="thread-header">
                     <span className="thread-author">{thread.full_name}</span>
                     <span className="thread-date">
                       {formatDate(thread.created_at)}
@@ -124,7 +149,14 @@ function Threads({ courseId, fetchPreview }) {
                   </div>
                   <div className="thread-body">{thread.content}</div>
                 </div>
-                
+                {thread.delete && (
+                  <button 
+                    className="thread-delete-button" 
+                    onClick={() => deleteThread(thread.thread_id)}
+                  >
+                    🗑️
+                  </button>
+                )}
               </li>
             ))}
           </ul>

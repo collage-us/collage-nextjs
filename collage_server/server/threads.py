@@ -70,9 +70,12 @@ def post_thread():
     finally:
         conn.close()
 
-@collage.app.route('/api/threads/<int:course_id>', methods=['GET'])
+@collage.app.route('/api/fetch-threads/<int:course_id>', methods=['GET'])
 @firebase_jwt_required
 def get_threads_for_course(course_id):
+    user_info = request.user
+    db_user_id = user_info.get("db_user_id")
+
     conn = collage.model.get_db()
     cursor = conn.cursor()
     try:
@@ -97,9 +100,44 @@ def get_threads_for_course(course_id):
                 "created_at": row[6].isoformat() if row[4] else None,
                 "updated_at": row[7].isoformat() if row[5] else None,
             }
+            if row[2] == db_user_id:
+                thread["delete"] = True
             threads.append(thread)
-        return jsonify({"threads": threads})
+        return jsonify({"threads": threads}), 200
     except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        conn.close()
+
+@collage.app.route('/api/delete-thread/<int:thread_id>', methods=['DELETE'])
+@firebase_jwt_required
+def delete_thread(thread_id):
+    user_info = request.user
+    db_user_id = user_info.get("db_user_id")
+
+    if not db_user_id:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    conn = collage.model.get_db()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT user_id FROM threads WHERE thread_id = %s", (thread_id,))
+        row = cursor.fetchone()
+        if not row:
+            return jsonify({"error": "Thread not found"}), 404
+
+        thread_owner_id = row[0]
+
+        if thread_owner_id != db_user_id:
+            return jsonify({"error": "Forbidden"}), 403
+
+        cursor.execute("DELETE FROM threads WHERE thread_id = %s", (thread_id,))
+        conn.commit()
+
+        return jsonify({"message": "Thread deleted successfully"}), 200
+
+    except Exception as e:
+        conn.rollback()
         return jsonify({"error": str(e)}), 500
     finally:
         conn.close()
