@@ -225,6 +225,39 @@ def save_course():
             cursor.execute(query, (user_id, course_id))
             connection.commit()
 
+            # update actions
+            try:
+                with connection.cursor(dictionary=True) as cursor:
+                    # make sure there are only 5 actions
+                    count_query = """
+                        SELECT COUNT(*) AS action_count
+                        FROM actions
+                        WHERE user_id = %s
+                    """
+                    cursor.execute(count_query, (user_id,))
+                    action_count = cursor.fetchone()['action_count']
+
+                    # if there are >= 5, delete the oldest action
+                    if action_count >= 5:
+                        deletion = """
+                            DELETE FROM actions
+                            WHERE user_id = %s
+                            ORDER BY performed_at ASC
+                            LIMIT 1
+                        """
+                        cursor.execute(deletion, (user_id,))
+                        connection.commit()
+                        
+                    # insert new action
+                    query = """
+                        INSERT INTO actions (user_id, action_type, action_key)
+                        VALUES (%s, 'saved_course', %s)
+                    """
+                    cursor.execute(query, (user_id, course_id))
+                    connection.commit()
+            except Exception as e:
+                print(f"Error logging course save action: {e}")
+
             return jsonify({'message': 'Course saved successfully'})
 
     except mysql.connector.Error as err:
