@@ -73,9 +73,6 @@ const IndividualCourse = ({
         <ChatBox courseId={courseId} />
         <Threads courseId={courseId} fetchPreview={fetchPreview} />
       </div>
-      {/* <div className="threads">
-        <Threads courseId={courseId} />
-      </div> */}
     </div>
   );
 };

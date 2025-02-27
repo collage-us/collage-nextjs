@@ -43,18 +43,27 @@ def post_thread():
     # do the checks in frontend for content so that they can't abuse submit an empty string
     if not course_id or not user_id or not content:
         return jsonify({"error": "Missing required fields"}), 400
-
     conn = collage.model.get_db()
     cursor = conn.cursor()
     try:
         cursor.execute(
             """
-            INSERT INTO threads (course_id, user_id, content)
-            VALUES (%s, %s, %s)
-            """, (course_id, user_id, content)
+            SELECT *
+            FROM users
+            WHERE user_id = %s
+            """, (user_id,)
+        )
+        db_user_info = cursor.fetchone()
+        if not db_user_info:
+            return jsonify({"error": "User not found"}), 404
+        cursor.execute(
+            """
+            INSERT INTO threads (course_id, user_id, full_name, profile_img_url, content)
+            VALUES (%s, %s, %s, %s, %s)
+            """, (course_id, user_id, db_user_info[2], db_user_info[13], content,)
         )
         conn.commit()
-        return jsonify({"message": "Comment added successfully"}), 200
+        return jsonify({"message": "Thread added successfully"}), 200
     except Exception as e:
         conn.rollback()
         return jsonify({"error": str(e)}), 500
@@ -69,7 +78,7 @@ def get_threads_for_course(course_id):
     try:
         cursor.execute(
             """
-            SELECT thread_id, course_id, user_id, content, created_at, updated_at 
+            SELECT thread_id, course_id, user_id, full_name, profile_img_url, content, created_at, updated_at 
             FROM threads 
             WHERE course_id = %s 
             ORDER BY created_at DESC
@@ -82,10 +91,11 @@ def get_threads_for_course(course_id):
                 "thread_id": row[0],
                 "course_id": row[1],
                 "user_id": row[2],
-                "content": row[3],
-                # Convert timestamps to a serializable string format if necessary
-                "created_at": row[4].isoformat() if row[4] else None,
-                "updated_at": row[5].isoformat() if row[5] else None,
+                "full_name": row[3],
+                "profile_img_url": row[4],
+                "content": row[5],
+                "created_at": row[6].isoformat() if row[4] else None,
+                "updated_at": row[7].isoformat() if row[5] else None,
             }
             threads.append(thread)
         return jsonify({"threads": threads})

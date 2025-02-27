@@ -10,42 +10,66 @@
   grid-column-start: 2;
   grid-column-end: 4;
   width: 90%;
+  justify-content: center;
+  margin: 2.75rem;
+  padding: 0 5rem;
 }
 
-.new-thread {
+.thread-textarea {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 1rem;
+  position: relative;
+  width: 90%;
+  /* max-width: 37.5rem; */
+  margin: 1rem 0;
 }
 
-.new-thread textarea {
+.thread-textarea textarea {
+  width: 100%;
   min-height: 2.5rem;
-  resize: none; /* user can’t manually resize */
-  padding: 0.5rem;
-  transition: all 0.2s ease;
+  padding: 0.5rem 2.5rem 0.5rem 0.5rem; 
+  /* right padding leaves space for the button */
+  box-sizing: border-box; /* ensures padding doesn’t exceed total width */
   border: 1px solid #ccc;
   border-radius: 4px;
+  transition: all 0.2s ease;
+  resize: none;
 }
 
-.new-thread textarea:focus {
+.thread-textarea textarea:focus {
   min-height: 7.5rem; /* expand on focus */
   border-color: #999;
 }
 
-.new-thread button {
-  align-self: flex-end;
-  margin-top: 0.5rem;
-  padding: 0.5rem 1rem;
+.thread-textarea button {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem;
+  background: transparent;
+  border: none;
   cursor: pointer;
+  font-size: 1.25rem;      /* make the emoji bigger or smaller */
+  line-height: 1;
+  padding: 0;
+}
+
+.thread-textarea button:hover {
+  opacity: 0.8;
 }
 
 .thread-list {
   list-style-type: none;
-  padding: 0;
+  padding: 1.5rem;
   margin: 0;
+  width: 90%;
 }
 
 .thread-item {
+  display: flex;
+  align-items: center;
   margin-bottom: 1rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid #eee;
@@ -53,8 +77,16 @@
 
 .thread-header {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   margin-bottom: 0.5rem;
+}
+
+.thread_prof_pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 1rem;
 }
 
 .thread-author-info {
@@ -74,4 +106,5 @@
 .thread-body {
   font-size: 1rem;
   line-height: 1.4;
+  margin-top: 0.25rem;
 }

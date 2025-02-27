@@ -92,10 +92,9 @@ function Threads({ courseId, fetchPreview }) {
     <div className="threads-container">
       {courseData && (
         <>
-          <h3>Comments on {courseData ? courseData.course_code : courseId}</h3>
+          <h3>Comments on {courseData.course_code} {`(${threads.length})`}</h3>
 
-          {/* New Comment Input */}
-          <div className="new-thread">
+          <div className="thread-textarea">
             <textarea
               placeholder="Join the convo..."
               value={newThread}
@@ -107,20 +106,25 @@ function Threads({ courseId, fetchPreview }) {
             <button onClick={handleSubmit}>Post</button>
           </div>
 
-          {/* Display Comments */}
           <ul className="thread-list">
             {threads.map((thread) => (
               <li key={thread.thread_id} className="thread-item">
+                <img
+                  src={thread.profile_img_url}
+                  alt='User profile picture'
+                  className='thread_prof_pic'
+                />
+
                 <div className="thread-header">
-                  {/* put in avatar later */}
                   <div className="thread-author-info">
-                    <span className="thread-author">User {thread.user_id}</span>
+                    <span className="thread-author">{thread.full_name}</span>
                     <span className="thread-date">
                       {formatDate(thread.created_at)}
                     </span>
                   </div>
+                  <div className="thread-body">{thread.content}</div>
                 </div>
-                <div className="thread-body">{thread.content}</div>
+                
               </li>
             ))}
           </ul>
