@@ -1,4 +1,4 @@
-.activity {
+.activity-glimpse {
     max-width: 435px;
     min-width: 400px;
     height: 60%;
@@ -151,13 +151,13 @@
 }
 
 @media screen and (max-width: 1200px) {
-    .activity {
+    .activity-glimpse {
         height: 70%;
     }
 }
 
 @media screen and (max-width: 900px) {
-    .activity {
+    .activity-glimpse {
         height: 80%;
     }
 }

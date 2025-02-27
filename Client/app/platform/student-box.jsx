@@ -6,7 +6,7 @@ const parseEmail = (email) => {
   return email ? email.split("@")[0] : "";
 };
 
-export default function StudentBox({user, handleButton1, handleButton2, buttonText1, buttonText2}) {
+export default function StudentBox({user, handleButton1, handleButton2, buttonText1, buttonText2, linkOff}) {
 
   return (
     <div className='user-result-row'>
@@ -16,14 +16,24 @@ export default function StudentBox({user, handleButton1, handleButton2, buttonTe
         className='network-profile-image'
         onError={(e) => (e.target.src="/images/box-logo.png")}
       />
-      <Link href={`/platform/profile/${user.email}`} className='user-info'>
-        <div className='user-name'>{user.name}</div>
-        <div className='user-details'>
-          {" "}
-          <strong> @{parseEmail(user.email)}</strong> {user.major} '
-          {user.gradYear}
-        </div>
-      </Link>
+      {linkOff ? 
+        <div className='user-info'> 
+          <div className='user-name'>{user.name}</div>
+          <div className='user-details'>
+            {" "}
+            <strong> @{parseEmail(user.email)}</strong> {user.major} '
+            {user.gradYear}
+          </div>
+        </div> : 
+        <Link href={`/platform/profile/${user.email}`} className='user-info'>
+          <div className='user-name'>{user.name}</div>
+          <div className='user-details'>
+            {" "}
+            <strong> @{parseEmail(user.email)}</strong> {user.major} '
+            {user.gradYear}
+          </div>
+        </Link>
+      }
       <div className='action-buttons'>
         {handleButton1 && (
           <button

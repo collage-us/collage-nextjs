@@ -251,7 +251,7 @@ def save_course():
                     # insert new action
                     query = """
                         INSERT INTO actions (user_id, action_type, action_key)
-                        VALUES (%s, 'saved_course', %s)
+                        VALUES (%s, 'course_save', %s)
                     """
                     cursor.execute(query, (user_id, course_id))
                     connection.commit()
