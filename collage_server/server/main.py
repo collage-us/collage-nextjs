@@ -190,6 +190,20 @@ def signup():
         ))
         connection.commit()
 
+        # update actions
+        try:
+            with connection.cursor(dictionary=True) as cursor:
+                # insert new action
+                query = """
+                    INSERT INTO actions (user_id, action_type)
+                    VALUES (%s, 'join')
+                """
+                cursor.execute(query, (user_id,))
+                connection.commit()
+
+        except Exception as e:
+            print(f"Error logging join action: {e}")
+
     response = jsonify({
         "status": "success",
         "registered": True

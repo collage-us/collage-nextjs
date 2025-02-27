@@ -9,6 +9,7 @@ import axios from "axios";
 export default function CommentNotification({action, timeAgo}) {
   const [currUser, setCurrUser] = useState({});
   const [courseName, setCourseName] = useState("");
+  const [comment, setComment] = useState("");
   const { user } = useAuth();
 
   const fetchCourseName = async () => {
