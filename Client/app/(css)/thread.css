@@ -1,0 +1,77 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.threads-container {
+  display: flex;
+  flex-direction: column;
+  grid-column-start: 2;
+  grid-column-end: 4;
+  width: 90%;
+}
+
+.new-thread {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.new-thread textarea {
+  min-height: 2.5rem;
+  resize: none; /* user can’t manually resize */
+  padding: 0.5rem;
+  transition: all 0.2s ease;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.new-thread textarea:focus {
+  min-height: 7.5rem; /* expand on focus */
+  border-color: #999;
+}
+
+.new-thread button {
+  align-self: flex-end;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.thread-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.thread-item {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.thread-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.thread-author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.thread-author {
+  font-weight: bold;
+}
+
+.thread-date {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.thread-body {
+  font-size: 1rem;
+  line-height: 1.4;
+}

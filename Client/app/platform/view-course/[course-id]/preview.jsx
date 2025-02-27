@@ -34,7 +34,7 @@ const ALL_MANUAL_TAGS = [
   "Rigorous"
 ];
 
-const Preview = ({ courseId, refetch, percentMatch }) => {
+const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
   const [opened, setOpened] = useState(false);
   const [difficulty, setDifficulty] = useState(0);
   const [workload, setWorkload] = useState(0);
@@ -141,9 +141,11 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
           "Authorization": `Bearer ${user.accessToken}`,
         }, }
       )
-      .then(() => {
+      .then(async () => {
         setOpened(false);
-        fetchPreview();
+        const response = await fetchPreview();
+        setCourseData(response.data);
+        fetchAISummary(response.data);
         refetch();
         setRated(true);
       })
@@ -180,21 +182,6 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
     }
   };
 
-  const fetchPreview = async () => {
-    try {
-      const response = await axios.get(`/api/individual-course/${courseId}`, {
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.accessToken}`,
-        },
-      });
-      setCourseData(response.data);
-      fetchAISummary(response.data);
-    } catch (error) {
-      console.error("Error fetching individual course:", error);
-    }
-  };
-
   const fetchManualTags = async () => {
     try {
       const res = await axios.get(`/api/manual-tags/${courseId}`, {
@@ -211,7 +198,16 @@ const Preview = ({ courseId, refetch, percentMatch }) => {
 
   // Initial load
   useEffect(() => {
-    fetchPreview();
+    const setInitialData = async () => {
+      try {
+        const response = await fetchPreview();
+        setCourseData(response.data);
+        fetchAISummary(response.data);
+      } catch(error) {
+        console.log("Initial data failed")
+      }
+    };
+    setInitialData();
     fetchManualTags();
     // eslint-disable-next-line
   }, []);

@@ -58,6 +58,8 @@ def firebase_jwt_required(f):
 def home():
     return jsonify(working=True), 200
 
+import collage_server.server.threads
+
 
 @collage.app.route('/api/login', methods=['POST']) # done
 def login():
