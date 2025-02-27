@@ -138,7 +138,7 @@ def upload_ics():
                                 LIMIT 1
                             """
                             cursor.execute(deletion, (user_id,))
-                            cursor.commit()
+                            connection.commit()
 
                         # insert new action
                         query = """
@@ -147,7 +147,7 @@ def upload_ics():
                         """
                         cursor.execute(query, (user_id,))
                         connection.commit()
-                        cursor.close()
+
                 except Exception as e:
                     print(f"Error logging schedule upload action: {e}")
             

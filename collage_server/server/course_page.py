@@ -246,7 +246,7 @@ def save_course():
                             LIMIT 1
                         """
                         cursor.execute(deletion, (user_id,))
-                        cursor.commit()
+                        connection.commit()
                         
                     # insert new action
                     query = """
@@ -255,7 +255,6 @@ def save_course():
                     """
                     cursor.execute(query, (user_id, course_id))
                     connection.commit()
-                    cursor.close()
             except Exception as e:
                 print(f"Error logging course save action: {e}")
 
