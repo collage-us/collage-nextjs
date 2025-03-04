@@ -1,5 +1,5 @@
 """For running on a production environment."""
-from collage_server import create_app
+from .app import create_app
 
 app = create_app()
 
