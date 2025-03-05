@@ -8,7 +8,7 @@ export default function NetworkLayout({ children }) {
     <div>
       <div className='network-wrapper'>
         <Navbar>{children}</Navbar>
-        <div className='activity-glimpse'>
+        <div className='network-activity-glimpse'>
           <ActivityGlimpse />
         </div>
       </div>

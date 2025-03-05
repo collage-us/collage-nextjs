@@ -4,11 +4,12 @@
     justify-content: center;
     gap: 5%;
     margin-top: 5%;
+    border: none;
 }
-/* 
-.activity-glimpse{
+
+.network-activity-glimpse{
     margin-top: 128px;
-} */
+}
 
 @media screen and (max-width: 768px){
     .activity-glimpse{
