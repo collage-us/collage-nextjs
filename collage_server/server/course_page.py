@@ -247,7 +247,7 @@ def save_course():
                         """
                         cursor.execute(deletion, (user_id,))
                         connection.commit()
-                        
+
                     # insert new action
                     query = """
                         INSERT INTO actions (user_id, action_type, action_key)

@@ -39,103 +39,46 @@ const ChatInput = styled.input`
   font-size: 16px;
 `;
 
-const Header = styled.div`
-  font-family: 'Helvetica Neue', sans-serif;
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 24.42px;
-  width: 79%;
-  height: 24px;
-  background: linear-gradient(90deg, #8DADFF 0%, #FF7C7C 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-  margin-bottom: 10px;
+const PlaceholderBox = styled.div`
+  padding: 10px;
+  background-color: #e0e0e0;
+  border-radius: 8px;
+  margin: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: center;
+  &:hover {
+    background-color: #c0c0c0;
+  }
 `;
 
-const SubHeader = styled.div`
-  font-family: 'Helvetica Neue', sans-serif;
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 18px;
-  color: rgba(0, 0, 0, 0.6); /* #000000 with 60% opacity */
-  width: 95%;
-  height: 40px;
-  margin-bottom: 10px;
-
-  @media (max-width: 1500px) {
-    width: 100%;
-    font-size: 13px;
-    line-height: 18px;
-    height: 50px;
-    margin-bottom: 15px;
-  }
-
-  @media (max-width: 1000px) {
-    width: 100%;
-    font-size: 13px;
-    line-height: 18px;
-    height: 60px;
-    margin-bottom: 15px;
-  }
-
-  @media (max-width: 768px) {
-    width: 100%;
-    font-size: 13px;
-    line-height: 18px;
-    height: 40px;
-    margin-bottom: 15px;
-  }
-
-  @media (max-width: 480px) {
-    font-size: 13px;
-    line-height: 16px;
-    padding: 5px;
-    height: 30px;
-    margin-bottom: 20px;
-  }
+const PlaceholderContainer = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
 `;
 
 const ScheduleWrapper = ({ loggedIn, email }) => {
   const [activeTab, setActiveTab] = useState("Academic");
   const [query, setQuery] = useState("");
   const [conversationHistory, setConversationHistory] = useState([]);
-  const [courseData, setCourseData] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const { user } = useAuth();
 
-  const placeholderQuestions = {
-    Academic: "How intense is the course load in this course?",
-    Content: "Tell more about the main topics covered in this course?",
-    Professional: "How does this course apply to real-world careers?",
+  const placeholderQuestions = [
+    "How intense is the course load?",
+    "What are the main topics covered?",
+    "How does this apply to careers?",
+    "What are some recommended resources?",
+    "How do students perform in this course?",
+    "What are the biggest challenges in this course?"
+  ];
+
+  const handlePlaceholderClick = (question) => {
+    setQuery(question);
   };
-
-  const handleTabChange = (tab) => setActiveTab(tab);
-
-  useEffect(() => {
-    if (courseId) {
-      const fetchCourseData = async () => {
-        try {
-          const response = await axios.get(
-            `/api/individual-course/${courseId}`,
-            {
-              headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${user.accessToken}`,
-              },
-            }
-          );
-          setCourseData(response.data);
-        } catch (error) {
-          console.error("Error fetching course data:", error);
-        }
-      };
-      fetchCourseData();
-    } else {
-      console.warn("No course ID provided to fetch course data.");
-    }
-  }, [courseId]);
 
   const handleCourseFinder = async () => {
     if (!query.trim()) return;
@@ -145,27 +88,10 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     const updatedHistory = [...conversationHistory, newMessage];
 
     try {
-      const payload = {
-        query,
-        course: {
-          name: courseData?.course_name,
-          description: courseData?.course_description,
-          credits: courseData?.credit_hours,
-          department: courseData?.department,
-          tags: [
-            courseData?.tag_1,
-            courseData?.tag_2,
-            courseData?.tag_3,
-            courseData?.tag_4,
-            courseData?.tag_5,
-          ].filter(Boolean),
-        },
-        tab: activeTab,
-        history: updatedHistory,
-      };
+      const payload = { query, history: updatedHistory };
       setQuery("");
 
-      const res = await axios.post("/api/ai-course-finder", payload, {
+      const res = await axios.post("/api/ai-alumni-mentor", payload, {
         headers: {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${user.accessToken}`,
@@ -184,11 +110,8 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   };
 
   const handleKeyPress = (e) => {
-    if (e.key === "Tab") {
-      e.preventDefault(); // Prevent the default tab behavior
-      if (!query) setQuery(placeholderQuestions[activeTab]);
-    } else if (e.key === "Enter") {
-      e.preventDefault(); // Prevent default enter behavior
+    if (e.key === "Enter") {
+      e.preventDefault();
       handleCourseFinder();
     }
   };
@@ -196,83 +119,39 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   return (
     <div className='chat-box'>
       <ChatSection>
-        <Header>
-          <img src="/images/chatbot-icon.png" style={{ width: "18.86px", height: "18.86px", marginRight: "5px"}} />
-          AI Alumni Mentor
-        </Header>
-        <SubHeader>
-            Understand Alumni's secrets to success with our AI Alumni Portal! We've trained our AI on the career journeys of hundreds of  alumni across diverse industries. Discover the strategies they used to succeed in their education and career, and use those insights to pave your own path to success.
-        </SubHeader>
         <div style={{ marginTop: "10px" }}>
-          <TabButton
-            active={activeTab === "Academic"}
-            onClick={() => handleTabChange("Academic")}
-          >
+          <TabButton active={activeTab === "Academic"} onClick={() => setActiveTab("Academic")}>
             Academic
           </TabButton>
-          <TabButton
-            active={activeTab === "Content"}
-            onClick={() => handleTabChange("Content")}
-          >
+          <TabButton active={activeTab === "Content"} onClick={() => setActiveTab("Content")}>
             Content
           </TabButton>
-          <TabButton
-            active={activeTab === "Professional"}
-            onClick={() => handleTabChange("Professional")}
-          >
+          <TabButton active={activeTab === "Professional"} onClick={() => setActiveTab("Professional")}>
             Professional
           </TabButton>
         </div>
-        <div
-          style={{
-            overflowY: "scroll",
-            flex: 1,
-            padding: "10px",
-            marginTop: "15px",
-            backgroundColor: "#fff",
-            borderRadius: "8px",
-          }}
-        >
+        <div style={{ overflowY: "scroll", flex: 1, padding: "10px", marginTop: "15px", backgroundColor: "#fff", borderRadius: "8px" }}>
           {conversationHistory.map((msg, index) => (
-            <div
-              key={index}
-              style={{
-                margin: "10px 0",
-                textAlign: msg.role === "user" ? "right" : "left",
-                font: "Helvetica Neue",
-              }}
-            >
-              <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong>{" "}
-              {msg.content}
+            <div key={index} style={{ margin: "10px 0", textAlign: msg.role === "user" ? "right" : "left", font: "Helvetica Neue" }}>
+              <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong> {msg.content}
             </div>
           ))}
-          {loading && <div style={{font: "Helvetica Neue"}}>Thinking...</div>}
+          {loading && <div style={{ font: "Helvetica Neue" }}>Thinking...</div>}
         </div>
-        <ChatInput
-          type='text'
-          placeholder={placeholderQuestions[activeTab]}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={handleKeyPress} // Handle Tab and Enter keys
-        />
-        <button
-          onClick={handleCourseFinder}
-          style={{
-            padding: "10px",
-            borderRadius: "8px",
-            backgroundColor: "#333",
-            color: "#fff",
-            border: "none",
-            marginTop: "10px",
-            cursor: "pointer",
-            font: "Helvetica Neue"
-          }}
-        >
-          Ask Collage AI
+        <ChatInput type='text' placeholder='Ask a question...' value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={handleKeyPress} />
+        <button onClick={handleCourseFinder} style={{ padding: "10px", borderRadius: "8px", backgroundColor: "#333", color: "#fff", border: "none", marginTop: "10px", cursor: "pointer", font: "Helvetica Neue" }}>
+          Ask Alumni Mentor
         </button>
+        <PlaceholderContainer>
+          {placeholderQuestions.map((question, index) => (
+            <PlaceholderBox key={index} onClick={() => handlePlaceholderClick(question)}>
+              {question}
+            </PlaceholderBox>
+          ))}
+        </PlaceholderContainer>
       </ChatSection>
     </div>
   );
 };
 
-export default MentorWrapper;
+export default ScheduleWrapper;

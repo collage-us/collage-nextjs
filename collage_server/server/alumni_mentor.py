@@ -1,75 +1,86 @@
-# import pandas as pd
-# import re
-# # import spacy
-# import openai
+import collage_server as collage
+from flask import jsonify, request
+import flask
+import mysql.connector
+from collage_server.server.agent import collage_ai_agent, form_prompt_2, form_ai_summary_prompt
+from flask_jwt_extended import jwt_required, get_jwt
+from firebase_admin import storage
+from collage_server.server.pdf_parser import extract_text_from_pdf
+from collage_server.firebase import auth
+from collage_server.server.main import firebase_jwt_required
 
-# # nlp = spacy.load("en_core_web_sm")
 
-# # OpenAI API Key (Set up your environment variable or replace 'your-api-key')
-# openai.api_key = "your-api-key"
+def form_prompt(student_info_prompt, resume):
+    return (
+        f"You are a Collage Alumni Mentor with the following student information:\n"
+        f"Please introduce yourself as the Collage Alumni Mentor (Collage, not College) at the first response\n"
+        f"{student_info_prompt}\n"
+        f"The student's resume:\n"
+        f"{resume}\n"
+        f"Provide a detailed and informative response."
+    )
 
-# def parse_experience(experience_str):
-#     """Extracts company and job title from the Experiences column."""
-#     match = re.search(r"institution_name='(.*?)'.*?description='(.*?)'", experience_str, re.DOTALL)
-#     if match:
-#         company = match.group(1).strip()
-#         title = match.group(2).split('\n')[0].strip()
-#         return company, title
-#     return None, None
 
-# # Load CSV data
-# df = pd.read_csv('linkedin_data.csv')
+@collage.app.route('/api/ai-alumni-mentor', methods=['POST'])
+@firebase_jwt_required
+def ai_alum_mentor():
+    user_info = request.user
+    uid = user_info['uid']
+    user_email = user_info['email']
 
-# # Parse experience column
-# df[['Company', 'Job Title']] = df['Experiences'].apply(lambda x: pd.Series(parse_experience(str(x))))
+    user_input = request.json.get('query')
+    # course_data = request.json.get('course', {})
+    # active_tab = request.json.get('tab', 'Academic')
+    history = request.json.get('history', [])
 
-# def extract_entities_openai(query):
-#     """Uses OpenAI to extract relevant entities from a user query."""
-#     response = openai.ChatCompletion.create(
-#         model="gpt-4-turbo",
-#         messages=[{"role": "system", "content": "Extract company names and job titles from user queries."},
-#                   {"role": "user", "content": query}]
-#     )
-#     extracted_text = response['choices'][0]['message']['content']
+    # course_name = course_data.get('name', 'the course')
+    # course_description = course_data.get('description', '')
+    # credits = course_data.get('credits', '')
+    # department = course_data.get('department', '')
+    # tags = ', '.join(course_data.get('tags', []))
 
-#     # Simple parsing (Assumes OpenAI returns structured output like "Company: Google, Job Title: Software Engineer")
-#     company, job_title = None, None
-#     company_match = re.search(r"Company:\s*(.*?)(?:,|$)", extracted_text)
-#     job_match = re.search(r"Job Title:\s*(.*?)(?:,|$)", extracted_text)
+    connection = collage.model.get_db()
+    resume = ""
+    resume_path = f"users/{uid}/resume.pdf"
+    bucket = storage.bucket("collage-849c3.appspot.com")
+    blob = bucket.blob(resume_path)
 
-#     if company_match:
-#         company = company_match.group(1).strip()
-#     if job_match:
-#         job_title = job_match.group(1).strip()
+    if not blob.exists():
+        print("Warning: resume not found")
+    else:
+        temp_path = f"/tmp/{uid}_resume.pdf"
+        blob.download_to_filename(temp_path)
+        resume = extract_text_from_pdf(temp_path)
 
-#     return company, job_title
+    cursor = connection.cursor(dictionary=True)
+    user_id_query = """
+        SELECT user_id
+        FROM users
+        WHERE email = %s
+    """
+    cursor.execute(user_id_query, (user_email,))
+    user_id = cursor.fetchone()['user_id']
 
-# def search_alumni(query):
-#     """Search for alumni based on a natural language query using OpenAI for entity extraction."""
-#     company, job_title = extract_entities_openai(query)
+    with connection.cursor(dictionary=True) as cursor:
+        query = """
+            SELECT *
+            FROM users
+            WHERE user_id = %s
+        """
+        cursor.execute(query, (user_id,))
+        student_info = cursor.fetchone()
 
-#     filtered_df = df.copy()
-#     if company:
-#         filtered_df = filtered_df[filtered_df['Company'].str.contains(company, case=False, na=False)]
-#     if job_title:
-#         filtered_df = filtered_df[filtered_df['Job Title'].str.contains(job_title, case=False, na=False)]
+    student_info_prompt = str(student_info)
 
-#     return filtered_df[['Name', 'Company', 'Job Title', 'URL']]
+    # Construct prompt with conversational history
+    history_text = "\n".join(
+        [f"{msg['role']}: {msg['content']}" for msg in history])
 
-# def chat_with_openai(user_query):
-#     """Uses OpenAI chatbot to generate a response based on the alumni search results."""
-#     results = search_alumni(user_query)
-#     results_text = results.to_string(index=False) if not results.empty else "No matching alumni found."
+    system_prompt = form_prompt(
+        student_info_prompt, resume
+    )
 
-#     response = openai.ChatCompletion.create(
-#         model="gpt-4-turbo",
-#         messages=[{"role": "system", "content": "You are an alumni career mentor providing helpful answers based on a database of alumni."},
-#                   {"role": "user", "content": user_query},
-#                   {"role": "assistant", "content": results_text}]
-#     )
-#     return response['choices'][0]['message']['content']
+    system_prompt += f"Previous conversation history:\n{history_text}\n"
 
-# # # Example usage
-# # user_input = "Who are the alumni working at Google as a Software Engineer?"
-# # response = chat_with_openai(user_input)
-# # print(response)
+    response = collage_ai_agent(system_prompt, user_input)
+    return jsonify({'response': response})
