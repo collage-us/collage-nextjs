@@ -1,7 +1,7 @@
 """Collage package initializer."""
 import flask
 import os
-import collage_server as collage
+# import collage_server as collage
 
 # app is a single object used by all the code modules in this package
 app = flask.Flask(__name__, static_folder=None)
