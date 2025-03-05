@@ -297,16 +297,14 @@ def get_individual_course(course_id):
 
 
 @collage.app.route('/api/rate', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def update_rating_new():
     """
     Store or update a multi-dimensional rating for the user in user_ratings_new.
     Also optionally update the 'courses' table total_rating and num_ratings
     by computing the average of the five dimensions.
     """
-    print("Received rating update request")
     user_info = request.user
-    # email = user_info['email']
     user_id = user_info['db_user_id']
     data = request.get_json()  # should contain course_id and the 5 rating fields
 
@@ -316,7 +314,6 @@ def update_rating_new():
     enjoyability = data.get('enjoyability')
     comprehension = data.get('comprehension')
     resume_booster = data.get('resume_booster')
-    print(f"Received ratings: {difficulty}, {workload}, {enjoyability}, {comprehension}, {resume_booster}")
 
     # Compute an overall "average rating" if you want to keep courses table in sync
     overall_rating = (difficulty + workload + enjoyability + comprehension + resume_booster) / 5.0
