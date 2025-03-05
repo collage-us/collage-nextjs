@@ -39,13 +39,17 @@ body {
     margin-bottom: 20px;
 }
 
+.question-input-in{
+    border: none;
+}
+
 .chat-box{
     grid-column-start: 3;
     grid-column-end: 4;
     grid-row-start: 2;
     grid-row-end: 3;
     width: 100%;
-    height: 237px;
+    height: 300px;
     background-color: #FFF;
     border: 0.7px solid #747474;
     border-radius: 31px;
@@ -53,6 +57,16 @@ body {
     display: flex;
     flex-direction: column;
     margin-bottom: 20px;
+    overflow-y: scroll;
+}
+
+.prompt{
+    color: #000;
+    font-family: "Helvetica Neue";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
 }
 
 .back-button{

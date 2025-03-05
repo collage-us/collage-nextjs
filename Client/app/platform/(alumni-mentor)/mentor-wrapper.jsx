@@ -21,6 +21,15 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "What was the most common major and minor for alumni who work at Google?"
   ];
 
+  const image_paths = [
+    "/icons/alum_1.svg",
+    "/icons/alum_2.svg",
+    "/icons/alum_3.svg",
+    "/icons/alum_4.svg",
+    "/icons/alum_1.svg",
+    "/icons/alum_4.svg",
+  ]
+
   const handlePlaceholderClick = (question) => {
     setQuery(question);
   };
@@ -81,11 +90,10 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
         {loading && <div style={{ font: "Helvetica Neue" }}>Thinking...</div>}
       </div>
 
-      <input class="question-input" type='text' placeholder='Ask a question...' value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={handleKeyPress} />
-
-      {/* <button onClick={handleCourseFinder} style={{ padding: "10px", borderRadius: "8px", backgroundColor: "#333", color: "#fff", border: "none", marginTop: "10px", cursor: "pointer", font: "Helvetica Neue" }}>
-        Ask Alumni Mentor
-      </button> */}
+      <div class="question-input">
+        <img src="/icons/search.svg" style={{ marginTop: "5px", width: "20px", height: "20px", marginRight: "8px"}} />
+        <input class="question-input-in" type='text' placeholder='Ask a question...' value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={handleKeyPress} />
+      </div>
 
       <div class="example-header">
         Example Questions
@@ -94,7 +102,8 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
       <div class="placeholder-container">
         {placeholderQuestions.map((question, index) => (
           <div class="placeholder-box" key={index} onClick={() => handlePlaceholderClick(question)}>
-            {question}
+            <img src={image_paths[index]} style={{height: "60px", marginRight: "5px"}} />
+            <div class="prompt">{question}</div>
           </div>
         ))}
       </div>
