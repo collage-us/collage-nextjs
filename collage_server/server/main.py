@@ -297,7 +297,7 @@ def get_individual_course(course_id):
 
 
 @collage.app.route('/api/rate', methods=['POST'])
-@jwt_required()
+@firebase_jwt_required
 def update_rating_new():
     """
     Store or update a multi-dimensional rating for the user in user_ratings_new.
@@ -305,7 +305,7 @@ def update_rating_new():
     by computing the average of the five dimensions.
     """
     user_info = request.user
-    email = user_info['email']
+    user_id = user_info['db_user_id']
     data = request.get_json()  # should contain course_id and the 5 rating fields
 
     course_id = data.get('course_id')
@@ -320,6 +320,14 @@ def update_rating_new():
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
+        initial_query = """
+            SELECT email
+            FROM users
+            WHERE user_id = %s
+        """
+        cursor.execute(initial_query, (user_id,))
+        email = cursor.fetchone()["email"]
+
         # 1) Check if user has already rated in user_ratings_new
         check_query = """
             SELECT * FROM user_ratings_new
@@ -328,7 +336,7 @@ def update_rating_new():
         cursor.execute(check_query, (email, course_id))
         existing = cursor.fetchone()
 
-        # 2) Retrieve old total_rating, num_ratings from courses if you want to track overall
+        # 2) Retrieve old total_rating, num_ratings from courses
         rating_query = """
             SELECT total_rating, num_ratings
               FROM courses

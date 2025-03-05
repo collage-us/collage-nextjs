@@ -25,8 +25,8 @@ const IndividualCourse = ({
   const courseId = params["course-id"];
   const percentMatch = searchParams.get("percentMatch");
 
-  console.log("Course ID:", courseId);
-  console.log("Percent Match:", percentMatch);
+  // console.log("Course ID:", courseId);
+  // console.log("Percent Match:", percentMatch);
 
   const fetchPreview = async () => {
     try {
