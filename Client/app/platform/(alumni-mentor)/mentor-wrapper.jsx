@@ -5,62 +5,7 @@ import styled from "styled-components";
 import "./mentor.css";
 import { useAuth } from "@/components/auth-provider";
 
-const ChatSection = styled.div`
-  font-family: "Helvetica Neue";
-  background-color: #f0f4ff;
-  padding: 20px;
-  flex: 2;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #c3c3c3;
-  border-radius: 31px;
-  height: 500px;
-  margin-top: 45px;
-`;
-
-const TabButton = styled.button`
-  font-family: "Helvetica Neue";
-  padding: 10px;
-  font-size: 14px;
-  background-color: ${({ active }) => (active ? "#A0C1FF" : "#f0f0f0")};
-  color: ${({ active }) => (active ? "#333" : "#242424")};
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  margin-right: 5px;
-`;
-
-const ChatInput = styled.input`
-  border: none;
-  background-color: #fff;
-  border-radius: 8px;
-  padding: 10px;
-  margin-top: 10px;
-  font-size: 16px;
-`;
-
-const PlaceholderBox = styled.div`
-  padding: 10px;
-  background-color: #e0e0e0;
-  border-radius: 8px;
-  margin: 5px;
-  cursor: pointer;
-  font-size: 14px;
-  text-align: center;
-  &:hover {
-    background-color: #c0c0c0;
-  }
-`;
-
-const PlaceholderContainer = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 10px;
-`;
-
 const ScheduleWrapper = ({ loggedIn, email }) => {
-  const [activeTab, setActiveTab] = useState("Academic");
   const [query, setQuery] = useState("");
   const [conversationHistory, setConversationHistory] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -68,12 +13,12 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   const { user } = useAuth();
 
   const placeholderQuestions = [
-    "How intense is the course load?",
-    "What are the main topics covered?",
-    "How does this apply to careers?",
-    "What are some recommended resources?",
-    "How do students perform in this course?",
-    "What are the biggest challenges in this course?"
+    "What careers did alumni who loved EECS 281 go into?",
+    "Show me alumni who work at McKinsey as a Business Analyst.",
+    "What clubs should I join as a Pre-Law Transfer Student?",
+    "What classes did alumni take who went to UMich Med School?",
+    "How have alumni prepared for a Case Study Internship Interview?",
+    "What was the most common major and minor for alumni who work at Google?"
   ];
 
   const handlePlaceholderClick = (question) => {
@@ -117,39 +62,42 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   };
 
   return (
-    <div className='chat-box'>
-      <ChatSection>
-        <div style={{ marginTop: "10px" }}>
-          <TabButton active={activeTab === "Academic"} onClick={() => setActiveTab("Academic")}>
-            Academic
-          </TabButton>
-          <TabButton active={activeTab === "Content"} onClick={() => setActiveTab("Content")}>
-            Content
-          </TabButton>
-          <TabButton active={activeTab === "Professional"} onClick={() => setActiveTab("Professional")}>
-            Professional
-          </TabButton>
-        </div>
-        <div style={{ overflowY: "scroll", flex: 1, padding: "10px", marginTop: "15px", backgroundColor: "#fff", borderRadius: "8px" }}>
-          {conversationHistory.map((msg, index) => (
-            <div key={index} style={{ margin: "10px 0", textAlign: msg.role === "user" ? "right" : "left", font: "Helvetica Neue" }}>
-              <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong> {msg.content}
-            </div>
-          ))}
-          {loading && <div style={{ font: "Helvetica Neue" }}>Thinking...</div>}
-        </div>
-        <ChatInput type='text' placeholder='Ask a question...' value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={handleKeyPress} />
-        <button onClick={handleCourseFinder} style={{ padding: "10px", borderRadius: "8px", backgroundColor: "#333", color: "#fff", border: "none", marginTop: "10px", cursor: "pointer", font: "Helvetica Neue" }}>
-          Ask Alumni Mentor
-        </button>
-        <PlaceholderContainer>
-          {placeholderQuestions.map((question, index) => (
-            <PlaceholderBox key={index} onClick={() => handlePlaceholderClick(question)}>
-              {question}
-            </PlaceholderBox>
-          ))}
-        </PlaceholderContainer>
-      </ChatSection>
+    <div class='chat-section'>
+      <div class="header-container">
+        <img src="/icons/black-mentor.svg" style={{ width: "30px", height: "30px", marginRight: "5px"}} />
+        AI Alumni Mentor
+      </div>
+
+      <div class='subheader-container'>
+        Understand Alumni's secrets to success with our AI Alumni Portal! We've trained our AI on the career journeys of hundreds of  alumni across diverse industries. Discover the strategies they used to succeed in their education and career, and use those insights to pave your own path to success.
+      </div>
+
+      <div class="chat-box">
+        {conversationHistory.map((msg, index) => (
+          <div key={index} style={{ margin: "10px 0", textAlign: msg.role === "user" ? "right" : "left", font: "Helvetica Neue" }}>
+            <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong> {msg.content}
+          </div>
+        ))}
+        {loading && <div style={{ font: "Helvetica Neue" }}>Thinking...</div>}
+      </div>
+
+      <input class="question-input" type='text' placeholder='Ask a question...' value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={handleKeyPress} />
+
+      {/* <button onClick={handleCourseFinder} style={{ padding: "10px", borderRadius: "8px", backgroundColor: "#333", color: "#fff", border: "none", marginTop: "10px", cursor: "pointer", font: "Helvetica Neue" }}>
+        Ask Alumni Mentor
+      </button> */}
+
+      <div class="example-header">
+        Example Questions
+      </div>
+
+      <div class="placeholder-container">
+        {placeholderQuestions.map((question, index) => (
+          <div class="placeholder-box" key={index} onClick={() => handlePlaceholderClick(question)}>
+            {question}
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
