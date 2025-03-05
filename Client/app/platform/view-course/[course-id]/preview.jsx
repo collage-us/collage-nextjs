@@ -1,3 +1,5 @@
+'use client'
+
 import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
 import { Button, Popover, Modal } from "@mantine/core";

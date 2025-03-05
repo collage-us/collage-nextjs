@@ -8,3 +8,4 @@ from collage_server.server.recommender import search_with_filters
 from collage_server.server.schedule import upload_ics
 from collage_server.server.settings import get_notifications_preferences
 from collage_server.server.activity import get_activities
+from collage_server.server.alumni_mentor import *
