@@ -8,6 +8,7 @@ import "../../course-tag.css";
 
 const RatingPopover = ({
   opened,
+  handleRate,
   setOpened,
   rated,
   difficulty,
@@ -44,7 +45,7 @@ const RatingPopover = ({
             ))
           }
           <div className="filters-footer">
-            <Button variant="filled" color="#D9D9D9" radius="xl" onClick={() => setOpened(false)} size="xs">Confirm</Button>
+            <Button variant="filled" color="#D9D9D9" radius="xl" onClick={() => handleRate()} size="xs">Confirm</Button>
             <Button variant="filled" color="#D9D9D9" radius="xl" onClick={() => setOpened(false)} size="xs">Cancel</Button>
           </div>
         </div>

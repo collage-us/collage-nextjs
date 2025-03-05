@@ -66,6 +66,94 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
     }
   };
 
+  const handleRate = () => {
+    axios
+      .post(
+        "/api/rate",
+        {
+          course_id: courseId,
+          difficulty,
+          workload,
+          enjoyability,
+          comprehension,
+          resume_booster: resumeBooster
+        },
+        { headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        }, }
+      )
+      .then(async () => {
+        setOpened(false);
+        const response = await fetchPreview();
+        setCourseData(response.data);
+        // fetchAISummary(response.data);
+        // refetch();
+        setRated(true);
+      })
+      .catch((error) => {
+        console.error("Error rating course:", error);
+      });
+  };
+
+  const fetchAISummary = async (courseData) => {
+    try {
+      const response = await axios.post(
+        "/api/ai-summary",
+        {
+          query: "Provide a course summary",
+          course: {
+            name: courseData.course_name,
+            description: courseData.course_description,
+            credits: courseData.credit_hours,
+            department: courseData.department,
+            courseCode: courseData.course_code,
+            percentMatch: percentMatch,
+            courseId: courseId,
+            tags: courseData.tags || [],
+          },
+        },
+        { headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        }, }
+      );
+      setAISummary(response.data.response);
+    } catch (error) {
+      console.error("Error fetching AI summary:", error);
+    }
+  };
+
+  const fetchManualTags = async () => {
+    try {
+      const res = await axios.get(`/api/manual-tags/${courseId}`, {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      });
+      setManualTags(res.data.manual_tags || []);
+    } catch (error) {
+      console.error("Error fetching manual tags:", error);
+    }
+  };
+
+  // Initial load
+  useEffect(() => {
+    const setInitialData = async () => {
+      try {
+        const response = await fetchPreview();
+        setCourseData(response.data);
+        fetchAISummary(response.data);
+      } catch(error) {
+        console.log("Initial data failed")
+      }
+    };
+    setInitialData();
+    fetchManualTags();
+    // eslint-disable-next-line
+  }, []);
+
   return (
     <>
       <div className="content">
@@ -92,6 +180,7 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
                     <SaveCourseModal opened={saveModel} onClose={() => setSaveModal(false)} handleSave={handleSave} />
                     <RatingPopover
                       opened={opened}
+                      handleRate={handleRate}
                       setOpened={setOpened}
                       rated={rated}
                       difficulty={difficulty}
