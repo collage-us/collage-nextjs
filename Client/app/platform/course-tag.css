@@ -115,7 +115,6 @@
 .top-row {
     display: flex;
     align-items: flex-start;
-
     margin-bottom: 5px;
 }
 
@@ -127,16 +126,17 @@
 
 .course-number {
     margin: 0;
-    font-size: 14px;
+    /* font-size: 16px; */
     margin-right: 10px;
+    align-self: flex-end;
 }
 
 .course-name {
     /* font-size: 14px; */
     font-weight: normal;
     font-family: "Proxima Nova", Arial, Helvetica, sans-serif;
-    line-height: 1.2em; /* Adjust line spacing as needed */
-    height: calc(1.2em * 2); /* Exactly two lines */
+    line-height: 1em; /* Adjust line spacing as needed */
+    height: calc(1em * 2); /* Exactly two lines */
     overflow: hidden; /* Hide any overflow text */
     text-overflow: ellipsis; /* Add ellipsis for overflow */
     display: -webkit-box; /* Enable the line clamp feature */
@@ -247,7 +247,7 @@
 }
 
 .tag {
-    background-color: #d7d7d7;
+    background-color: #EAEAEA;
     border-radius: 8px;
     padding: 4px 10px;
     align-items: flex-end;

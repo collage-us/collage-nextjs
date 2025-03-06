@@ -92,3 +92,32 @@ def get_activities():
         return jsonify({'error': 'Database error'}), 500
 
 
+@collage.app.route('/api/get-weekly-activity', methods=['GET'])
+@firebase_jwt_required
+def get_weekly_activity():
+    user_info = request.user
+    user_id = user_info['db_user_id']
+
+    try:
+        connection = collage.model.get_db()
+        with connection.cursor(dictionary=True) as cursor:
+            query = """
+                SELECT
+                    COUNT(DISTINCT CASE WHEN action_type = 'course_save' THEN user_id END) AS saved_users,
+                    COUNT(DISTINCT CASE WHEN action_type = 'schedule_upload' THEN user_id END) AS schedule_upload_users,
+                    COUNT(DISTINCT CASE WHEN action_type = 'premium_purchase' THEN user_id END) AS premium_purchase_users
+                FROM actions
+                WHERE performed_at >= DATE_SUB(CURDATE(), INTERVAL DAYOFWEEK(CURDATE()) - 1 DAY)
+                    AND performed_at < DATE_ADD(
+                        DATE_SUB(CURDATE(), INTERVAL DAYOFWEEK(CURDATE()) - 1 DAY),
+                        INTERVAL 7 DAY
+                    );
+            """
+            cursor.execute(query)
+            stats = cursor.fetchall()[0]
+
+            return jsonify(stats), 200
+
+    except mysql.connector.Error as err:
+        print("Error:", err)
+        return jsonify({'error': 'Database error'}), 500
