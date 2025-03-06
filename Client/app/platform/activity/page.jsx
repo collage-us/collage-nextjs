@@ -10,18 +10,6 @@ import JoinNotification from "./join-notif";
 import axios from "axios";
 import "./activity.css";
 
-const student = {
-  full_name: "Alex Wang",
-  email: "alxswang@umich.edu",
-  major: "Computer Science",
-  graduation_year: "2026",
-};
-
-/*
-student information needed:
-name, email, major, year, profile picture
-*/
-
 export default function ActivityPage() {
   const [actions, setActions] = useState([])
   const { user } = useAuth();

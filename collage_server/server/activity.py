@@ -92,3 +92,15 @@ def get_activities():
         return jsonify({'error': 'Database error'}), 500
 
 
+@collage.app.route('/api/get-weekly-activity', methods=['GET'])
+@firebase_jwt_required()
+def get_weekly_activity():
+    user_info = request.user
+    user_id = user_info['db_user_id']
+
+    try:
+        connection = collage.model.get_db()
+        with connection.cursor(dictionary=True) as cursor:
+            query = """
+                
+            """
