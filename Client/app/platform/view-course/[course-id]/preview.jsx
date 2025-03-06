@@ -179,7 +179,10 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
                     >
                       {saved ? "Saved" : "Save"}
                     </Button>
-                    <SaveCourseModal opened={saveModel} onClose={() => setSaveModal(false)} handleSave={handleSave} />
+                    <SaveCourseModal opened={saveModel} onClose={() => setSaveModal(false)}
+                      handleSave={handleSave} courseName={courseData.course_code}
+                      courseDescription={courseData.course_name}
+                      url={courseData.icon_url} />
                     <RatingPopover
                       opened={opened}
                       handleRate={handleRate}
