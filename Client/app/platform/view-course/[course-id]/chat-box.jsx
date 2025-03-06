@@ -40,13 +40,13 @@ const ChatInput = styled.input`
 `;
 
 const Header = styled.div`
-  font-family: 'Helvetica Neue', sans-serif;
+  font-family: "Helvetica Neue", sans-serif;
   font-weight: 700;
   font-size: 20px;
   line-height: 24.42px;
   width: 79%;
   height: 24px;
-  background: linear-gradient(90deg, #8DADFF 0%, #FF7C7C 100%);
+  background: linear-gradient(90deg, #8dadff 0%, #ff7c7c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -54,7 +54,7 @@ const Header = styled.div`
 `;
 
 const SubHeader = styled.div`
-  font-family: 'Helvetica Neue', sans-serif;
+  font-family: "Helvetica Neue", sans-serif;
   font-weight: 400;
   font-size: 14px;
   line-height: 18px;
@@ -122,7 +122,7 @@ const ChatBox = ({ courseId }) => {
             {
               headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${user.accessToken}`,
+                Authorization: `Bearer ${user.accessToken}`,
               },
             }
           );
@@ -168,7 +168,7 @@ const ChatBox = ({ courseId }) => {
       const res = await axios.post("/api/ai-course-finder", payload, {
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.accessToken}`,
+          Authorization: `Bearer ${user.accessToken}`,
         },
       });
       const aiMessage = {
@@ -194,14 +194,19 @@ const ChatBox = ({ courseId }) => {
   };
 
   return (
-    <div className='chat-box'>
+    <div className="chat-box">
       <ChatSection>
         <Header>
-          <img src="/images/chatbot-icon.png" style={{ width: "18.86px", height: "18.86px", marginRight: "5px"}} />
+          <img
+            src="/images/chatbot-icon.png"
+            style={{ width: "18.86px", height: "18.86px", marginRight: "5px" }}
+          />
           AI College Advisor
         </Header>
         <SubHeader>
-          Get personalized answers to your questions in real time based on your academic needs and professional goals. Please meet with school advisor as well for best outcomes.
+          Get personalized answers to your questions in real time based on your
+          academic needs and professional goals. Please meet with school advisor
+          as well for best outcomes.
         </SubHeader>
         <div style={{ marginTop: "10px" }}>
           <TabButton
@@ -246,10 +251,10 @@ const ChatBox = ({ courseId }) => {
               {msg.content}
             </div>
           ))}
-          {loading && <div style={{font: "Helvetica Neue"}}>Thinking...</div>}
+          {loading && <div style={{ font: "Helvetica Neue" }}>Thinking...</div>}
         </div>
         <ChatInput
-          type='text'
+          type="text"
           placeholder={placeholderQuestions[activeTab]}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -265,7 +270,7 @@ const ChatBox = ({ courseId }) => {
             border: "none",
             marginTop: "10px",
             cursor: "pointer",
-            font: "Helvetica Neue"
+            font: "Helvetica Neue",
           }}
         >
           Ask Collage AI

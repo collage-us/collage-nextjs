@@ -10,7 +10,7 @@ const CourseInfo = ({ courseData }) => {
         ["Credits", courseData.credit_hours, "credits"],
         ["Subject", courseData.class_topic, "subject"],
         ["Department", courseData.department, "department"],
-        ["Status", courseData.open_status, "status"]
+        ["Status", courseData.open_status, "status"],
       ].map(([label, value, className]) => (
         <div key={label} className="class-info">
           <p className="class-title">{label}</p>
