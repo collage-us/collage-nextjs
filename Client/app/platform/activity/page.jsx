@@ -7,6 +7,7 @@ import ScheduleNotification from "./schedule-notif";
 import PremiumPurchaseNotification from "./premium-purchase-notif";
 import CommentNotification from "./comment-notif";
 import JoinNotification from "./join-notif";
+import WeeklyActivity from "./activity-summary";
 import axios from "axios";
 import "./activity.css";
 
@@ -51,7 +52,10 @@ export default function ActivityPage() {
 
   return (
     <div className="activity-page-wrapper">
-      <h1>My Feed</h1>
+      <div className="activity-page-fixed-header">
+        <h1>My Feed</h1>
+        <WeeklyActivity/>
+      </div>
 
       <div className="activity-notifications-box">
         {actions.length > 0 ? (
