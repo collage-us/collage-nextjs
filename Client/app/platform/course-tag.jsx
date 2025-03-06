@@ -16,12 +16,16 @@ function CourseTag({ id, data }) {
 
   // Calculate total length of characters in tags
   let totalLength = 0;
+  // data.tags = data.tags.map((tag) => {
+  //   tag.toLowerCase(); 
+  //   totalLength += tag.length;
+  // })
   data.tags.forEach((tag) => {
     totalLength += tag.length;
   });
 
   // Remove tags until total length is under 200
-  while (totalLength > 70) {
+  while (totalLength > 50) {
     const removedTag = data.tags.pop(); // Remove last tag
     totalLength -= removedTag.length; // Update total length
   }
@@ -40,10 +44,16 @@ function CourseTag({ id, data }) {
     ));
 
   const getFontSize = (text) => {
-    if (text.length > 20) return "9px";
+    // if (text.length > 20) return "9px";
     if (text.length > 10) return "10px";
     return "11px";
   };
+
+  const getHeaderFontSize = (text) => {
+    if (text.length > 11) return "13px";
+    if (text.length > 8) return "14px";
+    return "16px";
+  }
 
   return (
     <div className='course-tag' onClick={handleRedirect}>
@@ -57,7 +67,11 @@ function CourseTag({ id, data }) {
 
         <div className='course-info'>
           <div className='top-row'>
-            <h3 className='course-number'> {data.course_code}</h3>
+            <h3 className='course-number' 
+              style={{fontSize: getHeaderFontSize(data.course_code)}}
+            > 
+              {data.course_code}
+            </h3>
 
             {data.credit_hours != 1 && (
               <div
@@ -80,7 +94,7 @@ function CourseTag({ id, data }) {
 
           <h4
             className='course-name'
-            style={{ fontSize: '12' }}
+            style={{ fontSize: "13px" }}
           >
             {data.course_name}
           </h4>
@@ -112,7 +126,7 @@ function CourseTag({ id, data }) {
           </div>
         </div>
 
-        {/* <span className='course-tag-text'>Course tags</span> */}
+        <span className='course-tag-text'>Course tags</span>
 
         <div className='tags'>
           {data.tags.map((tag, index) => (
@@ -121,7 +135,7 @@ function CourseTag({ id, data }) {
               className='tag'
               style={{ fontSize: getFontSize(tag) }}
             >
-              {tag}
+              {tag.toLowerCase()}
             </span>
           ))}
         </div>
