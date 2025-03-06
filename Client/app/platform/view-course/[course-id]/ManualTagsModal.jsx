@@ -6,27 +6,65 @@ import "./class-preview.css";
 import "../../course-tag.css";
 
 const ALL_MANUAL_TAGS = [
-  "Seasonal", "Participation heavy", "Attendance required", "Worthwhile", "Engaging",
-  "Hybrid", "Virtual", "In person", "Enjoyable", "Career relevant", "Rewarding",
-  "Project-heavy", "Exam-heavy", "Programming-heavy", "Essay-heavy", "Research oriented",
-  "Informative", "Collaborative", "Hands-on", "Come ready to talk", "Rigorous"
+  "Seasonal",
+  "Participation heavy",
+  "Attendance required",
+  "Worthwhile",
+  "Engaging",
+  "Hybrid",
+  "Virtual",
+  "In person",
+  "Enjoyable",
+  "Career relevant",
+  "Rewarding",
+  "Project-heavy",
+  "Exam-heavy",
+  "Programming-heavy",
+  "Essay-heavy",
+  "Research oriented",
+  "Informative",
+  "Collaborative",
+  "Hands-on",
+  "Come ready to talk",
+  "Rigorous",
 ];
 
-const ManualTagsModal = ({ opened, onClose, tempSelectedManualTags, setTempSelectedManualTags, manualTags, courseId }) => {
+const ManualTagsModal = ({
+  opened,
+  onClose,
+  tempSelectedManualTags,
+  setTempSelectedManualTags,
+  manualTags,
+  courseId,
+}) => {
   const toggleLocalTag = (tag) => {
-    setTempSelectedManualTags((prev) => prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]);
+    setTempSelectedManualTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
   };
 
   const handleSaveManualTags = async () => {
-    const tagsToAdd = tempSelectedManualTags.filter(tag => !manualTags.includes(tag));
-    const tagsToRemove = manualTags.filter(tag => !tempSelectedManualTags.includes(tag));
+    const tagsToAdd = tempSelectedManualTags.filter(
+      (tag) => !manualTags.includes(tag)
+    );
+    const tagsToRemove = manualTags.filter(
+      (tag) => !tempSelectedManualTags.includes(tag)
+    );
 
     try {
       for (const tag of tagsToAdd) {
-        await axios.post("/api/manual-tags", { course_id: courseId, tag_name: tag, action: "add" });
+        await axios.post("/api/manual-tags", {
+          course_id: courseId,
+          tag_name: tag,
+          action: "add",
+        });
       }
       for (const tag of tagsToRemove) {
-        await axios.post("/api/manual-tags", { course_id: courseId, tag_name: tag, action: "remove" });
+        await axios.post("/api/manual-tags", {
+          course_id: courseId,
+          tag_name: tag,
+          action: "remove",
+        });
       }
       onClose();
     } catch (err) {
@@ -35,17 +73,32 @@ const ManualTagsModal = ({ opened, onClose, tempSelectedManualTags, setTempSelec
   };
 
   return (
-    <Modal opened={opened} onClose={onClose} title="Add tags to course" centered>
+    <Modal
+      opened={opened}
+      onClose={onClose}
+      title="Add tags to course"
+      centered
+    >
       <p>Select tags to add to the course based on your experience</p>
       <div className="all-manual-tags-grid">
         {ALL_MANUAL_TAGS.map((tag) => (
-          <div key={tag} className={tempSelectedManualTags.includes(tag) ? "manual-tag-option selected" : "manual-tag-option"} onClick={() => toggleLocalTag(tag)}>
+          <div
+            key={tag}
+            className={
+              tempSelectedManualTags.includes(tag)
+                ? "manual-tag-option selected"
+                : "manual-tag-option"
+            }
+            onClick={() => toggleLocalTag(tag)}
+          >
             {tag}
           </div>
         ))}
       </div>
       <div style={{ textAlign: "right" }}>
-        <Button radius="xl" variant="outline" onClick={handleSaveManualTags}>Save</Button>
+        <Button radius="xl" variant="outline" onClick={handleSaveManualTags}>
+          Save
+        </Button>
       </div>
     </Modal>
   );

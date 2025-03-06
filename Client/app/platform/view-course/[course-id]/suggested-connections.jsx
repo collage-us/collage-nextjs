@@ -39,8 +39,8 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
         `/api/suggested-connections/${courseId}`,
         {
           headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${user.accessToken}`,
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${user.accessToken}`,
           },
         }
       );
@@ -60,7 +60,7 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
       const response = await axios.get(`/api/course/${courseId}`, {
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.accessToken}`,
+          Authorization: `Bearer ${user.accessToken}`,
         },
       });
       setCourseName(response.data.course_code || ""); // Ensure courseName is a string

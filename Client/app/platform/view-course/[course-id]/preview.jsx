@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
@@ -37,34 +37,58 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
   const { user } = useAuth();
 
   useEffect(() => {
-    axios.get(`/api/is-course-saved/${courseId}`, {
-      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${user.accessToken}` }
-    })
-    .then((response) => setSaved(response.data["is_saved"]))
-    .catch((err) => console.error(err));
+    axios
+      .get(`/api/is-course-saved/${courseId}`, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => setSaved(response.data["is_saved"]))
+      .catch((err) => console.error(err));
   }, [saved, courseId]);
 
   useEffect(() => {
-    axios.get(`/api/is-course-rated/${courseId}`, {
-      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${user.accessToken}` }
-    })
-    .then((response) => setRated(response.data["is_rated"]))
-    .catch((err) => console.error(err));
+    axios
+      .get(`/api/is-course-rated/${courseId}`, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => setRated(response.data["is_rated"]))
+      .catch((err) => console.error(err));
   }, [rated, courseId]);
 
   const handleSave = async (collection) => {
     if (!saved) {
-      axios.post("/api/save-course", { course_id: courseId, collection },
-      { headers: { "Content-Type": "application/json", "Authorization": `Bearer ${user.accessToken}` } })
-      .then(() => { setSaved(true); setSaveModal(false); })
-      .catch((error) => console.error("Error saving course:", error));
+      axios
+        .post(
+          "/api/save-course",
+          { course_id: courseId, collection },
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${user.accessToken}`,
+            },
+          }
+        )
+        .then(() => {
+          setSaved(true);
+          setSaveModal(false);
+        })
+        .catch((error) => console.error("Error saving course:", error));
     } else {
-      axios.delete("/api/delete-saved-course", {
-        data: { course_id: courseId, collection },
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${user.accessToken}` }
-      })
-      .then(() => setSaved(false))
-      .catch((error) => console.error("Error deleting saved course:", error));
+      axios
+        .delete("/api/delete-saved-course", {
+          data: { course_id: courseId, collection },
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${user.accessToken}`,
+          },
+        })
+        .then(() => setSaved(false))
+        .catch((error) => console.error("Error deleting saved course:", error));
     }
   };
 
@@ -78,12 +102,14 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
           workload,
           enjoyability,
           comprehension,
-          resume_booster: resumeBooster
+          resume_booster: resumeBooster,
         },
-        { headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.accessToken}`,
-        }, }
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${user.accessToken}`,
+          },
+        }
       )
       .then(async () => {
         setOpened(false);
@@ -115,10 +141,12 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
             tags: courseData.tags || [],
           },
         },
-        { headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.accessToken}`,
-        }, }
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${user.accessToken}`,
+          },
+        }
       );
       setAISummary(response.data.response);
     } catch (error) {
@@ -131,7 +159,7 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
       const res = await axios.get(`/api/manual-tags/${courseId}`, {
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.accessToken}`,
+          Authorization: `Bearer ${user.accessToken}`,
         },
       });
       setManualTags(res.data.manual_tags || []);
@@ -147,8 +175,8 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
         const response = await fetchPreview();
         setCourseData(response.data);
         fetchAISummary(response.data);
-      } catch(error) {
-        console.log("Initial data failed")
+      } catch (error) {
+        console.log("Initial data failed");
       }
     };
     setInitialData();
@@ -163,7 +191,11 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
           <div className="preview">
             <div className="card">
               <div className="title-grid">
-                <img src={courseData.icon_url} alt="classicon" className="icon" />
+                <img
+                  src={courseData.icon_url}
+                  alt="classicon"
+                  className="icon"
+                />
                 <div className="middle">
                   <h1 className="course-code">{courseData.course_code}</h1>
                   <p className="course-name">{courseData.course_name}</p>
@@ -174,15 +206,28 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
                     <Button
                       variant="default"
                       radius="xl"
-                      rightSection={<IconBookmark color="black" fill={saved ? "black" : "none"} size={20} stroke={1} />}
-                      onClick={() => (saved ? handleSave() : setSaveModal(true))}
+                      rightSection={
+                        <IconBookmark
+                          color="black"
+                          fill={saved ? "black" : "none"}
+                          size={20}
+                          stroke={1}
+                        />
+                      }
+                      onClick={() =>
+                        saved ? handleSave() : setSaveModal(true)
+                      }
                     >
                       {saved ? "Saved" : "Save"}
                     </Button>
-                    <SaveCourseModal opened={saveModel} onClose={() => setSaveModal(false)}
-                      handleSave={handleSave} courseName={courseData.course_code}
+                    <SaveCourseModal
+                      opened={saveModel}
+                      onClose={() => setSaveModal(false)}
+                      handleSave={handleSave}
+                      courseName={courseData.course_code}
                       courseDescription={courseData.course_name}
-                      url={courseData.icon_url} />
+                      url={courseData.icon_url}
+                    />
                     <RatingPopover
                       opened={opened}
                       handleRate={handleRate}
@@ -200,14 +245,19 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
                       setResumeBooster={setResumeBooster}
                     />
                   </div>
-                  <CourseRating rating={courseData.rating} numRatings={courseData.num_ratings} />
+                  <CourseRating
+                    rating={courseData.rating}
+                    numRatings={courseData.num_ratings}
+                  />
                 </div>
               </div>
               <CourseInfo courseData={courseData} />
             </div>
             <div className="class-description">
               <h2 className="aiResponse">Course description</h2>
-              <p className="aiResponseText">{aiSummary || "Waiting for AI Response ..."}</p>
+              <p className="aiResponseText">
+                {aiSummary || "Waiting for AI Response ..."}
+              </p>
               <CourseTags
                 manualTags={manualTags}
                 courseData={courseData}
