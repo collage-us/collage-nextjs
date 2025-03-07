@@ -11,10 +11,10 @@ export default function StudentBox({user, handleButton1, handleButton2, buttonTe
   return (
     <div className='user-result-row'>
       <img
-        src={user.profileImage || "/images/box-logo.png"}
+        src={user.profileImage || "/images/box-logo-white.png"}
         alt=''
         className='network-profile-image'
-        onError={(e) => (e.target.src="/images/box-logo.png")}
+        onError={(e) => (e.target.src="/images/box-logo-white.png")}
       />
       {linkOff ? 
         <div className='user-info'> 

@@ -32,7 +32,7 @@ def create_checkout_session():
 
     return jsonify({"sessionId": session.id})
 
-@collage.app.route('/api/check-premium-user', methods=["GET"])
+@collage.app.route('/api/check-premium-user', methods=['GET'])
 @firebase_jwt_required
 def check_premium_user():
     user_info = request.user

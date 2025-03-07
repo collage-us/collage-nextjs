@@ -2,6 +2,7 @@
 
 import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect, lazy } from "react";
+import { Dialog, Text } from "@mantine/core";
 import "./schedule.css";
 import FileUpload from "../profile/(upload)/file-upload";
 import Calendar from "./calendar";
@@ -17,10 +18,12 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   const [cancel, setCancel] = useState(false); // Toggle back and forth to indicate a cancel
   const [warningPage, setWarningPage] = useState(0);
   const [classes, setClasses] = useState([]);
+  const [clear, setClear] = useState(false);
   const { user } = useAuth();
 
   const clearSchedule = () => {
     if (user) {
+      setClear(true);
       axios.
         delete('/api/delete-schedule', {
           headers: {
@@ -68,11 +71,25 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
 
   return (
     <div>
+      <Dialog
+        opened={clear}
+        withCloseButton
+        onClose={() => setClear(false)}
+        size='lg'
+        radius='lg'
+        position={{ top: 20, left: 20 }}
+      >
+        <Text size='lg' style={{ marginBottom: 10 }} weight={500}>
+          Clearing schedule!
+        </Text>
+      </Dialog>
+
       {loggedIn && 
         <div className='builder'>
           <FileUpload classes={classes} setClasses={setClasses} />
         </div>
       }
+
       <div className='schedule-wrapper'>
         {classes.length === 0 && loggedIn && (
           <div className='warning-container'>

@@ -177,13 +177,16 @@ const Personal = ({ loggedIn, email }) => {
 
             {/* edit profile button */}
             {loggedIn &&
-              <button
-                className='edit-icon'
-                style={{ padding: "15px 0px 0px 0px" }}
-                onClick={togglePopup}
-              >
+              // <button
+              //   className='edit-icon'
+              //   style={{ padding: "15px 0px 0px 0px" }}
+              //   onClick={togglePopup}
+              // >
+              //   edit profile
+              // </button>
+              <Link href="/platform/settings" className='edit-icon' style={{ padding: "15px 0px 0px 0px" }}>
                 edit profile
-              </button>
+              </Link>
             }
 
             <div className='icons'>

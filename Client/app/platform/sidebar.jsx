@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import Link from "next/link";
 import { IconCalendarWeekFilled } from "@tabler/icons-react";
+import Loading from "../(loading-icon)/loading";
 import "./sidebar.css";
 import axios from "axios";
 import useSWR from 'swr';

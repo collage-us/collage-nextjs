@@ -79,7 +79,7 @@ export default function ActivityGlimpse() {
           {scheduleUsers.slice(0, 4).map((user, index) => (
             <div key={user.user_id} className={`picture${index}`}>
               <img
-                src={user.profile_img_url || "/images/box-logo.png"}
+                src={user.profile_img_url || "/images/box-logo-white.png"}
                 alt={user.full_name}
                 className='pic'
               />
@@ -124,7 +124,7 @@ export default function ActivityGlimpse() {
           {resumeUsers.slice(0, 4).map((user, index) => (
             <div key={user.user_id} className={`picture${index + 4}`}>
               <img
-                src={user.profile_img_url || "/images/box-logo.png"}
+                src={user.profile_img_url || "/images/box-logo-white.png"}
                 alt={user.full_name}
                 className='pic'
               />
