@@ -14,8 +14,8 @@ const Landing = () => {
       <LandingOne />
       <LandingTwo />
       <LandingThree />
-      <LandingFour />
       <LandingFive />
+      <LandingFour />
       <LandingSix />
       <Footer />
     </div>
