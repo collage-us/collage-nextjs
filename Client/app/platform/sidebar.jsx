@@ -2,6 +2,7 @@
 
 import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { IconCalendarWeekFilled } from "@tabler/icons-react";
 import "./sidebar.css";
 import axios from "axios";
@@ -154,6 +155,8 @@ const Sidebar = () => {
           </p>
         </div>
       </div>
+
+      <Link href="/login" className="stripe-purchase-button">Get Premium</Link>
     </div>
   );
 };
