@@ -37,10 +37,10 @@ const LandingFour = () => {
 
           <div className="section-four-plan-stats">
             <p style={{fontWeight: "500", fontSize: "15px"}}>Everything from Basic plus:</p>
-            <p>✔️ Unlimited AI Alumni Mentor chats</p>
-            <p>✔️ Unlimited AI Course Advisor chats from 2000+ alumni</p>
+            <p>✔️ Unlimited AI Alumni Mentor chats trained on thousands of successful alumni profiles</p>
+            <p>✔️ Unlimited AI Course Advisor chats trained on your school's unique degree requirements</p>
             <p>✔️ Advanced class filtering (7+ personalized filters)</p>
-            <p>✔️ Alumni insights at your fingertips - connect with grads from your dream company or grad school</p>
+            {/* <p>✔️ Alumni insights at your fingertips - connect with grads from your dream company or grad school</p> */}
           </div>
           
           <Link href="/login" style={{background: "linear-gradient(90deg, rgba(141, 173, 255, 0.35) 0%, rgba(255, 124, 124, 0.35) 100%)"}} className="section-four-button">Go to Premium</Link>

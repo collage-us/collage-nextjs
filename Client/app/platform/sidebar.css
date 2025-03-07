@@ -132,6 +132,23 @@
   .stripe-purchase-button:hover{
     opacity: 80%;
   }
+
+  .premium-user-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    color: #242424;
+    font-weight: 500;
+    width: 200px;
+    height: 50px;
+    margin: 20px 0px 20px 0px;
+
+    background: linear-gradient(90deg, rgba(141, 173, 255, 0.35) 0%, rgba(255, 124, 124, 0.35) 100%);
+    border: 1px solid #8DADFF;
+    border-radius: 50px;
+  }
   
   @media (max-width: 1440px) {
     .side {

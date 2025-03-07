@@ -180,3 +180,29 @@ CREATE TABLE actions (
     performed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(user_id)
 );
+
+CREATE TABLE user_subscriptions (
+    user_id INT PRIMARY KEY,
+    plan_type ENUM('basic', 'premium') NOT NULL DEFAULT 'basic',
+    status ENUM('active', 'expired', 'canceled', 'new') NOT NULL DEFAULT 'new',
+    start_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    end_date TIMESTAMP NULL,
+    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE user_interests(
+
+);
+
+CREATE TABLE saved_courses_current(
+
+);
+
+CREATE TABLE saved_courses_past(
+
+);
+
+CREATE TABLE saved_courses_planned(
+
+);

@@ -2,6 +2,7 @@
 
 import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
+import { loadStripe } from "@stripe/stripe-js";
 import Link from "next/link";
 import { IconCalendarWeekFilled } from "@tabler/icons-react";
 import "./sidebar.css";
@@ -45,6 +46,8 @@ const Sidebar = () => {
   //   enrollment_date: "",
   // });
   const [registration, setRegistration] = useState('');
+  const [premiumUser, setPremiumUser] = useState(false);
+  const stripePromise = loadStripe("pk_live_51QorMMIjFnljyL7qKEQX7JGFaKuX51OFHyJ62NXWQug9s3P7rJNArnHW3rmLjYUTwfR9YnR8mFpe2Q0X4Zzpv8cC00DJQnRWqV");
 
   const {
     data: userData,
@@ -60,6 +63,21 @@ const Sidebar = () => {
       setRegistration("WN '25");
     }
   }, [userData]);
+
+  useEffect(() => {
+    axios
+      .get('/api/check-premium-user', {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => {
+        setPremiumUser(response.data.premium);
+        console.log(response.data.premium)
+      })
+      .catch((err) => console.error(err));
+  }, []);
 
   if (isLoading) {
     return <div className="full-bar">Loading profile...</div>;
@@ -84,6 +102,30 @@ const Sidebar = () => {
     graduation_year: '',
     credits_completed: '',
     enrollment_date: '',
+  };
+
+  const handleGetPremium = async () => {
+    try {
+      const response = await axios.post(
+        '/api/create-checkout-session', 
+        {},
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        }
+      );
+
+      const { sessionId } = response.data;
+      const stripe = await stripePromise;
+      const { error } = await stripe.redirectToCheckout({ sessionId });
+      if (error) {
+        console.error(error);
+      }
+    } catch (err) {
+      console.error("Error creating checkout session:", err);
+    }
   };
 
   return (
@@ -156,7 +198,11 @@ const Sidebar = () => {
         </div>
       </div>
 
-      <Link href="/login" className="stripe-purchase-button">Get Premium</Link>
+      {!premiumUser ? 
+        <button className="stripe-purchase-button" onClick={handleGetPremium}>
+          Get Premium
+        </button> : 
+        <p className="premium-user-text">Premium User</p>}
     </div>
   );
 };
