@@ -9,3 +9,4 @@ from collage_server.server.schedule import upload_ics
 from collage_server.server.settings import get_notifications_preferences
 from collage_server.server.activity import get_activities
 from collage_server.server.alumni_mentor import *
+from collage_server.server.premium import create_checkout_session
