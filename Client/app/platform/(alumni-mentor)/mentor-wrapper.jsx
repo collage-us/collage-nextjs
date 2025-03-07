@@ -18,7 +18,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "What clubs should I join as a Pre-Law Transfer Student?",
     "What classes did alumni take who went to UMich Med School?",
     "How have alumni prepared for a Case Study Internship Interview?",
-    "What was the most common major and minor for alumni who work at Google?"
+    "What was the most common major and minor for alumni who work at Google?",
   ];
 
   const image_paths = [
@@ -28,7 +28,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "/icons/alum_4.svg",
     "/icons/alum_1.svg",
     "/icons/alum_4.svg",
-  ]
+  ];
 
   const handlePlaceholderClick = (question) => {
     setQuery(question);
@@ -48,7 +48,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
       const res = await axios.post("/api/ai-alumni-mentor", payload, {
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.accessToken}`,
+          Authorization: `Bearer ${user.accessToken}`,
         },
       });
       const aiMessage = {
@@ -71,38 +71,73 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   };
 
   return (
-    <div class='chat-section'>
+    <div class="chat-section">
       <div class="header-container">
-        <img src="/icons/black-mentor.svg" style={{ width: "30px", height: "30px", marginRight: "5px"}} />
+        <img
+          src="/icons/black-mentor.svg"
+          style={{ width: "30px", height: "30px", marginRight: "5px" }}
+        />
         AI Alumni Mentor
       </div>
 
-      <div class='subheader-container'>
-        Understand Alumni's secrets to success with our AI Alumni Portal! We've trained our AI on the career journeys of hundreds of  alumni across diverse industries. Discover the strategies they used to succeed in their education and career, and use those insights to pave your own path to success.
+      <div class="subheader-container">
+        Understand Alumni's secrets to success with our AI Alumni Portal! We've
+        trained our AI on the career journeys of hundreds of alumni across
+        diverse industries. Discover the strategies they used to succeed in
+        their education and career, and use those insights to pave your own path
+        to success.
       </div>
 
       <div class="chat-box">
         {conversationHistory.map((msg, index) => (
-          <div key={index} style={{ margin: "10px 0", textAlign: msg.role === "user" ? "right" : "left", font: "Helvetica Neue" }}>
-            <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong> {msg.content}
+          <div
+            key={index}
+            style={{
+              margin: "10px 0",
+              textAlign: msg.role === "user" ? "right" : "left",
+              font: "Helvetica Neue",
+            }}
+          >
+            <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong>{" "}
+            {msg.content}
           </div>
         ))}
         {loading && <div style={{ font: "Helvetica Neue" }}>Thinking...</div>}
       </div>
 
       <div class="question-input">
-        <img src="/icons/search.svg" style={{ marginTop: "5px", width: "20px", height: "20px", marginRight: "8px"}} />
-        <input class="question-input-in" type='text' placeholder='Ask a question...' value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={handleKeyPress} />
+        <img
+          src="/icons/search.svg"
+          style={{
+            marginTop: "5px",
+            width: "20px",
+            height: "20px",
+            marginRight: "8px",
+          }}
+        />
+        <input
+          class="question-input-in"
+          type="text"
+          placeholder="Ask a question..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={handleKeyPress}
+        />
       </div>
 
-      <div class="example-header">
-        Example Questions
-      </div>
+      <div class="example-header">Example Questions</div>
 
       <div class="placeholder-container">
         {placeholderQuestions.map((question, index) => (
-          <div class="placeholder-box" key={index} onClick={() => handlePlaceholderClick(question)}>
-            <img src={image_paths[index]} style={{height: "60px", marginRight: "5px"}} />
+          <div
+            class="placeholder-box"
+            key={index}
+            onClick={() => handlePlaceholderClick(question)}
+          >
+            <img
+              src={image_paths[index]}
+              style={{ height: "60px", marginRight: "5px" }}
+            />
             <div class="prompt">{question}</div>
           </div>
         ))}
