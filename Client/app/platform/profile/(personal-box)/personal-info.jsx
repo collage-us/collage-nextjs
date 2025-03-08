@@ -225,7 +225,7 @@ const Personal = ({ loggedIn, email }) => {
             </div>
 
             <div className='followers'>
-              <p>{profile.follower_count} connections</p>
+              <Link href="/platform/network">{profile.follower_count} connections</Link>
               {/* <p>{profile.following_count} following</p> */}
             </div>
             

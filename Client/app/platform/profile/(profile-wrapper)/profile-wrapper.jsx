@@ -1,14 +1,16 @@
 'use client'
 
-import React from "react";
+import React, {useState} from "react";
 import { Grid } from "@mantine/core";
 import PersonalInfo from "../(personal-box)/personal-info";
 import ActivityGlimpse from "../../(activity-glimpse)/activity-glimpse";
 import SavedCourses from "../../(saved-courses)/saved-courses";
 import ScheduleWrapper from "../../(schedule)/schedule-wrapper";
 import MentorWrapper from "../../(alumni-mentor)/mentor-wrapper";
+import "./profile-wrapper.css";
 
 export default function ProfileWrapper({ loggedIn, email }) {
+  const [schedulePage, setSchedulePage] = useState(true);
 
 
   return (
@@ -31,12 +33,32 @@ export default function ProfileWrapper({ loggedIn, email }) {
           <ActivityGlimpse />
         </Grid.Col>
 
+        {loggedIn &&
+          <Grid.Col span={{ base: 12, md: 12 }} style={{padding: "0", margin: "0 8px", borderBottom: "1px solid black"}}>
+            <button onClick={() => setSchedulePage(true)} className={`schedule-builder-button ${schedulePage && 'active schedule'}`}>
+              Schedule Builder
+            </button>
+            <button onClick={() => setSchedulePage(false)} className={`schedule-builder-button ${!schedulePage && 'active alumni'}`}>
+              AI Alumni Portal
+            </button>
+          </Grid.Col>
+        }
+
         {/* Schedule */}
         <Grid.Col span={12}>
-          <h1>Schedule Builder</h1>
-          <div className='schedule'>
-            <ScheduleWrapper loggedIn={loggedIn} email={email}/>
-          </div>
+          {schedulePage ? 
+            <div>
+              <h1>Schedule Builder</h1>
+              <div className='schedule'>
+                <ScheduleWrapper loggedIn={loggedIn} email={email}/>
+              </div>
+            </div>
+            :
+            <div>
+              <h1>AI Alumni Mentor (Temporary)</h1>
+              <MentorWrapper loggedIn={loggedIn} email={email}/>
+            </div>
+          }
         </Grid.Col>
 
         <Grid.Col span={12}>
@@ -46,10 +68,10 @@ export default function ProfileWrapper({ loggedIn, email }) {
 
         {/* TODO: move this to a different place later */}
         {/* This stays here temporarily for testing purposes */}
-        <Grid.Col span={12}>
+        {/* <Grid.Col span={12}>
           <h1>AI Alumni Mentor (Temporary)</h1>
           <MentorWrapper loggedIn={loggedIn} email={email}/>
-        </Grid.Col>
+        </Grid.Col> */}
       </Grid>
     </div>
   );

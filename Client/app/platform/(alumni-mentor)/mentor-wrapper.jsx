@@ -71,8 +71,8 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   };
 
   return (
-    <div class="chat-section">
-      <div class="header-container">
+    <div className="chat-section">
+      <div className="header-container">
         <img
           src="/icons/black-mentor.svg"
           style={{ width: "30px", height: "30px", marginRight: "5px" }}
@@ -80,7 +80,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
         AI Alumni Mentor
       </div>
 
-      <div class="subheader-container">
+      <div className="subheader-container">
         Understand Alumni's secrets to success with our AI Alumni Portal! We've
         trained our AI on the career journeys of hundreds of alumni across
         diverse industries. Discover the strategies they used to succeed in
@@ -88,7 +88,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
         to success.
       </div>
 
-      <div class="chat-box">
+      <div className="chat-box">
         {conversationHistory.map((msg, index) => (
           <div
             key={index}
@@ -105,7 +105,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
         {loading && <div style={{ font: "Helvetica Neue" }}>Thinking...</div>}
       </div>
 
-      <div class="question-input">
+      <div className="question-input">
         <img
           src="/icons/search.svg"
           style={{
@@ -116,7 +116,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
           }}
         />
         <input
-          class="question-input-in"
+          className="question-input-in"
           type="text"
           placeholder="Ask a question..."
           value={query}
@@ -125,12 +125,12 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
         />
       </div>
 
-      <div class="example-header">Example Questions</div>
+      <div className="example-header">Example Questions</div>
 
-      <div class="placeholder-container">
+      <div className="placeholder-container">
         {placeholderQuestions.map((question, index) => (
           <div
-            class="placeholder-box"
+            className="placeholder-box"
             key={index}
             onClick={() => handlePlaceholderClick(question)}
           >
@@ -138,7 +138,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
               src={image_paths[index]}
               style={{ height: "60px", marginRight: "5px" }}
             />
-            <div class="prompt">{question}</div>
+            <div className="prompt">{question}</div>
           </div>
         ))}
       </div>
