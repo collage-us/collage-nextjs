@@ -2,7 +2,7 @@
 
 import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
-import { Group, Text, rem } from "@mantine/core";
+import { Group, Text, rem, Dialog } from "@mantine/core";
 import { Dropzone, PDF_MIME_TYPE } from "@mantine/dropzone";
 import "./file-upload.css";
 import { initializeApp } from "firebase/app";
@@ -47,6 +47,7 @@ const FileUpload = ({classes, setClasses}) => {
   const [resumeFile, setResumeFile] = useState();
   const [transcriptFile, setTranscriptFile] = useState();
   const [scheduleFile, setScheduleFile] = useState();
+  const [uploadingSchedule, setUploadingSchedule] = useState(false);
   const [uid, setUid] = useState("");
   const { user } = useAuth();
 
@@ -178,6 +179,8 @@ const FileUpload = ({classes, setClasses}) => {
   
         const formData = new FormData();
         formData.append("file", files[0]);
+
+        setUploadingSchedule(true);
   
         axios
           .post("/api/upload-ics", formData, {
@@ -202,6 +205,19 @@ const FileUpload = ({classes, setClasses}) => {
 
   return (
     <div className='dropzone'>
+      <Dialog
+        opened={uploadingSchedule}
+        withCloseButton
+        onClose={() => setUploadingSchedule(false)}
+        size='lg'
+        radius='lg'
+        position={{ top: 20, left: 20 }}
+      >
+        <Text size='lg' style={{ marginBottom: 10 }} weight={500}>
+          Uploading schedule!
+        </Text>
+      </Dialog>
+
       {/* RESUME UPLOAD SECTION */}
       <Text size='lg' fw={500} className='resume-text'>
         Upload resume

@@ -95,7 +95,7 @@ export default function ActivityPage() {
             
           })
         ) : (
-          <p>No actions found.</p>
+          <p>No activity found.</p>
         )}
       </div>
     </div>
