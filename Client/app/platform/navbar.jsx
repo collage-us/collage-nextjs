@@ -252,7 +252,7 @@ export default function Navbar() {
                 styles={{
                   input: { backgroundColor: '#E4E4E4' },
                   section: { color: 'black' },
-                  root: { width: '90%', marginLeft: '30px' },
+                  root: { width: '60%', marginLeft: '30px' },
                 }}
                 onKeyDown={handleEnterKey}
                 value={search}
@@ -364,6 +364,7 @@ export default function Navbar() {
           <Group
             gap='xs'
             justify='right'
+            wrap="nowrap"
             style={{ marginRight: '10px', width: '30%' }}
           >
             <Link

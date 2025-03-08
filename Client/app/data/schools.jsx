@@ -1,0 +1,21 @@
+export const schools = [
+  "Architecture & Urban Planning",
+  "Art & Design",
+  "Business",
+  "Dentistry",
+  "Education",
+  "Engineering",
+  "Environment and Sustainability",
+  "Information",
+  "Kinesiology",
+  "Law",
+  "LSA",
+  "Medicine",
+  "Music, Theatre & Dance",
+  "Nursing",
+  "Pharmacy",
+  "Public Health",
+  "Public Policy",
+  "Rackham School of Graduate Studies",
+  "Social Work"
+]

@@ -1,4 +1,8 @@
 .suggested-connections-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
   height: 500px;
   width: 522px;
   background-color: #ffffff;
@@ -48,6 +52,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 20px;
+  width: 100%;
 }
 
 .suggested-connection-profile {
@@ -101,16 +106,21 @@
 .suggested-connections-footer {
   text-align: center;
   margin-top: 20px;
+  height: 100%;
 }
 
 .explore-more-button {
   background-color: white;
   border: 1px solid red;
   border-radius: 20px;
-  padding: 10px 20px;
+  padding: 6px 20px;
   font-size: 0.9em;
   color: red;
   cursor: pointer;
+}
+
+.explore-more-button:hover {
+  transform: scale(1.05) perspective(1px);
 }
 
 .explore-more-button .arrow-icon {
@@ -131,7 +141,7 @@
 
 .popup-content {
   background-color: white;
-  padding: 20px;
+  padding: 80px;
   border-radius: 10px;
   width: 80%;
   max-height: 80%;
@@ -139,10 +149,9 @@
 }
 
 .close-popup-button {
-  background-color: red;
-  color: white;
+  background: none;
   border: none;
-  padding: 10px 20px;
+  padding: none;
   cursor: pointer;
   float: right;
 }

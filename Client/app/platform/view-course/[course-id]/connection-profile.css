@@ -8,8 +8,8 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     margin-bottom: 15px;
     transition: all 0.3s ease;
-    height: 57px;
-    width: 474px;
+    height: 65px;
+    width: 100%;
 }
 
 .suggested-connection-user-profile:hover {
@@ -24,6 +24,7 @@
     margin-bottom: 5px;
     margin-top: 8px;
     height: 17px;
+    max-width: 80%;
 }
 
 .name-major h3 {
@@ -39,7 +40,14 @@
     color: #555555;
 }
 
-.rating-saved {
+.name-major h4,
+.name-major p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.collage-board-rating-saved {
     display: flex;
     align-items: center;
     gap: 16px;
@@ -48,11 +56,11 @@
     height: 16px;
 }
 
-.rating-saved .rating {
+.collage-board-rating-saved .rating {
     color: #000;
 }
 
-.rating-saved .saved {
+.collage-board-rating-saved .saved {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -67,7 +75,7 @@
 }
 
 .profile-details {
-    flex: 1;
+    /* flex: 1; */
     font-family: 'Helvetica Neue', 'Arial', sans-serif;
     font-size: 14px;
     display: flex;
