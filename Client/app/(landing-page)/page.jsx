@@ -1,3 +1,4 @@
+'use client'
 import React from "react";
 import "../(css)/landing.css"
 import LandingOne from "./landing-one";
@@ -7,9 +8,11 @@ import LandingFour from "./landing-four";
 import LandingFive from "./landing-five";
 import LandingSix from "./landing-six";
 import Footer from "./footer.jsx";
+// import SignupPage from "../signup/page";
 
 const Landing = () => {
   return (
+    // <SignupPage />
     <div className="landing-background">
       <LandingOne />
       <LandingTwo />

@@ -1,12 +1,10 @@
 import React, { useEffect } from "react";
 import { TextInput } from "@mantine/core";
+import Link from "next/link";
 
 const Signup5 = ({
   linkedin,
   setLinkedin,
-  last,
-  setLast,
-  validEntries,
   setValid,
 }) => {
 
@@ -20,14 +18,25 @@ const Signup5 = ({
         onChange={(e) => {
           setLinkedin(e.currentTarget.value);
         }}
-        label="We need a few more things to best match you with courses, connections, and more"
-        placeholder='Linkedin URL'
-        size='lg'
+        label="Paste LinkedIn Url (optional)"
+        placeholder='www.linkedin.com/url/USERNAME'
+        size='md'
         styles={{
           label: { fontSize: 18, textAlign: "left", alignContent: "left", marginBottom: "1rem" },
-          input: { fontSize: 20 },
+          input: { fontSize: 15 },
         }}
+        radius="xl"
       />
+      <Link
+        href="https://www.linkedin.com/help/linkedin/answer/a522735"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          fontSize: "14px"
+        }}
+      >
+        How do I find my LinkedIn Account URL?
+      </Link>
     </>
   );
 };

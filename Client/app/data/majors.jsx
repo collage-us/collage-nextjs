@@ -144,6 +144,7 @@ export const majors = [
   "Theatre & Drama",
   "Urban Technology",
   "User Experience Design",
+  "Undecided",
   "Voice & Opera",
   "Winds & Percussion",
   "Women’s and Gender Studies",
