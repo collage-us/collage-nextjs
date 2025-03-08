@@ -31,7 +31,7 @@ const SuggestedConnectionUserProfile = ({
             {major} '{gradYear}
           </p>
         </div>
-        <div className="rating-saved">
+        <div className="collage-board-rating-saved">
           {ratingText && <span className="rating">{ratingText}</span>}
           {savedText && (
             <span className="saved">

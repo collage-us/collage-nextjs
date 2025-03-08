@@ -16,7 +16,7 @@ const SaveCourseModal = ({
   const collections = ["Current", "Past", "Planned"];
 
   return (
-    <Modal opened={opened} onClose={onClose} centered size="55rem">
+    <Modal opened={opened} onClose={onClose} centered size="55rem" radius="lg">
       <div className="header-text">Save {courseName}</div>
 
       <div className="instruction">

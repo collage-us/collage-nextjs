@@ -1,3 +1,6 @@
+'use client'
+
+import { useAuth } from "@/components/auth-provider";
 import React from "react";
 import { Modal, Button } from "@mantine/core";
 import axios from "axios";
@@ -37,6 +40,7 @@ const ManualTagsModal = ({
   manualTags,
   courseId,
 }) => {
+  const { user } = useAuth();
   const toggleLocalTag = (tag) => {
     setTempSelectedManualTags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
@@ -57,14 +61,29 @@ const ManualTagsModal = ({
           course_id: courseId,
           tag_name: tag,
           action: "add",
-        });
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${user.accessToken}`,
+          },
+        }
+      
+      );
       }
       for (const tag of tagsToRemove) {
         await axios.post("/api/manual-tags", {
           course_id: courseId,
           tag_name: tag,
           action: "remove",
-        });
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${user.accessToken}`,
+          },
+        }
+        );
       }
       onClose();
     } catch (err) {
@@ -78,6 +97,7 @@ const ManualTagsModal = ({
       onClose={onClose}
       title="Add tags to course"
       centered
+      radius="lg"
     >
       <p>Select tags to add to the course based on your experience</p>
       <div className="all-manual-tags-grid">
