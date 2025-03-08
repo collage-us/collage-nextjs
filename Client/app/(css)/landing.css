@@ -303,6 +303,8 @@ Landing Section Four
     
 
     border-radius: 20px;
+    min-width: 500px;
+    /* height: 450px; */
 }
 
 .section-four-plan-header {
@@ -333,9 +335,11 @@ Landing Section Four
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: center;
 
     gap: 5px;
     padding: 0 70px;
+    height: 180px;
 }
 
 .section-four-button {
