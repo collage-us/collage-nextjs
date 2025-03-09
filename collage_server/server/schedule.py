@@ -312,6 +312,7 @@ def upload_ics():
                     INSERT INTO actions (user_id, action_type)
                     VALUES (%s, 'schedule_upload')
                 """, (user_id,))
+            connection.commit()
         # End of transaction
 
         classes_list = list(unique_classes.values())
