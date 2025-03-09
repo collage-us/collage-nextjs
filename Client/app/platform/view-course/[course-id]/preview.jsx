@@ -189,7 +189,7 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
       <div className="content">
         {courseData && (
           <div className="preview">
-            <div className="card">
+            <div className="preview-card">
               <div className="title-grid">
                 <img
                   src={courseData.icon_url}
