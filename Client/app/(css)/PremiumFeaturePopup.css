@@ -1,0 +1,111 @@
+.premium-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.premium-popup {
+    background: var(--primitives-colors-charcoal);
+    color: var(--primitives-colors-white);
+    padding: 2rem;
+    border-radius: var(--primitives-numbers-tag-border-radius);
+    text-align: left;
+    max-width: 75%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primitives-colors-white);
+    cursor: pointer;
+}
+
+.headtext {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.subtext {
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.highlight {
+    font-weight: bold;
+    margin: 1px;
+    background: linear-gradient(90deg, #8DADFF 0%, #FF7C7C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.premium-benefits {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-left:-12px;
+    margin-right: 10px;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    border-radius: 10px;
+    margin-top: -5px;
+    margin-right: -10px;
+}
+
+.icon {
+    width: 75px;
+    height: 75px;
+    margin-right: -5px;
+}
+
+.collage-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: left;
+    gap: 15px;
+}
+
+.unlock-btn {
+    background: linear-gradient(90deg, #8DADFF 0%, #FF7C7C 100%);
+    color: var(--primitives-colors-charcoal);
+    padding: 10px 15px;
+    border: 2px solid var(--primitives-colors-gray-2) 85%;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.not-today-btn {
+    background: var(--primitives-colors-gray-2);
+    color: var(--primitives-colors-gray-1);
+    padding: 10px 15px;
+    border: 2px solid var(--primitives-colors-gray-1);;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+}
