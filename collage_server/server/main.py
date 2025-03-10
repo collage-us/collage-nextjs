@@ -17,7 +17,10 @@ CORS(
     resources={r"/*": {"origins": "*"}},
     expose_headers=["Authorization"],
     allow_headers=["Content-Type", "Authorization"],
-    origins=["http://localhost:3000"],  # Frontend origin
+    origins=[
+        "http://localhost:3000",
+        "https://collage-frontend-nextjs-2qty3.ondigitalocean.app/"
+    ],  # Frontend origin
     supports_credentials=True  # Allow credentials
 )
 
