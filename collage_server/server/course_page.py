@@ -198,15 +198,17 @@ def get_ai_usage():
         """
         cursor.execute(user_id_query, (user_id,))
         user_record = cursor.fetchone()
-        plan_type = user_record['plan_type']
-        status = user_record['status']
-        subscribed = False
-        if plan_type == "premium" and status == "active":
-            subscribed = True
+        if user_record is not None:
+            plan_type = user_record['plan_type']
+            status = user_record['status']
+            subscribed = False
+            if plan_type == "premium" and status == "active":
+                subscribed = True
+        else:
+            subscribed = False
 
         # Return immediately for subscribed users
         if subscribed:
-            # print("User is subscribed")
             return jsonify({'subscribed': True})
 
         # Get usage count for non-subscribed users
@@ -217,7 +219,6 @@ def get_ai_usage():
         """, (user_id,))
         usage_data = cursor.fetchone()
 
-        # print("User is not subscribed")
         return jsonify({
             'subscribed': False,
             'used': usage_data['used_count'],
