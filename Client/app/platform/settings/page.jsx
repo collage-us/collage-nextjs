@@ -56,7 +56,7 @@ export default function Page() {
               href="https://billing.stripe.com/p/login/eVag2T4Cs4dC03SbII"
               target="_blank"
               rel="noopener noreferrer"
-              className={`side-button ${!notifActive ? "active" : "inactive"}`}
+              className="side-button inactive"
             >
               <IconBrandStripeFilled /> Update Subscription
             </Link>
