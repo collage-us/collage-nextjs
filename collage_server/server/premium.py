@@ -24,8 +24,8 @@ def create_checkout_session():
                 "quantity": 1,
             }],
             customer_email=user_email,
-            success_url="http://localhost:3000/platform",
-            cancel_url="http://localhost:3000/platform",
+            success_url="https://joincollage.com/platform",
+            cancel_url="https://joincollage.com/platform",
         )
     except Exception as e:
         return jsonify(error=str(e)), 400
@@ -74,14 +74,16 @@ def webhook():
     if event and event['type'] == 'checkout.session.completed':
         session = event['data']['object']
         customer_email = session.get('customer_email')
+        print(customer_email)
 
         connection = collage.model.get_db()
         with connection.cursor(dictionary=True) as cursor:
             query = "SELECT user_id FROM users WHERE email = %s"
             cursor.execute(query, (customer_email,))
             result = cursor.fetchone()
+            print(result)
             if result:
-                user_id = result[0]
+                user_id = result['user_id']
                 query = """
                     INSERT INTO user_subscriptions (user_id, plan_type, status, start_date, end_date)
                     VALUES (%s, 'premium', 'active', NOW(), DATE_ADD(NOW(), INTERVAL 1 MONTH))
