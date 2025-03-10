@@ -91,6 +91,28 @@ def webhook():
                         end_date = DATE_ADD(NOW(), INTERVAL 1 MONTH)
                 """
                 cursor.execute(query, (user_id,))
+
+                # Delete oldest actions if the user has more than 5 actions already
+                cursor.execute("""
+                    DELETE FROM actions
+                    WHERE user_id = %s
+                        AND action_id NOT IN (
+                            SELECT keep_id FROM (
+                                SELECT action_id AS keep_id
+                                FROM actions
+                                WHERE user_id = %s
+                                ORDER BY performed_at DESC
+                                LIMIT 5
+                            ) AS t
+                        )
+                """, (user_id, user_id))
+
+                # Insert new action
+                cursor.execute("""
+                    INSERT INTO actions (user_id, action_type)
+                    VALUES (%s, 'premium_purchase')
+                """, (user_id,))
+
             connection.commit()
     
     elif event and event['type'] in ['customer.subscription.deleted', 'customer.subscription.updated']:

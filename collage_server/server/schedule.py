@@ -293,7 +293,7 @@ def upload_ics():
                     cursor.executemany(insert_days_query, schedule_day_rows)
 
                 # Optimize action logging:
-                # Delete oldest actions if the user has more than 4 actions already
+                # Delete oldest actions if the user has more than 5 actions already
                 cursor.execute("""
                     DELETE FROM actions
                     WHERE user_id = %s
