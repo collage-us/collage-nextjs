@@ -162,7 +162,7 @@ CREATE TABLE notifications (
     notif_id INT PRIMARY KEY AUTO_INCREMENT,
     user_email VARCHAR(255) NOT NULL UNIQUE,
     FOREIGN KEY (user_email) REFERENCES users(email) ON DELETE CASCADE ON UPDATE CASCADE,
-    
+
     email_notifs TINYINT NOT NULL DEFAULT 1,
     friend_requests TINYINT NOT NULL DEFAULT 1,
     feedback_notifs TINYINT NOT NULL DEFAULT 0,
@@ -175,7 +175,7 @@ CREATE TABLE notifications (
 CREATE TABLE actions (
     action_id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,
-    action_type ENUM('course_save', 'schedule_upload', 'premium_purchase', 'comment', 'join') NOT NULL, 
+    action_type ENUM('course_save', 'schedule_upload', 'premium_purchase', 'comment', 'join') NOT NULL,
     action_key INT,
     performed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(user_id)
@@ -188,6 +188,13 @@ CREATE TABLE user_subscriptions (
     start_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     end_date TIMESTAMP NULL,
     last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE user_ai_usage (
+    usage_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    used_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 

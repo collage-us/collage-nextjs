@@ -102,7 +102,11 @@ const ChatBox = ({ courseId }) => {
   const [conversationHistory, setConversationHistory] = useState([]);
   const [courseData, setCourseData] = useState(null);
   const [loading, setLoading] = useState(false);
-
+  const [usage, setUsage] = useState({
+    subscribed: false,
+    used: 0,
+    remaining: 3,
+  });
   const { user } = useAuth();
 
   const placeholderQuestions = {
@@ -113,6 +117,25 @@ const ChatBox = ({ courseId }) => {
 
   const handleTabChange = (tab) => setActiveTab(tab);
 
+  const fetchUsageData = async () => {
+    try {
+      const response = await axios.get("/api/ai-usage", {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${user.accessToken}`,
+        },
+      });
+      setUsage({
+        subscribed: response.data.subscribed,
+        used: response.data.used || 0,
+        remaining: response.data.remaining || 3,
+      });
+      console.log("AI usage data:", response.data);
+    } catch (error) {
+      console.error("Error fetching AI usage:", error);
+    }
+  };
+  
   useEffect(() => {
     if (courseId) {
       const fetchCourseData = async () => {
@@ -180,6 +203,7 @@ const ChatBox = ({ courseId }) => {
       console.error("Error fetching AI response:", error);
     } finally {
       setLoading(false);
+      fetchUsageData(); // Update usage count on the course page
     }
   };
 
@@ -193,21 +217,46 @@ const ChatBox = ({ courseId }) => {
     }
   };
 
+  // Fetch AI usage data on component mount
+  useEffect(() => {
+    fetchUsageData();
+  }, [courseId]);
+
+  const HeaderContent = () => (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        width: "100%",
+        alignItems: "center",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <img
+          src="/images/chatbot-icon.png"
+          style={{ width: "18.86px", height: "18.86px", marginRight: "5px" }}
+        />
+        AI College Advisor
+      </div>
+      {!usage.subscribed && (
+        <div className="ai-usage">{usage.used} of 3 Free Questions Used</div>
+      )}
+    </div>
+  );
+
   return (
     <div className="chat-box">
       <ChatSection>
         <Header>
-          <img
-            src="/images/chatbot-icon.png"
-            style={{ width: "18.86px", height: "18.86px", marginRight: "5px" }}
-          />
-          AI College Advisor
+          <HeaderContent />
         </Header>
+
         <SubHeader>
           Get personalized answers to your questions in real time based on your
           academic needs and professional goals. Please meet with school advisor
           as well for best outcomes.
         </SubHeader>
+
         <div style={{ marginTop: "10px" }}>
           <TabButton
             $active={activeTab === "Academic"}

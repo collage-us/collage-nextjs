@@ -89,6 +89,24 @@ def form_prompt_2(student_info_prompt, course_name, course_description, credits,
             f"{security}\n"
         )
 
+def form_prompt_normal(course_name, course_description, credits, department, tags, active_tab):
+    return (
+        f"You are an AI Model named Collage AI Assistant that works as the student's academic advisor.\n"
+        f"Information about the course:\n"
+        f"Name: {course_name}\n"
+        f"Credits: {credits}\n"
+        f"Department: {department}\n"
+        f"Tags: {tags}\n\n"
+        f"Category: {active_tab}\n\n"
+        f"Ask the student to reformat his/her answer if a student's answer is vague and not relevant to this class "
+        f"Please provide a short response (less than 100 words) for the student's question "
+        f"based on the course details and the selected category\n"
+        f"Note that even when the student has any personal information contained in their query,"
+        f"you should not use it in your response.\n"
+        f"Instead, you should remind the student to purchase premium for personalized response from you."
+        f"{security}\n"
+    )
+
 def form_ai_summary_prompt(student_info_prompt, course_name, course_description, credits, department, tags, resume_keywords, rating, num_saved, num_rated, avg_rating):
     demonstration = (
         "Example 1:\n"
