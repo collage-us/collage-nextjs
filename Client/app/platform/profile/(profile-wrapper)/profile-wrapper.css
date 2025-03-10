@@ -1,0 +1,21 @@
+.schedule-builder-button {
+    background: none;
+    border: 0;
+    padding: 7px 15px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.schedule-builder-button.active {
+    border: 1px solid #000;
+    border-bottom: 0;
+    border-radius: 25px 25px 0 0;
+}
+
+.schedule-builder-button.active.schedule {
+    background: #A0C1FF;
+}
+
+.schedule-builder-button.active.alumni {
+    background: linear-gradient(90deg, #8DADFF 0%, #FF7C7C 100%);
+}

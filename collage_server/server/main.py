@@ -107,7 +107,7 @@ def login():
                 ))
                 new_id = cursor.lastrowid
                 connection.commit()
-
+                print(new_id)
                 # Create user's jwt_token
                 jwt_token = create_access_token(
                     identity=user_info['email'],
@@ -127,6 +127,7 @@ def login():
                     "db_user_id": new_id
                 }
                 auth.set_custom_user_claims(user_info['uid'], custom_claims)
+                print(user_info['db_user_id'])
                 return response, 200
 
             user_id = result['user_id']
@@ -175,18 +176,19 @@ def signup():
     """
     user_info = request.user
     user_id = user_info['db_user_id']
+    print(user_id)
     data = flask.request.get_json()
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
         update_query = """
             UPDATE users
-            SET full_name = %s, start_year = %s, graduation_year = %s, credits_completed = %s, major = %s WHERE user_id = %s
+            SET full_name = %s, start_year = %s, graduation_year = %s, credits_completed = %s, major = %s, linkedin_url = %s, college = %s, enrollment_date = %s WHERE user_id = %s
         """
 
         cursor.execute(update_query, (
             data['full_name'], data['start_year'],
             data['graduation_year'], data['credits_completed'],
-            data['all_majors'], user_id
+            data['all_majors'], data['linkedin'], data['college'], data['registrationDate'], user_id
         ))
         connection.commit()
 
@@ -548,7 +550,7 @@ def get_user_stats():
     cursor.execute(enrollment_date_query, (user_id,))
     enrollment_date = cursor.fetchone()
     print(enrollment_date)
-    enrollment_date = datetime.date(2020,1,1) if enrollment_date is None else enrollment_date['enrollment_date']
+    # enrollment_date = datetime.date(2020,1,1) if enrollment_date is None else enrollment_date['enrollment_date']
 
     connection.close()
 
@@ -561,7 +563,7 @@ def get_user_stats():
         'profile_viewers': profile_viewers,
         'follower_count': follower_count,
         'graduation_year': student_info['graduation_year'],
-        'enrollment_date': enrollment_date,
+        'enrollment_date': enrollment_date['enrollment_date'],
         'registration_term': student_info['start_year'],
         'credits_completed': credits_completed
     }

@@ -16,26 +16,34 @@
 }
 
 .save-button {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
     height: 39px;
     width: 80px;
     padding: 12px;
     gap: 6px;
     border-radius: 46.139px;
-    border: 1.5px solid var(--Colors-black, #000);
+    border: 1.5px solid #000;
     margin-top: 30px;
+    background: none;
+    cursor: pointer;
+}
+
+.save-button:hover {
+    transform: scale(1.05) perspective(1px);
 }
 
 .save-text {
-    color: var(--Colors-black, #000);
+    color: #000;
     /* Small CTA Text */
     font-family: "Helvetica Neue";
     font-size: 14px;
     font-style: normal;
     font-weight: 400;
     line-height: normal;
-    padding-bottom: 12px;
-    margin-top: 12px;
-    margin-bottom: 12px;
 }
 
 .header-text {

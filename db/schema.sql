@@ -6,7 +6,7 @@ CREATE TABLE users (
     college VARCHAR(255),
     start_year INT,
     graduation_year INT,
-    enrollment_date DATE,
+    enrollment_date DATE NOT NULL DEFAULT '2025-03-26',
     credits_completed INT,
     major VARCHAR(255),
     minor VARCHAR(255),

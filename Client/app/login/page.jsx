@@ -30,7 +30,7 @@ const Login = () => {
         }
       );
       if (response.status == 200) {
-        getIdToken(user, true);
+        const refreshedToken = await user.getIdToken(true);
         const data = response.data;
         // If user has an account or not
         if (data.status === "unregistered") {
@@ -63,9 +63,9 @@ const Login = () => {
         <Image src='./icons/dark-logo.svg' width='20vw' />
       </div>
       <div className='wrapperBoxLogin'>
-        <div className='wrapperNav'></div>
+        {/* <div className='wrapperNav'></div> */}
         <div className='wrapperTitle'>
-          <Title order={2}>Login or Register</Title>
+          <Title order={1}>Login or Register</Title>
         </div>
         <div className='wrapperContentLogin'>
           <TextInput
@@ -75,6 +75,7 @@ const Login = () => {
               label: { fontSize: 24, textAlign: "left", alignContent: "left" },
               input: { fontSize: 20 },
             }}
+            radius='lg'
           />
           <br />
           <TextInput
@@ -84,6 +85,7 @@ const Login = () => {
               label: { fontSize: 24, textAlign: "left", alignContent: "left" },
               input: { fontSize: 20 },
             }}
+            radius='lg'
           />
           <br />
           <Button

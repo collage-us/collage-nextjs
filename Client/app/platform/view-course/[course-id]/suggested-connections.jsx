@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import ConnectionProfile from "./connection-profile";
 import "./suggested-connections.css";
 import axios from "axios";
+import { IconX } from "@tabler/icons-react";
 import { useAuth } from "@/components/auth-provider";
 import SuggestedConnectionUserProfile from "./connection-profile";
 
@@ -121,9 +122,10 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
               className="close-popup-button"
               onClick={() => setShowAll(false)}
             >
-              Close
+              <IconX />
             </button>
-            <h2>All Collagers</h2>
+            <h2>Collage Board - {courseName}</h2>
+            <p>See how other students rated and reviewed {courseName} after taking the course:</p>
             <div className="profile-grid">
               {allProfiles.map((profile) => (
                 <SuggestedConnectionUserProfile

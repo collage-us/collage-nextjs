@@ -1,5 +1,5 @@
 import React from "react";
-import { TextInput } from "@mantine/core";
+import { TextInput, Text } from "@mantine/core";
 
 const Signup1 = ({
   first,
@@ -29,11 +29,11 @@ const Signup1 = ({
         placeholder='First name'
         size='lg'
         styles={{
-          label: { fontSize: 24, textAlign: "left", alignContent: "left" },
-          input: { fontSize: 20 },
+          label: { fontSize: "20px", alignSelf: "flex-start", fontWeight: "400", marginBottom: "10px", color: "#000" },
+          input: { fontSize: "20px" },
         }}
+        radius="md"
       />
-      <br />
       <TextInput
         value={last}
         onChange={(e) => {
@@ -44,8 +44,9 @@ const Signup1 = ({
         placeholder='Last name'
         size='lg'
         styles={{
-          input: { fontSize: 20 },
+          input: { fontSize: "20px" },
         }}
+        radius="md"
       />
     </>
   );

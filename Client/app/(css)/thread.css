@@ -11,8 +11,9 @@
   grid-column-end: 4;
   width: 90%;
   justify-content: center;
-  margin: 2.75rem;
-  padding: 0 5rem;
+  /* margin: 2.75rem; */
+  padding: 3rem 5rem;
+  border-top: 2px solid #E0E2E8;
 }
 
 .thread-textarea {
