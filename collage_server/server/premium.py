@@ -103,15 +103,17 @@ def webhook():
             customer_id = subscription.get('customer')
             customer = stripe.Customer.retrieve(customer_id)
             customer_email = customer.get('email')
+            print(customer_email)
             
             connection = collage.model.get_db()
             with connection.cursor(dictionary=True) as cursor:
                 query = "SELECT user_id FROM users WHERE email = %s"
                 cursor.execute(query, (customer_email,))
                 result = cursor.fetchone()
+                print(result)
 
                 if result:
-                    user_id = result[0]
+                    user_id = result['user_id']
                     query = """
                         UPDATE user_subscriptions
                         SET status = %s,
