@@ -112,7 +112,7 @@ def webhook():
                 user_id = result['user_id']
 
                 # Decide which status to apply based on `status` and `cancelled`
-                if status == 'expired':
+                if status == 'expired' or event['type'] == 'customer.subscription.deleted':
                     new_status = 'expired'
                 elif cancelled:
                     new_status = 'canceled'
