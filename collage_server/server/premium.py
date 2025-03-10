@@ -20,7 +20,7 @@ def create_checkout_session():
             payment_method_types=["card"],
             mode="subscription",
             line_items=[{
-                "price": "price_1Qzz1FIjFnljyL7qRFGRkCf9", #replace with actual price_id (currently a $0.10 test subscription)
+                "price": "price_1QzxkNIjFnljyL7qnsrkhLTP",
                 "quantity": 1,
             }],
             customer_email=user_email,
@@ -127,80 +127,6 @@ def webhook():
                 """
                 cursor.execute(update_query, (new_status, user_id))
             connection.commit()
-
-    
-    # elif event and event['type'] in ['customer.subscription.deleted', 'customer.subscription.updated']:
-    #     subscription = event['data']['object']
-    #     cancelled = subscription.get('cancel_at_period_end')
-    #     status = subscription.get('status')
-    #     print("cancelled: ", cancelled)
-
-    #     if cancelled:
-    #         customer_id = subscription.get('customer')
-    #         customer = stripe.Customer.retrieve(customer_id)
-    #         customer_email = customer.get('email')
-            
-    #         connection = collage.model.get_db()
-    #         with connection.cursor(dictionary=True) as cursor:
-    #             query = "SELECT user_id FROM users WHERE email = %s"
-    #             cursor.execute(query, (customer_email,))
-    #             result = cursor.fetchone()
-
-    #             if result:
-    #                 user_id = result['user_id']
-    #                 query = """
-    #                     UPDATE user_subscriptions
-    #                     SET status = 'canceled',
-    #                         last_updated = NOW()
-    #                     WHERE user_id = %s
-    #                 """
-    #                 cursor.execute(query, (user_id,))
-    #             connection.commit()
-    #     else:
-    #         customer_id = subscription.get('customer')
-    #         customer = stripe.Customer.retrieve(customer_id)
-    #         customer_email = customer.get('email')
-
-    #         connection = collage.model.get_db()
-    #         with connection.cursor(dictionary=True) as cursor:
-    #             query = "SELECT user_id FROM users WHERE email = %s"
-    #             cursor.execute(query, (customer_email,))
-    #             result = cursor.fetchone()
-
-    #             if result:
-    #                 user_id = result['user_id']
-    #                 query = """
-    #                     UPDATE user_subscriptions
-    #                     SET status = 'active',
-    #                         last_updated = NOW()
-    #                     WHERE user_id = %s
-    #                 """
-    #                 cursor.execute(query, (user_id,))
-    #             connection.commit()
-
-    #     if status == 'expired':
-    #         customer_id = subscription.get('customer')
-    #         customer = stripe.Customer.retrieve(customer_id)
-    #         customer_email = customer.get('email')
-    #         print(customer_email)
-            
-    #         connection = collage.model.get_db()
-    #         with connection.cursor(dictionary=True) as cursor:
-    #             query = "SELECT user_id FROM users WHERE email = %s"
-    #             cursor.execute(query, (customer_email,))
-    #             result = cursor.fetchone()
-    #             print(result)
-
-    #             if result:
-    #                 user_id = result['user_id']
-    #                 query = """
-    #                     UPDATE user_subscriptions
-    #                     SET status = 'expired',
-    #                         last_updated = NOW()
-    #                     WHERE user_id = %s
-    #                 """
-    #                 cursor.execute(query, (user_id,))
-    #             connection.commit()
 
     return jsonify(success=True)
 
