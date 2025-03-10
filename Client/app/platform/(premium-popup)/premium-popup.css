@@ -1,0 +1,124 @@
+.premium-popup-card {
+    margin: 0 auto;
+    background-color: #242424;
+    border-radius: 24px;
+    width: 996px;
+    height: 380px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.premium-popup-right {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    margin-top: 15px;
+}
+
+.premium-popup-close {
+    align-self: flex-end;
+    width: 32px;
+    height: 32px;
+    opacity: 0.3;
+}
+
+.premium-popup-close:hover {
+    opacity: 1;
+}
+
+.premium-popup-close:before, .premium-popup-close:after {
+    position: absolute;
+    content: ' ';
+    height: 33px;
+    width: 2px;
+    background-color: #fff;
+}
+
+.premium-popup-close:before {
+    transform: rotate(45deg);
+}
+
+.premium-popup-close:after {
+    transform: rotate(-45deg);
+}
+
+.premium-popup-content {
+    padding-left: 50px;
+}
+
+.premium-popup-card h3 {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.premium-popup-card p {
+    font-size: 18px;
+}
+
+.premium-popup-fancy {
+    background: linear-gradient(to right, #8DADFF, #FF7C7C);
+    background-clip: text;
+    color: transparent;
+}
+
+.premium-popup-subtext {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.logo {
+    height: 18px;
+    width: auto;
+}
+
+.premium-popup-icons {
+    width: 38px;
+    height: 35px;
+    margin-right: 5px;
+}
+
+.premium-popup-iconText {
+    font-size: 20px;
+    margin-right: 5px;
+}
+
+.premium-popup-icon1 {
+    color: #8DADFF;
+}
+
+.premium-popup-icon2 {
+    color: #FFE6C1;
+}
+
+.premium-popup-icon3 {
+    color: #FFC3C3;
+}
+
+.premium-popup-cta {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.premium-popup-unlock {
+    width: 270px;
+    height: 60px;
+    border-radius: 80px;
+    color: black;
+    background: linear-gradient(to right, #8DADFF, #FF7C7C);
+}
+
+.premium-popup-decline {
+    margin-left: 45px;
+    width: 140px;
+    height: 60px;
+    border-radius: 80px;
+    color: white;
+    border: 2px solid #fff;
+    background-color: #747474;
+}

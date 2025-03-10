@@ -10,45 +10,21 @@ body {
 
 .chat-section{
     background-color: #FFF;
-    padding: 20px;
+    margin-top: 10px;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     border: 0.7px solid #FFF;
     border-radius: 31px;
-    height: 800px;
-    margin-top: 45px;
-}
-
-.course-grid{
-    display: grid;
-    grid-template-columns: 1fr 5fr 7fr;
-    grid-template-rows: 1fr 2fr 1fr;
-    height: 93vh;
 }
 
 .question-input{
-    border: 0.7px solid #747474;
-    background-color: #fff;
-    border-radius: 8px;
-    padding: 10px;
+    padding: 10px 0px;
     margin-top: 10px;
-    font-size: 16px;
-    border-radius: 31px;
-    margin-bottom: 20px;
-}
-
-.question-input-in{
-    border: none;
-    width: 98%;
 }
 
 .alumni-mentor-chat-box{
-    grid-column-start: 3;
-    grid-column-end: 4;
-    grid-row-start: 2;
-    grid-row-end: 3;
     width: 100%;
     height: 300px;
     background-color: #FFF;
@@ -57,7 +33,6 @@ body {
     padding: 20px;
     display: flex;
     flex-direction: column;
-    margin-bottom: 20px;
     overflow-y: scroll;
 }
 
@@ -68,16 +43,6 @@ body {
     font-style: normal;
     font-weight: 400;
     line-height: 20px;
-}
-
-.back-button{
-    grid-column-start: 1;
-    grid-column-end: 2;
-    grid-row-start: 1;
-    grid-row-end: 3;
-    padding-left: 50%;
-    padding-right: 50%;
-    padding-top: 30%;
 }
 
 .header-container {
@@ -93,7 +58,7 @@ body {
 
 .example-header {
     display: inline-block;
-    margin-bottom: 10px;
+    margin: 20px 0px 10px 0px;
     color: #242424;
     font-family: "Helvetica Neue";
     font-size: 20px;
@@ -106,21 +71,13 @@ body {
     font-family: 'Helvetica Neue', sans-serif;
     font-weight: 400;
     color: rgba(0, 0, 0, 0.6); /* #000000 with 60% opacity */
-    width: 95%;
-    height: 40px;
+    /* width: 95%; */
+    /* height: 40px; */
     color: #242424;
     font-size: 18px;
     font-style: normal;
     line-height: 22px;
     margin-bottom: 18px;
-}
-
-.content {
-    padding: 2.75rem;
-    display: flex;
-    flex-direction: row;
-    grid-column-start: 2;
-    grid-column-end: 4;
 }
 
 .chat-input {

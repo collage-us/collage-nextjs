@@ -1,7 +1,12 @@
+'use client'
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Cookies from "js-cookie";
 import styled from "styled-components";
+import PremiumPopup from "../(premium-popup)/premium-popup";
+import { Text, TextInput } from "@mantine/core";
+import { IconSearch } from "@tabler/icons-react";
 import "./mentor.css";
 import { useAuth } from "@/components/auth-provider";
 
@@ -9,6 +14,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   const [query, setQuery] = useState("");
   const [conversationHistory, setConversationHistory] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [premiumUser, setPremiumUser] = useState(false);
 
   const { user } = useAuth();
 
@@ -29,6 +35,20 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "/icons/alum_1.svg",
     "/icons/alum_4.svg",
   ];
+
+  useEffect(() => {
+    axios
+      .get('/api/check-premium-user', {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => {
+        setPremiumUser(response.data.premium === 'active' || response.data.premium === 'canceled');
+      })
+      .catch((err) => console.error(err));
+  }, []);
 
   const handlePlaceholderClick = (question) => {
     setQuery(question);
@@ -72,6 +92,9 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
 
   return (
     <div className="chat-section">
+      {/* {!premiumUser && 
+        <PremiumPopup />
+      } */}
       <div className="header-container">
         <img
           src="/icons/black-mentor.svg"
@@ -105,25 +128,17 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
         {loading && <div style={{ font: "Helvetica Neue" }}>Thinking...</div>}
       </div>
 
-      <div className="question-input">
-        <img
-          src="/icons/search.svg"
-          style={{
-            marginTop: "5px",
-            width: "20px",
-            height: "20px",
-            marginRight: "8px",
-          }}
-        />
-        <input
-          className="question-input-in"
-          type="text"
-          placeholder="Ask a question..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={handleKeyPress}
-        />
-      </div>
+      <TextInput 
+        className="question-input"
+        leftSection={<IconSearch/>}
+        type="text"
+        size="lg"
+        placeholder="Ask a question..."
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={handleKeyPress}
+        radius="xl"
+      />
 
       <div className="example-header">Example Questions</div>
 
