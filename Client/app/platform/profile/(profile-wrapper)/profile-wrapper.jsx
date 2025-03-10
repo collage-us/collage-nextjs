@@ -46,7 +46,7 @@ export default function ProfileWrapper({ loggedIn, email }) {
 
         {/* Schedule */}
         <Grid.Col span={12}>
-          {schedulePage ? 
+          {schedulePage ?
             <div>
               <h1>Schedule Builder</h1>
               <div className='schedule'>
@@ -55,7 +55,6 @@ export default function ProfileWrapper({ loggedIn, email }) {
             </div>
             :
             <div>
-              <h1>AI Alumni Mentor (Temporary)</h1>
               <MentorWrapper loggedIn={loggedIn} email={email}/>
             </div>
           }
