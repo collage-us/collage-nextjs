@@ -2,7 +2,7 @@ import collage_server as collage
 from flask import jsonify, request
 import flask
 import mysql.connector
-from collage_server.server.agent import collage_ai_agent, form_prompt_2, form_ai_summary_prompt
+from collage_server.server.agent import *
 from flask_jwt_extended import jwt_required, get_jwt
 from firebase_admin import storage
 from collage_server.server.pdf_parser import extract_text_from_pdf
@@ -83,6 +83,7 @@ def ai_course_finder():
 
     connection = collage.model.get_db()
     resume = ""
+    personalization_enabled = True
     resume_path = f"users/{uid}/resume.pdf"
     bucket = storage.bucket("collage-849c3.appspot.com")
     blob = bucket.blob(resume_path)
@@ -95,14 +96,51 @@ def ai_course_finder():
         resume = extract_text_from_pdf(temp_path)
 
     cursor = connection.cursor(dictionary=True)
-    user_id_query = """
+    cursor.execute("""
         SELECT user_id
         FROM users
         WHERE email = %s
-    """
-    cursor.execute(user_id_query, (user_email,))
-    user_id = cursor.fetchone()['user_id']
+    """, (user_email,))
+    user_data = cursor.fetchone()
+    user_id = user_data['user_id']
 
+    user_id_query = """
+        SELECT *
+        FROM user_subscriptions
+        WHERE user_id = %s
+    """
+    cursor.execute(user_id_query, (user_id,))
+    user_record = cursor.fetchone()
+    if user_record is not None:
+        plan_type = user_record['plan_type']
+        status = user_record['status']
+        subscribed = False
+        if plan_type == "premium" and status == "active":
+            subscribed = True
+    else:
+        subscribed = False
+
+    # Check free question usage for non-subscribed users
+    if not subscribed:
+        usage_query = """
+            SELECT COUNT(*) AS usage_count
+            FROM user_ai_usage
+            WHERE user_id = %s
+        """
+        cursor.execute(usage_query, (user_id,))
+        usage = cursor.fetchone()
+        if usage['usage_count'] >= 3:
+            personalization_enabled = False
+        else:
+            # Record new usage
+            insert_usage = """
+                INSERT INTO user_ai_usage (user_id)
+                VALUES (%s)
+            """
+            cursor.execute(insert_usage, (user_id,))
+            connection.commit()
+
+    # Construct appropriate prompt
     with connection.cursor(dictionary=True) as cursor:
         query = """
             SELECT *
@@ -112,18 +150,82 @@ def ai_course_finder():
         cursor.execute(query, (user_id,))
         student_info = cursor.fetchone()
 
-    student_info_prompt = str(student_info)
+    student_info_prompt = str(student_info) if personalization_enabled else ""
 
-    # Construct prompt with conversational history
-    history_text = "\n".join(
-        [f"{msg['role']}: {msg['content']}" for msg in history])
-    system_prompt = form_prompt_2(
-        student_info_prompt, course_name, course_description, credits, department, tags, active_tab, resume
-    )
+    # Construct prompt based on personalization status
+    if personalization_enabled:
+        system_prompt = form_prompt_2(
+            student_info_prompt, course_name, course_description,
+            credits, department, tags, active_tab, resume
+        )
+    else:
+        system_prompt = form_prompt_normal(
+            course_name, course_description, credits,
+            department, tags, active_tab
+        )
+
+    # Add conversation history
+    history_text = "\n".join([f"{msg['role']}: {msg['content']}" for msg in history])
     system_prompt += f"Previous conversation history:\n{history_text}\n"
 
     response = collage_ai_agent(system_prompt, user_input)
     return jsonify({'response': response})
+
+
+@collage.app.route('/api/ai-usage', methods=['GET'])
+@firebase_jwt_required
+def get_ai_usage():
+    user_info = request.user
+    user_email = user_info['email']
+
+    connection = collage.model.get_db()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        # Get user subscription status
+        cursor.execute("""
+            SELECT user_id
+            FROM users
+            WHERE email = %s
+        """, (user_email,))
+        user_data = cursor.fetchone()
+        user_id = user_data['user_id']
+
+        user_id_query = """
+            SELECT *
+            FROM user_subscriptions
+            WHERE user_id = %s
+        """
+        cursor.execute(user_id_query, (user_id,))
+        user_record = cursor.fetchone()
+        plan_type = user_record['plan_type']
+        status = user_record['status']
+        subscribed = False
+        if plan_type == "premium" and status == "active":
+            subscribed = True
+
+        # Return immediately for subscribed users
+        if subscribed:
+            # print("User is subscribed")
+            return jsonify({'subscribed': True})
+
+        # Get usage count for non-subscribed users
+        cursor.execute("""
+            SELECT COUNT(*) AS used_count
+            FROM user_ai_usage
+            WHERE user_id = %s
+        """, (user_id,))
+        usage_data = cursor.fetchone()
+
+        # print("User is not subscribed")
+        return jsonify({
+            'subscribed': False,
+            'used': usage_data['used_count'],
+            'remaining': 3 - usage_data['used_count']
+        })
+
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
 
 
 @collage.app.route('/api/ai-summary', methods=['POST'])
