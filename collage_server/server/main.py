@@ -195,6 +195,13 @@ def signup():
         ))
         connection.commit()
 
+        #NEED TO TEST THIS
+        subscription_query = """
+            INSERT INTO user_subscriptions (user_id)
+                VALUES (%s)
+        """
+        cursor.execute(subscription_query, (user_id))
+
         # update actions
         try:
             with connection.cursor(dictionary=True) as cursor:

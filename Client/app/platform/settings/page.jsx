@@ -23,7 +23,7 @@ export default function Page() {
         },
       })
       .then((response) => {
-        setPremiumUser(response.data.premium);
+        setPremiumUser(response.data.premium !== 'new' && response.data.premium !== 'none');
         console.log(response.data.premium)
       })
       .catch((err) => console.error(err));

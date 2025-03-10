@@ -47,7 +47,7 @@ const Sidebar = () => {
   //   enrollment_date: "",
   // });
   const [registration, setRegistration] = useState('');
-  const [premiumUser, setPremiumUser] = useState(false);
+  const [premiumUser, setPremiumUser] = useState('new');
   const stripePromise = loadStripe("pk_live_51QorMMIjFnljyL7qKEQX7JGFaKuX51OFHyJ62NXWQug9s3P7rJNArnHW3rmLjYUTwfR9YnR8mFpe2Q0X4Zzpv8cC00DJQnRWqV");
 
   const {
@@ -199,11 +199,26 @@ const Sidebar = () => {
         </div>
       </div>
 
-      {!premiumUser ? 
-        <button className="stripe-purchase-button" onClick={handleGetPremium}>
-          Get Premium
-        </button> : 
-        <p className="premium-user-text">Premium User</p>}
+      {premiumUser === 'active' ? 
+        <p className="premium-user-text">Premium User</p>
+        :
+        <div>
+          {premiumUser === 'canceled' ? 
+            <Link 
+              href="https://billing.stripe.com/p/login/eVag2T4Cs4dC03SbII"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="stripe-purchase-button"
+            >
+              Renew Subscription
+            </Link>
+            :
+            <button className="stripe-purchase-button" onClick={handleGetPremium}>
+              Get Premium
+            </button>
+          }
+        </div>
+        }
     </div>
   );
 };

@@ -43,15 +43,14 @@ def check_premium_user():
         with connection.cursor(dictionary=True) as cursor:
             query = """
                 SELECT * FROM user_subscriptions
-                WHERE user_id = %s AND plan_type = 'premium' AND status = 'active'
+                WHERE user_id = %s AND plan_type = 'premium'
             """
             cursor.execute(query, (user_id,))
             premium_user = cursor.fetchone()
-
             if premium_user is None:
-                return jsonify({"premium": False}), 200
+                return jsonify({"premium": 'none'}), 200
             else:
-                return jsonify({"premium": True}), 200
+                return jsonify({"premium": premium_user['status']}), 200
 
     except Exception as e:
         return jsonify({'error': str(e)}), 500
@@ -60,7 +59,6 @@ def check_premium_user():
 #TO DO: REGISTER ENDPOINT (https://docs.stripe.com/webhooks)
 @collage.app.route('/webhook', methods=['POST'])
 def webhook():
-    print("hitting webhook")
     payload = request.data
     sig_header = request.headers.get('Stripe-Signature')
 
@@ -97,8 +95,33 @@ def webhook():
     
     elif event and event['type'] in ['customer.subscription.deleted', 'customer.subscription.updated']:
         subscription = event['data']['object']
+        cancelled = subscription.get('cancel_at_period_end')
         status = subscription.get('status')
-        if status in ['canceled', 'expired']:
+        print("cancelled: ", cancelled)
+
+        if cancelled:
+            customer_id = subscription.get('customer')
+            customer = stripe.Customer.retrieve(customer_id)
+            customer_email = customer.get('email')
+            
+            connection = collage.model.get_db()
+            with connection.cursor(dictionary=True) as cursor:
+                query = "SELECT user_id FROM users WHERE email = %s"
+                cursor.execute(query, (customer_email,))
+                result = cursor.fetchone()
+
+                if result:
+                    user_id = result['user_id']
+                    query = """
+                        UPDATE user_subscriptions
+                        SET status = 'canceled',
+                            last_updated = NOW()
+                        WHERE user_id = %s
+                    """
+                    cursor.execute(query, (user_id,))
+                connection.commit()
+
+        if status == 'expired':
             customer_id = subscription.get('customer')
             customer = stripe.Customer.retrieve(customer_id)
             customer_email = customer.get('email')
@@ -115,11 +138,11 @@ def webhook():
                     user_id = result['user_id']
                     query = """
                         UPDATE user_subscriptions
-                        SET status = %s,
+                        SET status = 'expired',
                             last_updated = NOW()
                         WHERE user_id = %s
                     """
-                    cursor.execute(query, (status, user_id))
+                    cursor.execute(query, (user_id,))
                 connection.commit()
 
     return jsonify(success=True)
