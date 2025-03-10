@@ -1,8 +1,9 @@
 .suggested-connection-user-profile {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     background-color: #f7f7f7;
-    border-radius: 31px;
+    border-radius: 29px;
     padding: 15px;
     text-align: left;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -24,7 +25,7 @@
     margin-bottom: 5px;
     margin-top: 8px;
     height: 17px;
-    max-width: 80%;
+    max-width: 95%;
 }
 
 .name-major h3 {
@@ -75,7 +76,8 @@
 }
 
 .profile-details {
-    /* flex: 1; */
+    flex: 1;
+    min-width: 0;
     font-family: 'Helvetica Neue', 'Arial', sans-serif;
     font-size: 14px;
     display: flex;
@@ -112,6 +114,7 @@
     color: red;
     cursor: pointer;
     transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
 .view-profile-button:hover {

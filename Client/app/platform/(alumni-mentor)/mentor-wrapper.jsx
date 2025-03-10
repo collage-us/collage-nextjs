@@ -88,7 +88,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
         to success.
       </div>
 
-      <div className="chat-box">
+      <div className="alumni-mentor-chat-box">
         {conversationHistory.map((msg, index) => (
           <div
             key={index}

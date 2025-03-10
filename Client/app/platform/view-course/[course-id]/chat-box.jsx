@@ -22,8 +22,8 @@ const TabButton = styled.button`
   font-family: "Helvetica Neue";
   padding: 10px;
   font-size: 14px;
-  background-color: ${({ active }) => (active ? "#A0C1FF" : "#f0f0f0")};
-  color: ${({ active }) => (active ? "#333" : "#242424")};
+  background-color: ${({ $active }) => ($active ? "#A0C1FF" : "#f0f0f0")};
+  color: ${({ $active }) => ($active ? "#333" : "#242424")};
   border: none;
   border-radius: 10px;
   cursor: pointer;
@@ -210,19 +210,19 @@ const ChatBox = ({ courseId }) => {
         </SubHeader>
         <div style={{ marginTop: "10px" }}>
           <TabButton
-            active={activeTab === "Academic"}
+            $active={activeTab === "Academic"}
             onClick={() => handleTabChange("Academic")}
           >
             Academic
           </TabButton>
           <TabButton
-            active={activeTab === "Content"}
+            $active={activeTab === "Content"}
             onClick={() => handleTabChange("Content")}
           >
             Content
           </TabButton>
           <TabButton
-            active={activeTab === "Professional"}
+            $active={activeTab === "Professional"}
             onClick={() => handleTabChange("Professional")}
           >
             Professional
