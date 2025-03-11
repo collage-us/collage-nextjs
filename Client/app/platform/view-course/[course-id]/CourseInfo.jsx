@@ -8,7 +8,7 @@ const CourseInfo = ({ courseData }) => {
     <div className="newLine">
       {[
         ["Credits", courseData.credit_hours, "credits"],
-        ["Subject", courseData.class_topic, "subject"],
+        ["Subject", courseData.class_topic || "None", "subject"],
         ["Department", courseData.department, "department"],
         ["Status", courseData.open_status, "status"],
       ].map(([label, value, className]) => (
