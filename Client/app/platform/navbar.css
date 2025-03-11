@@ -172,6 +172,15 @@ a:link, a:visited {
   background-color: #C0FFC6;
 }
 
+.nav-link.active.mentor{
+  border-color: #333;
+  background: linear-gradient(
+    90deg,
+    rgba(141, 173, 255, 0.7) 0%,
+    rgba(255, 124, 124, 0.7) 100%
+  );  
+}
+
 .nav-link.active.profile{
   border-color: #675D4D;
   background-color: #FFE6C1;

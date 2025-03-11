@@ -5,7 +5,7 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import styled from "styled-components";
 import PremiumPopup from "../(premium-popup)/premium-popup";
-import { Text, TextInput } from "@mantine/core";
+import { Text, TextInput, Image } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
 import "./mentor.css";
 import { useAuth } from "@/components/auth-provider";
@@ -108,71 +108,91 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   };
 
   return (
-    <div className="chat-section">
-      {/* {!premiumUser &&
-        <PremiumPopup />
-      } */}
-      <div className="header-container">
-        <img
-          src="/icons/black-mentor.svg"
-          style={{ width: "30px", height: "30px", marginRight: "5px" }}
+    <div>
+      <div className="premium-warning-banner">
+        <h1>Here’s a sneak peek into a premium feature!</h1>
+        <p>Limited time free Collage Premium feature, try it while you can!</p>
+        <br />
+        <div className="premium-popup-subtext">
+          <Image src="/icons/handshake.svg" className='premium-popup-icons' />
+          <p className="premium-popup-iconText premium-popup-icon1" style={{marginRight: "25px"}}>Access 1000s of Alumni Insights</p>
+
+          <Image src="/icons/activity-schedule-icon.svg" className='premium-popup-icons' />
+          <p className="premium-popup-iconText premium-popup-icon2" style={{marginRight: "25px"}}>Advanced Class Filtering</p>
+
+          <Image src="/icons/ai-icon.svg" className='premium-popup-icons' />
+          <p className="premium-popup-iconText premium-popup-icon3">AI Course Advising</p>
+        </div>
+
+      </div>
+      <div className="chat-section">
+        {/* {!premiumUser &&
+          <PremiumPopup />
+        } */}
+        <div className="header-container">
+          <img
+            src="/icons/black-mentor.svg"
+            style={{ width: "30px", height: "30px", marginRight: "5px" }}
+          />
+          AI Alumni Mentor
+        </div>
+
+        <div className="subheader-container">
+          Understand Alumni's secrets to success with our AI Alumni Portal! We've
+          trained our AI on the career journeys of hundreds of alumni across
+          diverse industries. Discover the strategies they used to succeed in
+          their education and career, and use those insights to pave your own path
+          to success.
+        </div>
+
+        <div className="alumni-mentor-chat-box-outer">
+          <div className="alumni-mentor-chat-box-inner">
+            {conversationHistory.map((msg, index) => (
+              <div
+                key={index}
+                style={{
+                  margin: "10px 0",
+                  textAlign: msg.role === "user" ? "right" : "left",
+                  font: "Helvetica Neue",
+                }}
+              >
+                <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong>{" "}
+                <div className="ai-response-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.content) }} />
+              </div>
+            ))}
+            {loading && <div style={{ font: "Helvetica Neue" }}>🔍 Searching the Web and Database ...</div>}
+          </div>
+        </div>
+
+        <TextInput
+          className="question-input"
+          leftSection={<IconSearch/>}
+          type="text"
+          size="lg"
+          placeholder="Ask a question..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={handleKeyPress}
+          radius="xl"
         />
-        AI Alumni Mentor
-      </div>
 
-      <div className="subheader-container">
-        Understand Alumni's secrets to success with our AI Alumni Portal! We've
-        trained our AI on the career journeys of hundreds of alumni across
-        diverse industries. Discover the strategies they used to succeed in
-        their education and career, and use those insights to pave your own path
-        to success.
-      </div>
+        <div className="example-header">Example Questions</div>
 
-      <div className="alumni-mentor-chat-box">
-        {conversationHistory.map((msg, index) => (
-          <div
-            key={index}
-            style={{
-              margin: "10px 0",
-              textAlign: msg.role === "user" ? "right" : "left",
-              font: "Helvetica Neue",
-            }}
-          >
-            <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong>{" "}
-            <div class="ai-response-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.content) }} />
-          </div>
-        ))}
-        {loading && <div style={{ font: "Helvetica Neue" }}>🔍 Searching the Web and Database ...</div>}
-      </div>
-
-      <TextInput
-        className="question-input"
-        leftSection={<IconSearch/>}
-        type="text"
-        size="lg"
-        placeholder="Ask a question..."
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        onKeyDown={handleKeyPress}
-        radius="xl"
-      />
-
-      <div className="example-header">Example Questions</div>
-
-      <div className="placeholder-container">
-        {placeholderQuestions.map((question, index) => (
-          <div
-            className="placeholder-box"
-            key={index}
-            onClick={() => handlePlaceholderClick(question)}
-          >
-            <img
-              src={image_paths[index]}
-              style={{ height: "60px", marginRight: "5px" }}
-            />
-            <div className="prompt">{question}</div>
-          </div>
-        ))}
+        <div className="placeholder-container">
+          {placeholderQuestions.map((question, index) => (
+            <div
+              className="placeholder-box"
+              key={index}
+              onClick={() => handlePlaceholderClick(question)}
+            >
+              <img
+                src={image_paths[index]}
+                style={{ height: "60px", marginRight: "5px" }}
+              />
+              <div className="prompt">{question}</div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
