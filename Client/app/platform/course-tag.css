@@ -1,3 +1,177 @@
+/* CATALOG BUTTONS */
+.filters {
+    display: flex;
+    visibility: visible;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.filters button {
+    background-color: var(--primitives-colors-gray-1);
+    border: 1px solid var(--primitives-colors-gray-2);
+    color: var(--primitives-colors-gray-2);
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filters button.selected {
+    background-color: var(--primitives-colors-blue-utility);
+    color: var(--primitives-colors-white);
+    border: 1px solid color-mix(in srgb, var(--primitives-colors-gray-2) 50%, transparent);
+}
+
+
+/* CATALOG BUTTONS PREMIUM BUTTONS */
+
+.premium-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.premium-button {
+    background: linear-gradient(to left, var(--primitives-colors-light-coral), var(--primitives-colors-frosty-blue));
+    border: 1px solid color-mix(in srgb, var(--primitives-colors-gray-2) 50%, transparent);
+    color: var(--primitives-colors-black);
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.premium-button.selected {
+    background: linear-gradient(to left, var(--primitives-colors-coral), var(--primitives-colors-blue-utility));
+    color: var(--primitives-colors-white);
+}
+
+
+/* FILTERDROP DOWN BUTTONS */
+.filter-button {
+    background-color: var(--primitives-colors-gray-1);
+    border: 1px solid var(--primitives-colors-gray-2);
+    color: var(--primitives-colors-gray-2);
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 350;
+    cursor: pointer;
+}
+
+.filter-button:hover {
+    background-color: var(--primitives-colors-gray-1);
+    border: 1px solid var(--primitives-colors-gray-2);
+    color: var(--primitives-colors-gray-2);
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 350;
+    cursor: pointer;
+}
+
+.filter-button.selected {
+    background-color: var(--primitives-colors-blue-utility);
+    color: var(--primitives-colors-white);
+    border: 1px solid color-mix(in srgb, var(--primitives-colors-gray-2) 50%, transparent);
+}
+
+.filter-dropdown {
+    border-radius: 20px;
+    background-color: var(--primitives-colors-gray-1);
+    font-weight: 350;
+    border: 1px solid var(--primitives-colors-gray-2);
+    padding: 0;
+}
+
+.filter-stack {
+    gap: 0;
+} 
+
+.filter-item {
+    background-color: var(--primitives-colors-gray-1);
+    font-weight: 350;
+    border: 1px solid var(--primitives-colors-gray-1);
+    color: var(--primitives-colors-gray-2);    
+}
+
+.filter-item:first-child {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.filter-item:last-child {
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+
+.filter-item:hover {
+    background-color: color-mix(in srgb, var(--primitives-colors-gray-2) 50%, transparent);
+    color: var(--primitives-colors-white)
+}
+
+
+/* SORT BUTTON*/
+.sort-button {
+    background-color: var(--primitives-colors-gray-1);
+    border: 1px solid var(--primitives-colors-gray-2);
+    color: var(--primitives-colors-gray-2);
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 350;
+    cursor: pointer;
+}
+
+.sort-button:hover {
+    background-color: var(--primitives-colors-gray-1);
+    border: 1px solid var(--primitives-colors-gray-2);
+    color: var(--primitives-colors-gray-2);
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 350;
+    cursor: pointer;
+}
+
+.sort-button.selected {
+    background-color: var(--primitives-colors-blue-utility);
+    color: var(--primitives-colors-white);
+    border: 1px solid color-mix(in srgb, var(--primitives-colors-gray-2) 50%, transparent);
+}
+
+.sort-dropdown {
+    border-radius: 20px;
+    background-color: var(--primitives-colors-gray-1);
+    font-weight: 350;
+    border: 1px solid var(--primitives-colors-gray-2);
+    padding: 0;
+}
+
+.sort-stack {
+    gap: 0;
+}
+
+.sort-item {
+    background-color: var(--primitives-colors-gray-1);
+    font-weight: 350;
+    border: 1px solid var(--primitives-colors-gray-1);
+    color: var(--primitives-colors-gray-2);
+}
+
+.sort-item:first-child {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.sort-item:last-child {
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+
+.sort-item:hover {
+    background-color: color-mix(in srgb, var(--primitives-colors-gray-2) 50%, transparent);
+    color: var(--primitives-colors-white)
+}
+
 /* Container that holds all tags in one line (wrapping if needed). */
 .course-tags-container {
     display: flex;
