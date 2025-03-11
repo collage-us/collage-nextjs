@@ -6,7 +6,7 @@ const Footer = () => {
   return (
     <footer className='footer'>
       <div className='footer-container'>
-        <img src='images/box-logo.png' alt='Collage logo' className='footer-logo' />
+        <img src='/images/box-logo-white.png' alt='Collage logo' className='footer-logo' />
         <span>© 2025 Collage, Inc.</span>
         <Link
           href='/legal/terms-conditions'
