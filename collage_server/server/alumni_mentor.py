@@ -98,7 +98,7 @@ def ai_alum_mentor():
     system_query_prompt = (
         f"You are an AI agent that can search via Google. "
         f"You are tasked with coming up with a query to Google search based a UMich student's questions.\n"
-        f"Only output the query itself. Example, 'apple software engineering linkedin umich'\n"
+        f"Only output the query itself. Example, 'apple company linkedin umich' or 'umich eecs 281 reddit coursicle workload'\n"
         f"Do not restrict the query to one domain. e.g. Do not use site:xxx.com\n"
         f"Avoid using the word alumni in the query\n"
     )
