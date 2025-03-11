@@ -191,7 +191,7 @@ const FileUpload = ({classes, setClasses}) => {
           .then((response) => {
             setClasses(response.data);
             // setUpload(true)
-            console.log("Uploaded and received events:", response.data);
+            // console.log("Uploaded and received events:", response.data);
           })
           .catch((error) => {
             console.error("Error uploading .ics file:", error);

@@ -45,7 +45,7 @@ const SavedCourses = ({ loggedIn, email }) => {
       )
       .then((response) => {
         setCourses(response.data.courses);
-        console.log(courses);
+        // console.log(courses);
       })
       .catch((err) => {
         console.error(err);

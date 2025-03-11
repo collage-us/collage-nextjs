@@ -31,7 +31,7 @@ export default function Notifications() {
         }
       })
       .then((response) => {
-        console.log(response.data);
+        // console.log(response.data);
         setPreferences(response.data);
       })
       .catch((error) => {
@@ -60,7 +60,7 @@ export default function Notifications() {
           },
         }
       );
-      console.log("Preferences updated successfully:", response.data);
+      // console.log("Preferences updated successfully:", response.data);
       //add a popup to confirm completion
     } catch (error) {
       console.error("Error updating preferences:", error);

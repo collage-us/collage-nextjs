@@ -88,7 +88,7 @@ export default function Profile() {
         }
       );
 
-      console.log("Profile updated successfully:", response.data);
+      // console.log("Profile updated successfully:", response.data);
       setProfile(editedProfile); // Update local profile state after successful save
     } catch (error) {
       console.error("Error updating profile:", error);

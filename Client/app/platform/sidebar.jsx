@@ -75,7 +75,7 @@ const Sidebar = () => {
       })
       .then((response) => {
         setPremiumUser(response.data.premium);
-        console.log(response.data.premium)
+        // console.log(response.data.premium)
       })
       .catch((err) => console.error(err));
   }, []);

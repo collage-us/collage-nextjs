@@ -50,7 +50,7 @@ const Calendar = ({ events, setEvents, editMode, save, cancel }) => {
   }
 
   const deleteClass = (course_code, course_type) => {
-    console.log(course_code, course_type);
+    // console.log(course_code, course_type);
     setEvents((prevEvents) =>
       prevEvents.map((classInfo) =>
         (classInfo.course_code === course_code
@@ -79,7 +79,9 @@ const Calendar = ({ events, setEvents, editMode, save, cancel }) => {
                 "Authorization": `Bearer ${user.accessToken}`,
               },
             })
-            .then((response) => console.log(response.data))
+            .then((response) => {
+              // console.log(response.data)
+            })
             .catch((err) => console.error(err));
         }
       });

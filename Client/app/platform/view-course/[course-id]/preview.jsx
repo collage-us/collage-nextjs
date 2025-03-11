@@ -176,7 +176,7 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
         setCourseData(response.data);
         fetchAISummary(response.data);
       } catch (error) {
-        console.log("Initial data failed");
+        // console.log("Initial data failed");
       }
     };
     setInitialData();
