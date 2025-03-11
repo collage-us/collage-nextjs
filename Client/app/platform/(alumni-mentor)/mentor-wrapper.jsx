@@ -32,7 +32,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "What clubs should I join as a Pre-Law Transfer Student?",
     "Who is Max Feldman, CEO of Collage?",
     "Who is the instructor of EECS 281?",
-    "Is there any alumni at game industry who is not even computer science major?",
+    "Are there any alumni in the game industry who were not Computer Science majors?",
   ];
 
   const image_paths = [
