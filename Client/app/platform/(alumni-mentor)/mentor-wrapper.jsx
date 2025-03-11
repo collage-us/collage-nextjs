@@ -9,6 +9,14 @@ import { Text, TextInput } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
 import "./mentor.css";
 import { useAuth } from "@/components/auth-provider";
+import { marked } from "marked";
+import DOMPurify from "dompurify";
+
+
+const renderMarkdown = (markdownText) => {
+  const rawHtml = marked(markdownText); // Convert Markdown to HTML
+  return DOMPurify.sanitize(rawHtml); // Sanitize the HTML output
+};
 
 const ScheduleWrapper = ({ loggedIn, email }) => {
   const [query, setQuery] = useState("");
@@ -22,8 +30,8 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "What careers did alumni who loved EECS 281 go into?",
     "Show me alumni who work at McKinsey as a Business Analyst.",
     "What clubs should I join as a Pre-Law Transfer Student?",
-    "What classes did alumni take who went to UMich Med School?",
-    "How have alumni prepared for a Case Study Internship Interview?",
+    "What classes did alumni take who went to UMich Law School?",
+    "How have alumni prepared for a Software Engineering Internship Interview?",
     "What was the most common major and minor for alumni who work at Google?",
   ];
 
@@ -35,6 +43,15 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "/icons/alum_1.svg",
     "/icons/alum_4.svg",
   ];
+
+  useEffect(() => {
+    // Select all links inside AI response text and add target="_blank"
+    const links = document.querySelectorAll(".ai-response-text a");
+    links.forEach((link) => {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    });
+  }, [conversationHistory]);
 
   useEffect(() => {
     axios
@@ -92,7 +109,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
 
   return (
     <div className="chat-section">
-      {/* {!premiumUser && 
+      {/* {!premiumUser &&
         <PremiumPopup />
       } */}
       <div className="header-container">
@@ -122,13 +139,13 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
             }}
           >
             <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong>{" "}
-            {msg.content}
+            <div class="ai-response-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.content) }} />
           </div>
         ))}
-        {loading && <div style={{ font: "Helvetica Neue" }}>Thinking...</div>}
+        {loading && <div style={{ font: "Helvetica Neue" }}>🔍 Searching the Web and Database ...</div>}
       </div>
 
-      <TextInput 
+      <TextInput
         className="question-input"
         leftSection={<IconSearch/>}
         type="text"
