@@ -1,6 +1,6 @@
 import { Menu, Button, Checkbox, Stack } from "@mantine/core";
 import React from "react";
-import "./catalog.css"
+import "./filter-dropdown.css"
 
 const FilterDropdown = ({ title, options, selectedFilters, setSelectedFilters }) => {
     const handleFilterChange = (option) => {
