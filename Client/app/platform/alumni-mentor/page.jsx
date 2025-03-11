@@ -145,11 +145,11 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
           </p>
         </div>
       </div>
-      <div className="chat-section">
+      <div className="mentor-chat-section">
         {/* {!premiumUser &&
           <PremiumPopup />
         } */}
-        <div className="header-container">
+        <div className="mentor-header-container">
           <img
             src="/icons/black-mentor.svg"
             style={{ width: "30px", height: "30px", marginRight: "5px" }}
@@ -157,7 +157,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
           AI Alumni Mentor
         </div>
 
-        <div className="subheader-container">
+        <div className="mentor-subheader-container">
           Understand the secrets to success in college and beyond with our AI
           Mentor! We've trained our AI on the career journeys of thousands of
           alumni and students across diverse industries. Discover the strategies
