@@ -114,7 +114,7 @@ export default function Navbar() {
     if (e.key === 'Enter') {
       // Optionally do something here—SWR will already re-fetch whenever
       // `search` changes, so you might not need an explicit call.
-      console.log('Enter pressed, searching...');
+      // console.log('Enter pressed, searching...');
     }
   }
 

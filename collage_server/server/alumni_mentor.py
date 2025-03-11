@@ -14,6 +14,7 @@ def form_prompt(student_info_prompt, resume):
     return (
         f"You are a Collage Alumni Mentor with the following student information:\n"
         f"Please introduce yourself as the Collage Alumni Mentor (Collage, not College) at the first response\n"
+        f"The student's information:\n"
         f"{student_info_prompt}\n"
         f"The student's resume:\n"
         f"{resume}\n"

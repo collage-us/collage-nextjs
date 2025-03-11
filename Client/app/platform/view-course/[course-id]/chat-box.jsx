@@ -130,7 +130,7 @@ const ChatBox = ({ courseId }) => {
         used: response.data.used || 0,
         remaining: response.data.remaining || 3,
       });
-      console.log("AI usage data:", response.data);
+      // console.log("AI usage data:", response.data);
     } catch (error) {
       console.error("Error fetching AI usage:", error);
     }

@@ -29,7 +29,7 @@ const SuggestedConnections = ({ courseId, setCurrPage, setProfileUser }) => {
         withCredentials: true,
       })
       .then((response) => {
-        console.log("Profile view logged successfully:", response.data);
+        // console.log("Profile view logged successfully:", response.data);
       })
       .catch((err) => console.error("Error logging profile view:", err));
   };

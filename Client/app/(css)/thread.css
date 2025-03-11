@@ -42,7 +42,7 @@
 
 .thread-textarea textarea:focus {
   min-height: 7.5rem; /* expand on focus */
-  border-color: #999;
+  outline-color: #999;
 }
 
 .thread-textarea button {

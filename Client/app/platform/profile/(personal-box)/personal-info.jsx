@@ -74,11 +74,11 @@ const Personal = ({ loggedIn, email }) => {
   };
 
   const handleSubmit = () => {
-    console.log("Replace with API call");
+    // console.log("Replace with API call");
   };
 
   const handleImageUpload = (files) => {
-    console.log("Replace with image upload API");
+    // console.log("Replace with image upload API");
     setOpened(false);
   };
 
@@ -95,7 +95,7 @@ const Personal = ({ loggedIn, email }) => {
           }
         }
       );
-      console.log(response)
+      // console.log(response)
       user.accessToken = "-1";
     } catch (error) {
       console.error("Eror on Sign out:", error);
