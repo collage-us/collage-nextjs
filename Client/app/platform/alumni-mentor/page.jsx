@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
@@ -11,7 +11,6 @@ import "./mentor.css";
 import { useAuth } from "@/components/auth-provider";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
-
 
 const renderMarkdown = (markdownText) => {
   const rawHtml = marked(markdownText); // Convert Markdown to HTML
@@ -55,14 +54,17 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
 
   useEffect(() => {
     axios
-      .get('/api/check-premium-user', {
+      .get("/api/check-premium-user", {
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.accessToken}`,
+          Authorization: `Bearer ${user.accessToken}`,
         },
       })
       .then((response) => {
-        setPremiumUser(response.data.premium === 'active' || response.data.premium === 'canceled');
+        setPremiumUser(
+          response.data.premium === "active" ||
+            response.data.premium === "canceled"
+        );
       })
       .catch((err) => console.error(err));
   }, []);
@@ -110,20 +112,38 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   return (
     <div>
       <div className="premium-warning-banner">
-        <h1 className="limited-premium-text-h1">Here’s a sneak peek into a premium feature!</h1>
-        <p className="limited-premium-text-p">Limited time free Collage Premium feature, try it while you can!</p>
+        <h1 className="limited-premium-text-h1">
+          Here’s a sneak peek into a premium feature!
+        </h1>
+        <p className="limited-premium-text-p">
+          Limited time free Collage Premium feature, try it while you can!
+        </p>
         <br />
         <div className="premium-popup-subtext">
-          <Image src="/icons/handshake.svg" className='premium-popup-icons' />
-          <p className="premium-popup-iconText premium-popup-icon1" style={{marginRight: "25px"}}>Access 1000s of Alumni Insights</p>
+          <Image src="/icons/handshake.svg" className="premium-popup-icons" />
+          <p
+            className="premium-popup-iconText premium-popup-icon1"
+            style={{ marginRight: "25px" }}
+          >
+            Access 1000s of Alumni Insights
+          </p>
 
-          <Image src="/icons/activity-schedule-icon.svg" className='premium-popup-icons' />
-          <p className="premium-popup-iconText premium-popup-icon2" style={{marginRight: "25px"}}>Advanced Class Filtering</p>
+          <Image
+            src="/icons/activity-schedule-icon.svg"
+            className="premium-popup-icons"
+          />
+          <p
+            className="premium-popup-iconText premium-popup-icon2"
+            style={{ marginRight: "25px" }}
+          >
+            Advanced Class Filtering
+          </p>
 
-          <Image src="/icons/ai-icon.svg" className='premium-popup-icons' />
-          <p className="premium-popup-iconText premium-popup-icon3">AI Course Advising</p>
+          <Image src="/icons/ai-icon.svg" className="premium-popup-icons" />
+          <p className="premium-popup-iconText premium-popup-icon3">
+            AI Course Advising
+          </p>
         </div>
-
       </div>
       <div className="chat-section">
         {/* {!premiumUser &&
@@ -138,11 +158,11 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
         </div>
 
         <div className="subheader-container">
-          Understand Alumni's secrets to success with our AI Alumni Portal! We've
-          trained our AI on the career journeys of hundreds of alumni across
-          diverse industries. Discover the strategies they used to succeed in
-          their education and career, and use those insights to pave your own path
-          to success.
+          Understand the secrets to success in college and beyond with our AI
+          Mentor! We've trained our AI on the career journeys of thousands of
+          alumni and students across diverse industries. Discover the strategies
+          they used to succeed in their education and career, and use those
+          insights to pave your own path to success.
         </div>
 
         <div className="alumni-mentor-chat-box-outer">
@@ -156,17 +176,28 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
                   font: "Helvetica Neue",
                 }}
               >
-                <strong>{msg.role === "user" ? "You:" : "Collage AI 🤖:"}</strong>{" "}
-                <div className="ai-response-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.content) }} />
+                <strong>
+                  {msg.role === "user" ? "You:" : "Collage AI 🤖:"}
+                </strong>{" "}
+                <div
+                  className="ai-response-text"
+                  dangerouslySetInnerHTML={{
+                    __html: renderMarkdown(msg.content),
+                  }}
+                />
               </div>
             ))}
-            {loading && <div style={{ font: "Helvetica Neue" }}>🔍 Searching the Web and Database ...</div>}
+            {loading && (
+              <div style={{ font: "Helvetica Neue" }}>
+                🔍 Searching the Web and Database ...
+              </div>
+            )}
           </div>
         </div>
 
         <TextInput
           className="question-input"
-          leftSection={<IconSearch/>}
+          leftSection={<IconSearch />}
           type="text"
           size="lg"
           placeholder="Ask a question..."
