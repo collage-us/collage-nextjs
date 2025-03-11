@@ -1,7 +1,7 @@
 import { Menu, Button, Checkbox, Stack } from "@mantine/core";
 import React from "react";
 import dropdown from ".../(static-assets)/dropdown.svg";
-import "../(css)/Catalog.css"
+import "./catalog.css"
 
 const FilterDropdown = ({ title, options, selectedFilters, setSelectedFilters }) => {
     const handleFilterChange = (option) => {
