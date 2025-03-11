@@ -10,7 +10,7 @@
     background-color: var(--primitives-colors-gray-1);
     border: 1px solid var(--primitives-colors-gray-2);
     color: var(--primitives-colors-gray-2);
-    padding: 8px 12px;
+    padding: 8px 12px 8px 0px;
     border-radius: 15px;
     font-size: 14px;
     cursor: pointer;
@@ -35,7 +35,7 @@
     background: linear-gradient(to left, var(--primitives-colors-light-coral), var(--primitives-colors-frosty-blue));
     border: 1px solid color-mix(in srgb, var(--primitives-colors-gray-2) 50%, transparent);
     color: var(--primitives-colors-black);
-    padding: 8px 12px;
+    padding: 8px 12px 8px 0px;
     border-radius: 15px;
     font-size: 14px;
     cursor: pointer;

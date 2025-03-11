@@ -391,11 +391,11 @@ export default function Navbar() {
       {pathname === '/platform' && <>
         {showPremiumPopup && <PremiumFeaturePopup onClose={() => setShowPremiumPopup(false)} />}
           <div className='right-col explore-header'>
-            <div>
+            <div style={{ marginLeft: "30px" }}>
               <Title order={1}>Explore Courses</Title>
               <p>Take a look at courses that have been popular with your peers!</p>
 
-              <div className="filters">
+              <div className="filters" style={{ marginLeft: "0px" }}>
                 <FilterDropdown
                   title="Credits"
                   options={["1", "2", "3", "4", "4+"]}  // TODO: Hardcoded values
