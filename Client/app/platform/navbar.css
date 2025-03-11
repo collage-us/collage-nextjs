@@ -83,6 +83,10 @@ a:link, a:visited {
   height: auto;
 }
 
+.explore-header {
+  margin-bottom: 10rem;
+}
+
 .profile {
   grid-column-start: 1;
   grid-column-end: 2;
