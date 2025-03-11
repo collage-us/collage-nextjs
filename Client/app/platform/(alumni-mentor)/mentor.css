@@ -30,7 +30,7 @@ body {
   background-color: #fff;
   border: 0.7px solid #747474;
   border-radius: 31px;
-  padding: 20px;
+  padding: 40px;
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
