@@ -110,8 +110,8 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   return (
     <div>
       <div className="premium-warning-banner">
-        <h1>Here’s a sneak peek into a premium feature!</h1>
-        <p>Limited time free Collage Premium feature, try it while you can!</p>
+        <h1 className="limited-premium-text-h1">Here’s a sneak peek into a premium feature!</h1>
+        <p className="limited-premium-text-p">Limited time free Collage Premium feature, try it while you can!</p>
         <br />
         <div className="premium-popup-subtext">
           <Image src="/icons/handshake.svg" className='premium-popup-icons' />
