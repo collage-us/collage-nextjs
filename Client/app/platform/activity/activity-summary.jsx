@@ -50,15 +50,15 @@ export default function ActivitySummary() {
       <div className="weekly-stats">
         <div className="weekly-stat">
           <img src="/icons/activity-saved-icon.svg" alt=""/>
-          <p>{activity.saved_users} people <b>saved</b> courses to their profile</p>
+          <p>{activity.saved_users} {activity.saved_users !== 1 ? 'people' : 'person'} <b>saved</b> courses to their profile</p>
         </div>
         <div className="weekly-stat">
         <img src="/icons/activity-schedule-icon.svg" alt=""/>
-          <p>{activity.schedule_upload_users} students <b>uploaded</b> their schedules</p>
+          <p>{activity.schedule_upload_users} student{activity.schedule_upload_users !== 1 && 's'} <b>uploaded</b> their schedules</p>
         </div>
         <div className="weekly-stat">
           <img src="/icons/activity-premium-purchase-icon.svg" alt=""/>
-          <p>{activity.premium_purchase_users} students started using <b>Premium</b></p>
+          <p>{activity.premium_purchase_users} student{activity.premium_purchase_users !== 1 && 's'} started using <b>Premium</b></p>
         </div>
       </div>
     </div>
