@@ -30,9 +30,9 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "What careers did alumni who loved EECS 281 go into?",
     "Show me alumni who work at McKinsey as a Business Analyst.",
     "What clubs should I join as a Pre-Law Transfer Student?",
-    "What classes did alumni take who went to UMich Law School?",
-    "How have alumni prepared for a Software Engineering Internship Interview?",
-    "What was the most common major and minor for alumni who work at Google?",
+    "Who is Max Feldman, CEO of Collage?",
+    "Who is the instructor of EECS 281?",
+    "Are there any alumni in the game industry who were not Computer Science majors?",
   ];
 
   const image_paths = [
