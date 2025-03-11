@@ -21,7 +21,7 @@ const LandingOne = () => {
         </div>
         <div className="footer-section">
           <img src="/icons/ai-icon.svg" alt=""/>
-          <p>AI course advice</p>
+          <p>AI academic and career advice</p>
         </div>
         <div className="footer-section">
           <img src="/icons/catalog-icon.svg" alt=""/>

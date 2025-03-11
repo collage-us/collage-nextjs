@@ -203,20 +203,32 @@ def search_with_filters():
                 rating_weight * (item['rating'] / 5) +
                 save_weight * save_score
             ) * 100)
+            
+            credit_hours_str = item['credit_hours']
 
-            if item['credit_hours'] == 1:
+            if '-' in credit_hours_str:
+                start_str, end_str = credit_hours_str.split('-')
+                start_val = int(float(start_str))
+                end_val = int(float(end_str))
+                item['credit_hours'] = f"{start_val}-{end_val}"
+                color_val = end_val
+            else:
+                color_val = int(float(credit_hours_str))
+                item['credit_hours'] = str(color_val)
+
+            if color_val == 1:
                 item['icon_color'] = '#F1D5A9'
                 item['header_color'] = '#FFF9EF'
                 item['credit_color'] = '#FFE6C1'
-            elif item['credit_hours'] == 2:
+            elif color_val == 2:
                 item['icon_color'] = '#7AAB85'
                 item['header_color'] = '#E7FFEC'
                 item['credit_color'] = '#B8FFC8'
-            elif item['credit_hours'] == 3:
+            elif color_val == 3:
                 item['icon_color'] = '#85A1EB'
                 item['header_color'] = '#EFF4FF'
                 item['credit_color'] = '#C2D7FE'
-            elif item['credit_hours'] >= 4:
+            elif color_val >= 4:
                 item['icon_color'] = '#C55F5F'
                 item['header_color'] = '#FFE8E8'
                 item['credit_color'] = '#F79696'

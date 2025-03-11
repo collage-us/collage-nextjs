@@ -59,7 +59,7 @@ function CourseTag({ id, data }) {
     <div className='course-tag' onClick={handleRedirect}>
       <div className='header' style={{ backgroundColor: data.header_color }}>
         <img
-          src={data.icon_url}
+          src={data.icon_url || "/icons/catalog-icon.svg"}
           alt='Course Icon'
           style={{ color: data.icon_color }}
           className='course-icon'

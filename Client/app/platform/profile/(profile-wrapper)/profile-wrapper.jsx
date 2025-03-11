@@ -6,7 +6,7 @@ import PersonalInfo from "../(personal-box)/personal-info";
 import ActivityGlimpse from "../../(activity-glimpse)/activity-glimpse";
 import SavedCourses from "../../(saved-courses)/saved-courses";
 import ScheduleWrapper from "../../(schedule)/schedule-wrapper";
-import MentorWrapper from "../../(alumni-mentor)/mentor-wrapper";
+import MentorWrapper from "../../alumni-mentor/page";
 import "./profile-wrapper.css";
 
 export default function ProfileWrapper({ loggedIn, email }) {
@@ -33,7 +33,7 @@ export default function ProfileWrapper({ loggedIn, email }) {
           <ActivityGlimpse />
         </Grid.Col>
 
-        {loggedIn &&
+        {/* {loggedIn &&
           <Grid.Col span={{ base: 12, md: 12 }} style={{padding: "0", margin: "0 8px", borderBottom: "1px solid black"}}>
             <button onClick={() => setSchedulePage(true)} className={`schedule-builder-button ${schedulePage && 'active schedule'}`}>
               Schedule Builder
@@ -42,7 +42,7 @@ export default function ProfileWrapper({ loggedIn, email }) {
               AI Alumni Portal
             </button>
           </Grid.Col>
-        }
+        } */}
 
         {/* Schedule */}
         <Grid.Col span={12}>

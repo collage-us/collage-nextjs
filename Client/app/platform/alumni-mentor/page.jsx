@@ -1,0 +1,232 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import Cookies from "js-cookie";
+import styled from "styled-components";
+import PremiumPopup from "../(premium-popup)/premium-popup";
+import { Text, TextInput, Image } from "@mantine/core";
+import { IconSearch } from "@tabler/icons-react";
+import "./mentor.css";
+import { useAuth } from "@/components/auth-provider";
+import { marked } from "marked";
+import DOMPurify from "dompurify";
+
+const renderMarkdown = (markdownText) => {
+  const rawHtml = marked(markdownText); // Convert Markdown to HTML
+  return DOMPurify.sanitize(rawHtml); // Sanitize the HTML output
+};
+
+const ScheduleWrapper = ({ loggedIn, email }) => {
+  const [query, setQuery] = useState("");
+  const [conversationHistory, setConversationHistory] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [premiumUser, setPremiumUser] = useState(false);
+
+  const { user } = useAuth();
+
+  const placeholderQuestions = [
+    "What careers did alumni who loved EECS 281 go into?",
+    "Show me alumni who work at McKinsey as a Business Analyst.",
+    "What clubs should I join as a Pre-Law Transfer Student?",
+    "Who is Max Feldman, CEO of Collage?",
+    "What is EECS 281 and who is the instructor?",
+    "Are there any alumni in the game industry who were not Computer Science majors?",
+  ];
+
+  const image_paths = [
+    "/icons/alum_1.svg",
+    "/icons/alum_2.svg",
+    "/icons/alum_3.svg",
+    "/icons/alum_4.svg",
+    "/icons/alum_1.svg",
+    "/icons/alum_4.svg",
+  ];
+
+  useEffect(() => {
+    // Select all links inside AI response text and add target="_blank"
+    const links = document.querySelectorAll(".ai-response-text a");
+    links.forEach((link) => {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    });
+  }, [conversationHistory]);
+
+  useEffect(() => {
+    axios
+      .get("/api/check-premium-user", {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => {
+        setPremiumUser(
+          response.data.premium === "active" ||
+            response.data.premium === "canceled"
+        );
+      })
+      .catch((err) => console.error(err));
+  }, []);
+
+  const handlePlaceholderClick = (question) => {
+    setQuery(question);
+  };
+
+  const handleCourseFinder = async () => {
+    if (!query.trim()) return;
+
+    setLoading(true);
+    const newMessage = { role: "user", content: query };
+    const updatedHistory = [...conversationHistory, newMessage];
+
+    try {
+      const payload = { query, history: updatedHistory };
+      setQuery("");
+
+      const res = await axios.post("/api/ai-alumni-mentor", payload, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${user.accessToken}`,
+        },
+      });
+      const aiMessage = {
+        role: "assistant",
+        content: res.data.response || "No AI response available",
+      };
+      setConversationHistory([...updatedHistory, aiMessage]);
+    } catch (error) {
+      console.error("Error fetching AI response:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleCourseFinder();
+    }
+  };
+
+  return (
+    <div>
+      <div className="premium-warning-banner">
+        <h1 className="limited-premium-text-h1">
+          Here’s a sneak peek into a premium feature!
+        </h1>
+        <p className="limited-premium-text-p">
+          Limited time free Collage Premium feature, try it while you can!
+        </p>
+        <br />
+        <div className="premium-popup-subtext">
+          <Image src="/icons/handshake.svg" className="premium-popup-icons" />
+          <p
+            className="premium-popup-iconText premium-popup-icon1"
+            style={{ marginRight: "25px" }}
+          >
+            Access 1000s of Alumni Insights
+          </p>
+
+          <Image
+            src="/icons/activity-schedule-icon.svg"
+            className="premium-popup-icons"
+          />
+          <p
+            className="premium-popup-iconText premium-popup-icon2"
+            style={{ marginRight: "25px" }}
+          >
+            Advanced Class Filtering
+          </p>
+
+          <Image src="/icons/ai-icon.svg" className="premium-popup-icons" />
+          <p className="premium-popup-iconText premium-popup-icon3">
+            AI Course Advising
+          </p>
+        </div>
+      </div>
+      <div className="mentor-chat-section">
+        {/* {!premiumUser &&
+          <PremiumPopup />
+        } */}
+        <div className="mentor-header-container">
+          <img
+            src="/icons/black-mentor.svg"
+            style={{ width: "30px", height: "30px", marginRight: "5px" }}
+          />
+          AI Mentor
+        </div>
+
+        <div className="mentor-subheader-container">
+          Understand the secrets to success in college and beyond with our AI
+          Mentor! We've built our AI on the career journeys of thousands of
+          alumni and students across diverse industries. Discover the strategies
+          they used to succeed in their education and career, and use those
+          insights to pave your own path to success.
+        </div>
+
+        <div className="alumni-mentor-chat-box-outer">
+          <div className="alumni-mentor-chat-box-inner">
+            {conversationHistory.map((msg, index) => (
+              <div
+                key={index}
+                style={{
+                  margin: "10px 0",
+                  textAlign: msg.role === "user" ? "right" : "left",
+                  font: "Helvetica Neue",
+                }}
+              >
+                <strong>
+                  {msg.role === "user" ? "You:" : "Collage AI 🤖:"}
+                </strong>{" "}
+                <div
+                  className="ai-response-text"
+                  dangerouslySetInnerHTML={{
+                    __html: renderMarkdown(msg.content),
+                  }}
+                />
+              </div>
+            ))}
+            {loading && (
+              <div style={{ font: "Helvetica Neue" }}>
+                🔍 Searching the Web and Database ...
+              </div>
+            )}
+          </div>
+        </div>
+
+        <TextInput
+          className="question-input"
+          leftSection={<IconSearch />}
+          type="text"
+          size="lg"
+          placeholder="Ask a question..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={handleKeyPress}
+          radius="xl"
+        />
+
+        <div className="example-header">Example Questions</div>
+
+        <div className="placeholder-container">
+          {placeholderQuestions.map((question, index) => (
+            <div
+              className="placeholder-box"
+              key={index}
+              onClick={() => handlePlaceholderClick(question)}
+            >
+              <img
+                src={image_paths[index]}
+                style={{ height: "60px", marginRight: "5px" }}
+              />
+              <div className="prompt">{question}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ScheduleWrapper;

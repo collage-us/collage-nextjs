@@ -19,6 +19,16 @@ def get_notifications_preferences():
         cursor.execute(get_notifications_query, (user_email,))
 
         preferences = cursor.fetchone()
+        if preferences is None:
+            preferences = dict()
+            preferences['user_email'] = user_email
+            preferences['email_notifs'] = 1
+            preferences['friend_requests'] = 1
+            preferences['feedback_notifs'] = 0
+            preferences['scheduling_reminders'] = 1
+            preferences['news_notifs'] = 0
+            preferences['app_updates'] = 0
+            preferences['support_notifs'] = 0
 
     return jsonify(preferences)
 
@@ -46,6 +56,14 @@ def update_notifications_preferences():
 
         try:
             cursor.execute(update_query, values)
+            if cursor.rowcount == 0:
+                insert_query = """
+                    INSERT INTO notifications (user_email)
+                    VALUES (%s)
+                """
+                cursor.execute(insert_query, (user_email,))
+                connection.commit()
+                cursor.execute(update_query, values)
             connection.commit()
             return jsonify({"message": "Preferences updated successfully"}), 200
         except Exception as e:

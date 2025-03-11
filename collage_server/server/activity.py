@@ -42,7 +42,8 @@ def get_activities():
                 JOIN actions a
                   ON a.user_id = c.followed_id
                 WHERE c.follower_id = %s
-                  AND c.relationship = 'following';
+                  AND c.relationship = 'following'
+                ORDER BY a.performed_at DESC;
             """
             cursor.execute(query, (user_id,))
             rows = cursor.fetchall()

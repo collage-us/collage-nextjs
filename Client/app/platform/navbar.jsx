@@ -176,7 +176,7 @@ export default function Navbar() {
             styles={{
               input: { backgroundColor: '#E4E4E4' },
               section: { color: 'black' },
-              root: { width: '100%' },
+              // root: { width: '100%' },
             }}
             onKeyDown={handleEnterKey}
             value={search}
@@ -295,7 +295,7 @@ export default function Navbar() {
                 styles={{
                   input: { backgroundColor: '#E4E4E4' },
                   section: { color: 'black' },
-                  root: { width: '60%', marginLeft: '30px' },
+                  root: { width: '40%', minWidth: '10vw', marginLeft: '30px' },
                 }}
                 onKeyDown={handleEnterKey}
                 value={search}
@@ -310,7 +310,7 @@ export default function Navbar() {
             gap='xs'
             justify='right'
             wrap="nowrap"
-            style={{ marginRight: '10px', width: '30%' }}
+            style={{ marginRight: '10px' }}
           >
             <Link
               href='/platform'
@@ -335,6 +335,12 @@ export default function Navbar() {
               Activity
             </Link>
             <Link
+              href='/platform/alumni-mentor'
+              className={`nav-link ${pathname.startsWith('/platform/alumni-mentor') ? 'active mentor' : ''}`}
+            >
+              Mentor
+            </Link>
+            <Link
               href='/platform/profile/my-profile'
               className={`nav-link ${
                 pathname.startsWith('/platform/profile/my-profile') ? 'active profile' : ''
@@ -342,13 +348,13 @@ export default function Navbar() {
             >
               Profile
             </Link>
-            <Link href='/platform/settings' style={{ display: 'flex', alignItems: 'center' }}>
+            {/* <Link href='/platform/settings' style={{ display: 'flex', alignItems: 'center' }}>
               <IconSettings
                 className={`${
                   pathname.startsWith('/platform/settings') ? 'active settings' : 'settings'
                 }`}
               />
-            </Link>
+            </Link> */}
           </Group>
         </Group>
       </div>
