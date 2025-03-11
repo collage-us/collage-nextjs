@@ -62,7 +62,7 @@ def update_courses():
         print("PT 1 DONE")
 
         for value in all_courses.values():
-            if value['course_title'] not in found:
+            if value['course_code'] not in found:
                 # insert query
                 insert_query = """
                         INSERT INTO courses (course_code, course_name, credit_hours, topic_description, 
@@ -118,9 +118,31 @@ def update_icons():
             cursor.execute(update_icon)
     connection.commit()
 
+def remove_dupes():
+    select_all = """SELECT course_id, course_code, num_ratings FROM courses"""
+    seen = {}
+    with connection.cursor(dictionary=True) as cursor:
+        cursor.execute(select_all)
+        result = cursor.fetchall()
+        remove_query = """
+                    DELETE FROM courses WHERE course_id = %s
+                """
+        for course in result:
+            if course['course_code'] in seen:
+                if course['num_ratings'] > 0:
+                    #remove the other
+                    cursor.execute(remove_query, (seen[course['course_code']]['course_id'],))
+                    seen['course_code'] = course
+                else:
+                    #remove current 
+                    cursor.execute(remove_query, (course['course_id'],))
+                    seen['course_code'] = course
+
+
 # update_table()
 # print("TABLES DONE")
 # update_courses()
 # print("COURSES DONE")
-update_icons()
-print("ICONS DONE")
+# update_icons()
+# print("ICONS DONE")
+remove_dupes()
