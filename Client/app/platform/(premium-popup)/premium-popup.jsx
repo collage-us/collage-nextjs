@@ -7,12 +7,12 @@ function Premium() {
     return(
         <div className='premium-popup-card'>
             <div className="premium-popup-right">
-                <a href="#" class="premium-popup-close"></a>
+                <a href="#" className="premium-popup-close"></a>
             </div>
             <div className="premium-popup-content">
                 <h3>Sorry, this is a premium feature!</h3>
                 <div className="premium-popup-subtext">
-                    <p>Unlock Advanced Filtering and more with <span class='premium-popup-fancy'>Collage Premium</span></p>
+                    <p>Unlock Advanced Filtering and more with <span className='premium-popup-fancy'>Collage Premium</span></p>
                     {/* <img src={logo} alt="logo" className="logo" /> */}
                 </div>
                 <div className="premium-popup-subtext">
