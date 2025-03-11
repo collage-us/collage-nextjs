@@ -111,6 +111,7 @@ def ai_alum_mentor():
         f"You are an AI agent that can search via Google. "
         f"You are tasked with coming up with a query to Google search based a UMich student's questions.\n"
         f"Only output the query itself. Example, 'apple company linkedin umich' or 'umich eecs 281 reddit coursicle workload'\n"
+        f"Always include the word linkedin in your query"
         f"Do not restrict the query to one domain. e.g. Do not use site:xxx.com\n"
         f"Avoid using the word alumni in the query\n"
     )
@@ -142,6 +143,7 @@ def fetch_web_search_results(query, n=5):
     """Performs a Google Custom Search and extracts the top n URLs."""
     encoded_query = urllib.parse.quote_plus(query)
     search_url = f"https://www.googleapis.com/customsearch/v1?key={API_KEY}&cx={CSE_ID}&q={encoded_query}"
+    print(f"Search URL: {search_url}")
     results = []
     try:
         response = requests.get(search_url, timeout=5)
@@ -176,6 +178,7 @@ def fetch_webpage_content(search_results):
 
             soup = BeautifulSoup(page_response.text, "html.parser")
             paragraphs = soup.find_all("p")
+            # Filter out texts that have less than or equal to 20 characters
             text = " ".join([p.get_text()
                             for p in paragraphs if len(p.get_text()) > 20])
 
@@ -189,7 +192,7 @@ def fetch_webpage_content(search_results):
     return "\n\n".join(page_summaries)
 
 
-def summarize_text(text, max_sentences=3):
+def summarize_text(text, max_sentences=5):
     """Summarizes text by extracting the first few sentences."""
     sentences = text.split(". ")
     return ". ".join(sentences[:max_sentences]) + "..." if len(sentences) > max_sentences else text
