@@ -1,5 +1,7 @@
 Describe your changes in the title or replace this line with the description.
 
+This PR resolves #<issue-number>
+
 ## Type of the Change
 
 - [ ] Bug fix (non-breaking change which fixes an issue)
