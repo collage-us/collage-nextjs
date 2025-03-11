@@ -1,7 +1,8 @@
 import { Menu, Button, Stack } from "@mantine/core";
 import React, { useState } from "react";
-import dropdown from "../Icons/dropdown.svg";
-import ".../(css)/Global.css";
+import dropdown from "/public/icons/dropdown.svg";
+import Image from "next/image";
+import "./filter-dropdown.css";
 
 const SortDropdown = ({ setSortOption }) => {
     const [selectedSort, setSelectedSort] = useState("Sort");
@@ -18,7 +19,7 @@ const SortDropdown = ({ setSortOption }) => {
             <Menu.Target>
                 <Button
                     className={`filter-button ${selectedSort !== "Sort" ? "selected" : ""}`}
-                    rightSection={<img src={dropdown} alt="dropdown icon" width={16} height={16} />}
+                    rightSection={<Image src={dropdown} alt="dropdown icon" width={16} height={16} />}
                     variant={selectedSort !== "Sort" ? "filled" : "outline"}
                     color={selectedSort !== "Sort" ? "blue" : "gray"}
                 >

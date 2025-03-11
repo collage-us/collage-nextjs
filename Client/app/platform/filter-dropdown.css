@@ -76,7 +76,7 @@
 
 .filter-dropdown {
     border-radius: 20px;
-    background-color: var(--primitives-colors-gray-1);
+    background-color: #fff !important;
     font-weight: 350;
     border: 1px solid var(--primitives-colors-gray-2);
     padding: 0;

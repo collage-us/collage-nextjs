@@ -1,5 +1,7 @@
 import { Menu, Button, Checkbox, Stack } from "@mantine/core";
 import React from "react";
+import dropdown from "/public/icons/dropdown.svg";
+import Image from "next/image";
 import "./filter-dropdown.css"
 
 const FilterDropdown = ({ title, options, selectedFilters, setSelectedFilters }) => {
@@ -16,7 +18,7 @@ const FilterDropdown = ({ title, options, selectedFilters, setSelectedFilters })
             <Menu.Target>
                 <Button
                     className={`filter-button ${selectedFilters.length > 0 ? "selected" : ""}`}
-                    rightSection={<img src="/icons/dropdown.svg" alt="dropdown icon" width={16} height={16} />}
+                    rightSection={<Image src={dropdown} alt="dropdown icon" width={16} height={16} />}
                 >
                     {selectedFilters.length > 0 ? `${title}: (${selectedFilters.length})` : title}
                 </Button>

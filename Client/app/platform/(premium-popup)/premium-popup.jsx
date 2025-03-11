@@ -12,15 +12,15 @@ function Premium() {
             <div className="premium-popup-content">
                 <h3>Sorry, this is a premium feature!</h3>
                 <div className="premium-popup-subtext">
-                    <p>Unlock Advanced Filtering and more with <span class='premium-popup-fancy'>Collage Premium</span></p>
+                    <p>Unlock Advanced Filtering and more with <span className='premium-popup-fancy'>Collage Premium</span></p>
                     {/* <img src={logo} alt="logo" className="logo" /> */}
                 </div>
                 <div className="premium-popup-subtext">
-                    <Image src="/icons/handshake.svg" className='premium-popup-icons' />
+                    <Image src="/public/icons/handshake.svg" className='premium-popup-icons' />
                     <p className="premium-popup-iconText premium-popup-icon1">Access 1000s of Alumni Insights</p>
-                    <Image src="/icons/activity-schedule-icon.svg" className='premium-popup-icons' />
+                    <Image src="/public/icons/activity-schedule-icon.svg" className='premium-popup-icons' />
                     <p className="premium-popup-iconText premium-popup-icon2">Advanced Class Filtering</p>
-                    <Image src="/icons/ai-icon.svg" className='premium-popup-icons' />
+                    <Image src="/public/icons/ai-icon.svg" className='premium-popup-icons' />
                     <p className="premium-popup-iconText premium-popup-icon3">AI Course Advising</p>
                 </div>
                 <div className="premium-popup-cta">
