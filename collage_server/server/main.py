@@ -472,7 +472,10 @@ def getcourse():
 def get_user_stats():
     # verify_user()
     user_info = request.user
-    user_id = user_info['db_user_id']
+    if 'db_user_id' in user_info:
+        user_id = user_info['db_user_id']
+    else:
+        return jsonify({"error": "db_user_id not found"}), 400
 
     connection = collage.model.get_db()
     cursor = connection.cursor(dictionary=True)

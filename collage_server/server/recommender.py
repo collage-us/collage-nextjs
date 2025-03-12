@@ -178,7 +178,11 @@ def search_with_filters():
         # career relevance can be if the school of a course matches that of the major
         # check friends as well
         user_info = request.user
-        user_id = user_info['db_user_id']
+        if 'db_user_id' in user_info:
+            user_id = user_info['db_user_id']
+        else:
+            return jsonify({"error": "db_user_id not found"}), 400
+
         cursor.execute("SELECT major, college from users WHERE user_id=%s", (user_id,))
         user_ed = cursor.fetchone()
         user_majors = user_ed['major'].split(',')
@@ -191,7 +195,7 @@ def search_with_filters():
             major_query = major_query + "m.major_name LIKE '%" + major.strip() + "%'"
         major_query = major_query + ")"
         print(major_query)
-            
+
         cursor.execute(major_query)
         found_classes = cursor.fetchall()
         print(found_classes)
@@ -230,7 +234,7 @@ def search_with_filters():
                 rating_weight * (item['rating'] / 5) +
                 save_weight * save_score
             ) * 100)
-            
+
             credit_hours_str = item['credit_hours']
 
             if '-' in credit_hours_str:
