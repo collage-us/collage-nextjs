@@ -29,8 +29,8 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "Show me alumni who work at McKinsey as a Business Analyst.",
     "What careers did alumni who were EECS 485 IA go into?",
     "Are there any alumni in the game industry who were not Computer Science majors?",
-    "How are Professor Peter Chen and Lecturer Sindhu Kutty rated by students? Should I consider taking their classes?",
-    "What is Michigan Hackers?",
+    "Should I consider taking Professor Chris Proulx's classes?",
+    "What clubs should I join as a Pre-Law Transfer Student?",
     "Who is Max Feldman, CEO of Collage?",
   ];
 
