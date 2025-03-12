@@ -48,7 +48,7 @@ const Catalog = ({ currData }) => {
       <div className="left-col">
         <Sidebar />
       </div>
-      <div className='right-col' style={{marginTop: 10 + 'rem'}}>
+      <div className='right-col' style={{marginTop: 14 + 'rem'}}>
         <div className='wrapper-grid'>
             {currData?.length < 1 && <Title>No Results Found</Title>}
             {displayedCourses?.map((data) => (

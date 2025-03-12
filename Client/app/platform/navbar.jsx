@@ -400,7 +400,8 @@ export default function Navbar() {
             <div style={{ marginLeft: "30px" }}>
               <Title order={1}>Explore Courses</Title>
               <p>Take a look at courses that have been popular with your peers!</p>
-
+              <br />
+              <p><b>Filter by:</b></p>
               <div className="filters" style={{ marginLeft: "0px" }}>
                 <FilterDropdown
                   title="Credits"
@@ -440,12 +441,12 @@ export default function Navbar() {
                 <SortDropdown setSortOption={setSortOption} />
               </div>
 
-              <div className="premium-filters">
+              <div className="explore-premium-filters">
                 {premiumFilters.map((filter) => (
                   <button
                     key={filter}
-                    className={`premium-button ${selectedPremiumFilters.includes(filter) ? "selected" : ""}`}
-                    onClick={() => togglePremiumFilterPopup(filter)}
+                    className={`explore-premium-button ${selectedPremiumFilters.includes(filter) ? "selected" : ""}`}
+                    onClick={() => togglePremiumFilter(filter)}
                   >
                     {filter}
                   </button>

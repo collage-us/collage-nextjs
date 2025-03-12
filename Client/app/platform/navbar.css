@@ -138,6 +138,65 @@ a:link, a:visited {
   justify-content: right;
 }
 
+.filters {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0px;
+}
+
+.filters button {
+  display: flex;
+  align-items: center;
+  background-color: #F0F0F0;
+  border: 1px solid #E0E2E8;
+  color: #747474;
+  font-weight: 400;
+  height: 38px;
+
+  padding: 8px 12px 8px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filters button.selected {
+  background-color: #1B71F3;
+  color: #FFF;
+  border: 1px solid color-mix(in srgb, #E0E2E8 50%, transparent);
+}
+
+.filters button:hover {
+  background-color: #1B71F3;
+  color: #FFF;
+  border: 1px solid color-mix(in srgb, #E0E2E8 50%, transparent);
+}
+
+.explore-premium-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.explore-premium-button {
+  background: linear-gradient(90deg, rgba(141, 173, 255, 0.35) 0%, rgba(255, 124, 124, 0.35) 100%);
+  border: 1px solid color-mix(in srgb, #E0E2E8 50%, transparent);
+  color: #000;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.explore-premium-button.selected {
+  border: 1px solid rgba(0, 0, 0, 0.30);
+  background: linear-gradient(90deg, rgba(141, 173, 255, 0.80) 0%, rgba(255, 124, 124, 0.80) 100%);
+}
+
+.explore-premium-button:hover {
+  border: 1px solid rgba(0, 0, 0, 0.30);
+  background: linear-gradient(90deg, rgba(141, 173, 255, 0.80) 0%, rgba(255, 124, 124, 0.80) 100%);
+}
+
 .confirm-button {
   padding: 15px 5px 0px 0px;
 }
