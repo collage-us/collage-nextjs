@@ -160,7 +160,6 @@ const Personal = ({ loggedIn, email }) => {
         "/api/logout",
         {},
         {
-          withCredentials: true,
           headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${user.accessToken}`,
@@ -168,10 +167,10 @@ const Personal = ({ loggedIn, email }) => {
         }
       );
       // console.log(response)
-      // user.accessToken = "-1";
+      user.accessToken = "-1";
       router.push("/");
     } catch (error) {
-      console.error("Eror on Sign out:", error);
+      console.error("Error on Sign out:", error);
     }
   };
 
