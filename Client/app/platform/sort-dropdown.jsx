@@ -8,6 +8,9 @@ const SortDropdown = ({ setSortOption }) => {
     const [selectedSort, setSelectedSort] = useState("Sort");
 
     const handleSort = (option) => {
+        if(option == selectedSort){
+            option = "Sort"
+        }
         setSelectedSort(option);
         setSortOption(option);
         // TODO: Handle rating vs preferences sort
