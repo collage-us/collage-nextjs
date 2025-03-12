@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, lazy } from 'react';
+import React, { useState, lazy, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import axios from 'axios';
@@ -89,6 +89,11 @@ export default function Navbar() {
   const [selectedPremiumFilters, setSelectedPremiumFilters] = useState([]);
   const [selectedFilters, setSelectedFilters] = useState([]);
   const [showPremiumPopup, setShowPremiumPopup] = useState(false);
+  const [filteredCourses, setFilteredCourses] = useState([]);
+  const subjectOptions = ['AAS', 'ACC', 'ADABRD', 'AERO', 'AEROSP', 'AES', 'ALA', 'AMAS', 'AMCULT', 'ANATOMY', 'ANESTH', 'ANTHRARC', 'ANTHRBIO', 'ANTHRCUL', 'APPPHYS', 'ARABIC', 'ARCH', 'ARCHAM', 'ARMENIAN', 'ARTDES', 'ARTSADMN', 'ASIAN', 'ASIANLAN', 'ASIANPAM', 'ASTRO', 'AT', 'AUTO', 'BA', 'BARCELLO', 'BCOM', 'BCS', 'BE', 'BIOINF', 'BIOLCHEM', 'BIOLOGY', 'BIOMATLS', 'BIOMEDE', 'BIOPHYS', 'BIOSTAT', 'BL', 'BUSABRD', 'CANCBIO', 'CATALAN', 'CCS', 'CDB', 'CEE', 'CELLO', 'CHAMBER', 'CHE', 'CHEM', 'CHEMBIO', 'CJS', 'CLARINET', 'CLCIV', 'CLIMATE', 'CLLING', 'CMBIOL', 'CMPLXSYS', 'COGSCI', 'COMM', 'COMP', 'COMPFOR', 'COMPLIT', 'CONDUCT', 'CSE', 'CSP', 'CZECH', 'DANCE', 'DATASCI', 'DBLBASS', 'DENT', 'DENTHYG', 'DERM', 'DESCI', 'DIGITAL', 'DUTCH', 'EARLYMUS', 'EARTH', 'EAS', 'ECE', 'ECON', 'EDCURINS', 'EDUC', 'EEB', 'EECS', 'EER', 'EHS', 'ELI', 'EMERGMED', 'ENGLISH', 'ENGR', 'ENS', 'ENSCEN', 'ENTR', 'ENVIRON', 'EPID', 'ES', 'ESENG', 'FAMMED', 'FIN', 'FINENG', 'FLUTE', 'FPIANO', 'FRENCH', 'FTVM', 'GEOG', 'GERMAN', 'GREEK', 'GREEKMOD', 'GTBOOKS', 'GUITAR', 'HARP', 'HARPSCH', 'HBEHED', 'HBHEQ', 'HEBREW', 'HISTART', 'HISTORY', 'HMP', 'HONORS', 'HS', 'HUMGEN', 'HYGDCE', 'IMMUNO', 'INSTHUM', 'INTLRGN', 'INTLSTD', 'INTMED', 'INTPERF', 'INTPHARM', 'IOE', 'ISD', 'ISLAM', 'ITALIAN', 'JAZZ', 'JUDAIC', 'KINESLGY', 'KINSTUDY', 'KRSTD', 'LACS', 'LADINO', 'LATIN', 'LATINOAM', 'LAW', 'LING', 'LSWA', 'MACROMOL', 'MATH', 'MATSCIE', 'MBAN', 'MCDB', 'MECHENG', 'MEDADM', 'MEDCHEM', 'MEDPREP', 'MELANG', 'MEMS', 'MENAS', 'MFG', 'MICRBIOL', 'MIDEAST', 'MILSCI', 'MKT', 'MO', 'MOVESCI', 'MUSED', 'MUSEUMS', 'MUSIC', 'MUSICOL', 'MUSMETH', 'MUSPERF', 'MUSTHTRE', 'NATIVEAM', 'NAVARCH', 'NAVSCI', 'NERS', 'NEURO', 'NEUROL', 'NEUROSCI', 'NEUSURG', 'NURS', 'NUTR', 'OBOE', 'OBSTGYN', 'OPERA', 'OPHTH', 'ORALHEAL', 'ORGANLIT', 'ORGSTUDY', 'OTO', 'PAT', 'PATH', 'PEDDENT', 'PEDIAT', 'PERCUSS', 'PERSIAN', 'PHARMACY', 'PHARMSCI', 'PHIL', 'PHRMACOL', 'PHYSED', 'PHYSICS', 'PHYSIOL', 'PIANO', 'PIANOLP', 'PIBS', 'PMR', 'PNE', 'POLISH', 'POLSCI', 'PORTUG', 'PPE', 'PROSTHOD', 'PSYCH', 'PSYCHIAT', 'PUBHLTH', 'PUBPOL', 'QMSS', 'RACKHAM', 'RADONCO', 'RAV', 'RCARTS', 'RCASL', 'RCCORE', 'RCCWLIT', 'RCDRAMA', 'RCHUMS', 'RCIDIV', 'RCLANG', 'RCMUSIC', 'RCNSCI', 'RCSID', 'RCSTP', 'REEES', 'RELIGION', 'RESTORA', 'ROB', 'ROMLANG', 'ROMLING', 'RUSSIAN', 'SACREDMU', 'SCAND', 'SEAS', 'SI', 'SIADS', 'SLAVIC', 'SM', 'SOC', 'SPACE', 'SPANISH', 'STATS', 'STDABRD', 'STRATEGY', 'STS', 'SURGERY', 'SW', 'TCHNCLCM', 'TCS', 'THEORY', 'THTREMUS', 'TO', 'TROMBONE', 'TURKISH', 'UARTS', 'UC', 'UKR', 'UROLOGY', 'URP', 'UT', 'VIOLA', 'VIOLIN', 'VOICE', 'VOICELIT', 'WELLNESS', 'WGS', 'WMBA', 'WRITING', 'YIDDISH']
+  const creditOptions = ["1", "2", "3", "4", "5+"]
+  const distOptions = ['Bachelor of Science', 'Creative Expression (CE)', 'Experiential', 'First Year Writing (FYWR)', 'Humanities (HU)', 'Independent Study', 'Interdisciplinary (ID)', 'Language', 'Math &amp; Symbolic Analysis (MSA)', 'Natural Sciences (NS)', 'Quantitative Reasoning 1 (QR/1)', 'Quantitative Reasoning 2 (QR/2)', 'Race &amp; Ethnicity (R&amp;E)', 'Social Sciences (SS)']
+
   const premiumFilters = [
     "Career Relevance",
     "Likely to be Available",
@@ -116,9 +121,9 @@ export default function Navbar() {
     );
   };
 
-  const togglePremiumFilterPopup = (filter) => {
-    setShowPremiumPopup(true); 
-  };
+  // const togglePremiumFilterPopup = (filter) => {
+  //   setShowPremiumPopup(true); 
+  // };
 
   // --- SWR for Filters ---
   const {
@@ -146,7 +151,63 @@ export default function Navbar() {
   );
 
   // If the search endpoint returns { results: [...] }, we can destructure that:
-  const currData = searchData?.results || [];
+  const currData = searchData?.results;
+  // console.log(currData);
+
+  const checkValidCredit = (item, credits) => {
+    var ret_value = true;
+    if(credits.includes(item.credit_hours)){
+      ret_value = false;
+    }
+    if(item.credit_hours.length > 1 && item.credit_hours.charAt(1) == '-'){
+      ret_value = false;
+      for(let i = item.credit_hours.charAt(0) - '0'; i <= 4; i++){
+        if(!credits.includes(i+'')){
+          ret_value = true;
+          break;
+        }
+      }
+      if(item.credit_hours.charAt(2) - '0' >= 5 && !credits.includes('5+')){
+        ret_value = true;
+      }
+    }
+    else if(credits.includes('5+') && item.credit_hours-'0' > 4){
+      ret_value = false;
+    }
+    return ret_value;
+  }
+
+  useMemo(() => {
+    // sort data
+    // use user major and minors to sort those requirements
+    var temp_data = currData;
+    if(selectedCredits.length > 0){
+      const not_selected = creditOptions.filter(item => !selectedCredits.includes(item));
+      temp_data = temp_data.filter(item => checkValidCredit(item, not_selected));
+    }
+    if(selectedSubjects.length > 0){
+      temp_data = temp_data.filter(item => selectedSubjects.includes(item.class_topic))
+    }
+    if(selectedRequirement.length > 0){
+      temp_data = temp_data.filter(item => selectedRequirement.includes(item.req_name))
+    }
+    setFilteredCourses(temp_data);
+
+    
+  }, [selectedCredits, selectedSubjects, selectedRequirement])
+
+
+  useMemo(() => {
+    if(sortOption == "Sort"){
+      setFilteredCourses([...filteredCourses].sort((a, b) => b.percent_match - a.percent_match));
+    }
+    else if(sortOption == "Rating"){
+      setFilteredCourses([...filteredCourses].sort((a, b) => b.rating - a.rating));
+    }
+    else if(sortOption == "Popularity"){
+      setFilteredCourses([...filteredCourses].sort((a, b) => b.num_ratings - a.num_ratings));
+    }
+  }, [sortOption])
 
   // Example placeholder image
   const profImg =
@@ -404,14 +465,14 @@ export default function Navbar() {
               <div className="filters" style={{ marginLeft: "0px" }}>
                 <FilterDropdown
                   title="Credits"
-                  options={["1", "2", "3", "4", "4+"]}  // TODO: Hardcoded values
+                  options={creditOptions}  // TODO: Hardcoded values
                   selectedFilters={selectedCredits}
                   setSelectedFilters={setSelectedCredits}
                 />
 
                 <FilterDropdown
                   title="Subject"
-                  options={["AAS", "AERO", "ALA", "AMAS", "AMCULT"]} // TODO: Hardcoded values
+                  options={subjectOptions} // TODO: Hardcoded values
                   selectedFilters={selectedSubjects}
                   setSelectedFilters={setSelectedSubjects}
                 />
@@ -432,7 +493,7 @@ export default function Navbar() {
                 
                 <FilterDropdown
                   title="Distribution Requirement"
-                  options={["Natural Science", "Race & Ethnicity", "Social Science", "Humanities"]} // TODO: Hardcoded values
+                  options={distOptions} // TODO: Hardcoded values
                   selectedFilters={selectedRequirement}
                   setSelectedFilters={setSelectedRequirement}
                 />
@@ -445,7 +506,7 @@ export default function Navbar() {
                   <button
                     key={filter}
                     className={`premium-button ${selectedPremiumFilters.includes(filter) ? "selected" : ""}`}
-                    onClick={() => togglePremiumFilterPopup(filter)}
+                    onClick={() => togglePremiumFilter(filter)}
                   >
                     {filter}
                   </button>
@@ -453,7 +514,7 @@ export default function Navbar() {
               </div>
             </div>
         </div>
-        <Catalog currData={currData} />
+        <Catalog currData={filteredCourses} />
       </>}
     </div>
   );

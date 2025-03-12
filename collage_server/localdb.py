@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 import json
+import csv
 import mysql.connector
 
 load_dotenv()
@@ -18,7 +19,22 @@ def update_table():
         # cursor.execute("ALTER TABLE courses DROP COLUMN credit_hours")
         # cursor.execute("ALTER TABLE courses ADD course_type VARCHAR(255)")
         # cursor.execute("ALTER TABLE courses ADD credit_hours VARCHAR(255)")
-        cursor.execute("ALTER TABLE courses ADD req_name VARCHAR(255)")
+        # cursor.execute("ALTER TABLE courses ADD req_name VARCHAR(255)")
+        cursor.execute("""DROP TABLE majors""")
+        cursor.execute("""CREATE TABLE majors (
+                            major_id INT PRIMARY KEY AUTO_INCREMENT,
+                            major_name VARCHAR(255) NOT NULL UNIQUE,
+                            school VARCHAR(255) NOT NULL,
+                            major_description TEXT,
+                            major_requirements TEXT,
+                            requirements_url VARCHAR(255) NOT NULL 
+                        );""")
+        # cursor.execute("""CREATE TABLE major_requirements(
+        #                     entry_id INT PRIMARY KEY AUTO_INCREMENT,
+        #                     major_id INT NOT NULL,
+        #                     course_id INT NOT NULL,
+        #                     FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE
+        #                 );""")
         connection.commit()
 
 def update_courses():
@@ -188,6 +204,56 @@ def check_classes():
         if course_type == 'POLSCI' and ((int(course_number) >= 300 and int(course_number) < 500)) :
             out_list.append(item['course_code'])
     print(out_list)
+
+
+def upload_majors():
+    with connection.cursor(dictionary=True) as cursor:
+        with open('major_data.csv', 'r') as file:
+            csv_reader = csv.DictReader(file)
+            insert_query = """
+                        INSERT INTO majors (major_name, school, major_description, major_requirements, requirements_url)
+                        VALUES (%s, %s, %s, %s, %s)
+                    """
+            for row in csv_reader:
+                if row['DEGREE']:
+                    description = ''
+                    if row['DESCRIPTION']:
+                        description = row['DESCRIPTION']
+                    req_comp = ''
+                    if row['Requirements for Completion']:
+                        req_comp = row['Requirements for Completion']
+                    cursor.execute(insert_query, (row['DEGREE'].strip(), row['COLLEGE'].strip(), description, req_comp , ''))
+        connection.commit()
+
+def insert_major_reqs():
+    with connection.cursor(dictionary=True) as cursor:
+        with open('major_data.csv', 'r') as file:
+            csv_reader = csv.DictReader(file)
+            insert_query = """
+                        INSERT INTO major_requirements (major_id, course_id)
+                        VALUES (%s, %s)
+                    """
+            cursor.execute("""SELECT major_id, major_name FROM majors""")
+            select_majors = cursor.fetchall()
+            cursor.execute("""SELECT course_id, course_code FROM courses""")
+            select_courses = cursor.fetchall()
+            majors = {}
+            for major in select_majors:
+                majors[major['major_name']] = major['major_id']
+            courses = {}
+            for course in select_courses:
+                courses[course['course_code']] = course['course_id']
+            
+            for row in csv_reader:
+                if row['Courses Formatted']:
+                    formatted = row['Courses Formatted'].split(',')
+                    seen = set({})
+                    for course in formatted:
+                        if course.strip() in courses and course.strip() not in seen:
+                            seen.add(course.strip())
+                            cursor.execute(insert_query, (majors[row['DEGREE']], courses[course.strip()]))
+        connection.commit()
+
 #  or (int(course_number) >= 450 and int(course_number) < 500)
 # update_table()
 # print("TABLES DONE")
@@ -199,4 +265,6 @@ def check_classes():
 # get_jsons()
 # check_users()
 # update_strings()
-check_classes()
+# check_classes()
+# upload_majors()
+insert_major_reqs()

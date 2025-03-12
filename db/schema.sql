@@ -39,14 +39,16 @@ CREATE TABLE instructors (
 
 CREATE TABLE courses (
     course_id INT PRIMARY KEY AUTO_INCREMENT,
-    course_code VARCHAR(255) NOT NULL,
-    course_name VARCHAR(500) NOT NULL,
-    credit_hours INT NOT NULL,
+    course_code VARCHAR(255) NOT NULL, -- ie. EECS 183
+    course_name VARCHAR(500) NOT NULL, -- ie. Intro to CS
+    credit_hours INT NOT NULL, -- ie. 2.5
     location VARCHAR(255),
     instructor_id INT,
-    topic_description TEXT,
-    course_description TEXT,
-    class_topic VARCHAR(255),
+    topic_description TEXT, -- ie. Engineering
+    course_description TEXT, -- ie. this class teaches you...
+    class_topic VARCHAR(255), -- ie. EECS
+    req_name VARCHAR(255), -- ie. Humanities (HU)
+    course_type VARCHAR(255), -- ie. LEC
     icon_url VARCHAR(255),
     total_rating FLOAT DEFAULT 0.0,
     num_ratings INT DEFAULT 0,
@@ -212,4 +214,20 @@ CREATE TABLE saved_courses_past(
 
 CREATE TABLE saved_courses_planned(
 
+);
+
+CREATE TABLE majors (
+    major_id INT PRIMARY KEY AUTO_INCREMENT,
+    major_name VARCHAR(255) NOT NULL UNIQUE,
+    school VARCHAR(255) NOT NULL,
+    major_description TEXT,
+    major_requirements TEXT,
+    requirements_url VARCHAR(255) NOT NULL, 
+);
+
+CREATE TABLE major_requirements(
+    entry_id INT PRIMARY KEY AUTO_INCREMENT,
+    major_id INT NOT NULL,
+    course_id INT NOT NULL,
+    FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE
 );
