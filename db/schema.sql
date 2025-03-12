@@ -180,7 +180,7 @@ CREATE TABLE actions (
     action_type ENUM('course_save', 'schedule_upload', 'premium_purchase', 'comment', 'join') NOT NULL,
     action_key INT,
     performed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(user_id)
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE user_subscriptions (
@@ -201,19 +201,41 @@ CREATE TABLE user_ai_usage (
 );
 
 CREATE TABLE user_interests(
-
+    user_id INT NOT NULL,
+    interest_1 VARCHAR(100) DEFAULT NULL,
+    interest_2 VARCHAR(100) DEFAULT NULL,
+    interest_3 VARCHAR(100) DEFAULT NULL,
+    interest_4 VARCHAR(100) DEFAULT NULL,
+    interest_5 VARCHAR(100) DEFAULT NULL,
+    PRIMARY KEY (user_id)
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE saved_courses_current(
-
+    user_id INT NOT NULL,
+    course_id INT NOT NULL,
+    PRIMARY KEY (user_id, course_id),
+    KEY course_id (course_id),
+    FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES courses (course_id) ON DELETE CASCADE
 );
 
 CREATE TABLE saved_courses_past(
-
+    user_id INT NOT NULL,
+    course_id INT NOT NULL,
+    PRIMARY KEY (user_id, course_id),
+    KEY course_id (course_id),
+    FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES courses (course_id) ON DELETE CASCADE
 );
 
 CREATE TABLE saved_courses_planned(
-
+  user_id INT NOT NULL,
+    course_id INT NOT NULL,
+    PRIMARY KEY (user_id, course_id),
+    KEY course_id (course_id),
+    FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES courses (course_id) ON DELETE CASCADE
 );
 
 CREATE TABLE majors (

@@ -30,7 +30,6 @@ const Login = () => {
         }
       );
       if (response.status == 200) {
-        const refreshedToken = await user.getIdToken(true);
         const data = response.data;
         // If user has an account or not
         if (data.status === "unregistered") {

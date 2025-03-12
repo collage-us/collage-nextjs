@@ -2,10 +2,11 @@
 
 import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
-import { TextInput, Select, Button } from '@mantine/core';
+import { TextInput, Select, Button, MultiSelect, NumberInput } from '@mantine/core';
 import { DateInput } from '@mantine/dates';
 import dayjs from 'dayjs';
 import { majors } from "../../../data/majors";
+import { schools } from "../../../data/schools";
 import "./profile.css";
 import axios from "axios";
 
@@ -17,6 +18,7 @@ const profileList = [
   { key: "graduation_year", title: "Graduation Year" },
   { key: "linkedin_url", title: "LinkedIn" },
   { key: "enrollment_date", title: "Enrollment Date" },
+  { key: "credits_completed", title: "Credits Completed (total)" }
 ];
 
 export default function Profile() {
@@ -38,6 +40,18 @@ export default function Profile() {
         // Convert MySQL date string to a Date object for DateInput
         if (data.enrollment_date) {
           data.enrollment_date = new Date(data.enrollment_date);
+        }
+
+        // Convert majors and minors to arrays if they exist as comma-separated strings
+        if (data.major && typeof data.major === "string") {
+          data.major = data.major.split(", ");
+        } else {
+          data.major = [];
+        }
+        if (data.minor && typeof data.minor === "string") {
+          data.minor = data.minor.split(", ");
+        } else {
+          data.minor = [];
         }
 
         setProfile(data);
@@ -72,6 +86,8 @@ export default function Profile() {
       if (profile[key] !== editedProfile[key]) {
         updatedFields[key] = key === "enrollment_date" 
           ? dayjs(editedProfile[key]).format("YYYY-MM-DD") // Convert Date to MySQL format
+          : (key === "major" || key === "minor")
+          ? editedProfile[key].join(", ")
           : editedProfile[key];
       }
     });
@@ -104,11 +120,11 @@ export default function Profile() {
             <span className="profile-label">{title}</span>
 
             {key === "major" || key === "minor" ? (
-              <Select
-                placeholder={`Select your ${key}`}
-                data={majors} // Assuming `majors` is an array of major names
+              <MultiSelect
+                placeholder={`Select your ${key}(s)`}
+                data={majors}
                 searchable
-                value={editedProfile[key] || ""}
+                value={editedProfile[key] || []}
                 onChange={(value) => handleChange(key, value)}
                 styles={{
                   dropdown: {
@@ -123,11 +139,30 @@ export default function Profile() {
                 onChange={(date) => handleChange(key, date)}
                 placeholder={profile[key] ? dayjs(profile[key]).format("YYYY-MM-DD") : "Select a date"}
               />
+            ) : key === "college" ? (
+              <Select
+                placeholder="Select your school"
+                data={schools}
+                searchable
+                value={editedProfile[key] || ""}
+                onChange={(value) => handleChange(key, value)}
+              />
+            ) : key === "credits_completed" ? (
+              <NumberInput 
+                placeholder="Input number of completed credits"
+                value={editedProfile[key] || 0}
+                onChange={(value) => handleChange(key, value)}
+              />
             ) : (
               <TextInput
                 value={editedProfile[key] || ""}
                 placeholder={profile[key] || ""}
                 onChange={(e) => handleChange(key, e.target.value)}
+                styles={{
+                  dropdown: {
+                    zIndex: 1100, // Ensure dropdown is above popups
+                  },
+                }}
               />
             )}
 

@@ -108,7 +108,7 @@ const SavedCourses = ({ loggedIn, email }) => {
                   <Image src={course.icon_url} className='logo'></Image>
                   <div className='saved-text'>
                     <p className='saved-course-title'>{course.course_code}</p>
-                    <p className='description'>{course.course_description}</p>
+                    {/* <p className='description'>{course.course_description}</p> */}
                   </div>
                   <div className='saved-rating'>{stars(course.rating)}</div>
                   {loggedIn && (

@@ -19,6 +19,7 @@ import fullLogo from "@/app/(static-assets)/images/dark-logo.svg";
 import Image from "next/image";
 import "../(css)/signup.css";
 import { useAuth } from '@/components/auth-provider';
+import { getAuth, getIdToken, signInWithPopup } from "firebase/auth";
 import dayjs from 'dayjs';
 
 const Signup1 = lazy(() => import("./Signup-1"));
@@ -97,10 +98,11 @@ const Signup = () => {
       //   await uploadFile(storageRef1, transcriptFile);
       // }
       // Get rid of duplicates in majors and minors, if applicable
+      const refreshedToken = await user.getIdToken(true);
       const remove_dups_majors = [...new Set(majorsSelected)];
-      const all_majors = remove_dups_majors.join(",");
+      const all_majors = remove_dups_majors.join(", ");
       const remove_dups_minors = showMinor ? [...new Set(minorsSelected)] : [] ;
-      const all_minors = remove_dups_minors.join(",");
+      const all_minors = remove_dups_minors.join(", ");
       const response = await axios.post(
         "/api/signup",
         {
@@ -119,11 +121,12 @@ const Signup = () => {
         {
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${user.accessToken}`,
+            // "Authorization": `Bearer ${user.accessToken}`,
+            "Authorization": `Bearer ${refreshedToken}`,
           },
         }
       );
-      router.replace("/platform");
+      router.replace("/platform?new=true");
     } catch (error) {
       console.error(
         "Error during signup:",

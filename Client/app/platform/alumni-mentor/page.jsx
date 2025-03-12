@@ -113,7 +113,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     <div>
       <div className="premium-warning-banner">
         <h1 className="limited-premium-text-h1">
-          Here’s a sneak peek into a premium feature!
+          Here's a sneak peek into a premium feature!
         </h1>
         <p className="limited-premium-text-p">
           Limited time free Collage Premium feature, try it while you can!

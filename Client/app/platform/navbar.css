@@ -11,6 +11,19 @@ a:link, a:visited {
   color: black;
 }
 
+.onboarding-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  /* background: #fff; */
+  z-index: 9999; /* make sure it appears on top */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .main-grid {
   height: 100%;
   width: 100%;
@@ -19,6 +32,12 @@ a:link, a:visited {
   grid-template-rows: 80px;
 }
 
+.main-grid.disabled {
+  pointer-events: none;
+  overflow: hidden;
+  height: 100vh;
+  filter: blur(1px);
+}
 
 .navbar {
   grid-row-start: 1;
@@ -136,6 +155,65 @@ a:link, a:visited {
   width: 100%;
   margin-right: 10px;
   justify-content: right;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0px;
+}
+
+.filters button {
+  display: flex;
+  align-items: center;
+  background-color: #F0F0F0;
+  border: 1px solid #E0E2E8;
+  color: #747474;
+  font-weight: 400;
+  height: 38px;
+
+  padding: 8px 12px 8px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filters button.selected {
+  background-color: #1B71F3;
+  color: #FFF;
+  border: 1px solid color-mix(in srgb, #E0E2E8 50%, transparent);
+}
+
+.filters button:hover {
+  background-color: #1B71F3;
+  color: #FFF;
+  border: 1px solid color-mix(in srgb, #E0E2E8 50%, transparent);
+}
+
+.explore-premium-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.explore-premium-button {
+  background: linear-gradient(90deg, rgba(141, 173, 255, 0.35) 0%, rgba(255, 124, 124, 0.35) 100%);
+  border: 1px solid color-mix(in srgb, #E0E2E8 50%, transparent);
+  color: #000;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.explore-premium-button.selected {
+  border: 1px solid rgba(0, 0, 0, 0.30);
+  background: linear-gradient(90deg, rgba(141, 173, 255, 0.80) 0%, rgba(255, 124, 124, 0.80) 100%);
+}
+
+.explore-premium-button:hover {
+  border: 1px solid rgba(0, 0, 0, 0.30);
+  background: linear-gradient(90deg, rgba(141, 173, 255, 0.80) 0%, rgba(255, 124, 124, 0.80) 100%);
 }
 
 .confirm-button {

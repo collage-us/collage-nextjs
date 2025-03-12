@@ -88,14 +88,14 @@ def post_thread():
                         LIMIT 1
                     """
                     cursor.execute(deletion, (user_id,))
-                    connection.commit()
+                    conn.commit()
 
                 # insert new action
                 query = """
                     INSERT INTO actions (user_id, action_type, action_key)
                     VALUES (%s, 'comment', %s)
                 """
-                cursor.execute(query, (user_id, thread_id))
+                cursor.execute(query, (user_id, course_id))
                 conn.commit()
 
         except Exception as e:

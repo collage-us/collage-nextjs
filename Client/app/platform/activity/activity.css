@@ -13,6 +13,7 @@
     background: #fff;
     z-index: 1000;
     padding: 10px 0px 0px 0px;
+    width: 100%;
 
     display: flex;
     flex-direction: column;
@@ -135,7 +136,7 @@
     border: 1px solid #747474;
 
     padding: 15px 50px;
-    margin: 0px 20px;
+    /* margin: 0px auto; */
 }
 
 .weekly-stats {

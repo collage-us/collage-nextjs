@@ -10,7 +10,27 @@ import EditProfilePopup from "./edit-profile-popup";
 import CameraPopover from "./camera-popover";
 import { majors } from "../../../data/majors";
 import { auth } from "@/components/firebase-client";
+import { initializeApp } from "firebase/app";
+import {
+  getStorage,
+  ref,
+  getDownloadURL,
+  uploadBytesResumable,
+} from "firebase/storage";
 import axios from "axios";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDc5B7m__Z77iTyQYmb9cXxrn7Bo3a9C18",
+  authDomain: "collage-849c3.firebaseapp.com",
+  projectId: "collage-849c3",
+  storageBucket: "collage-849c3.appspot.com",
+  messagingSenderId: "302505148937",
+  appId: "1:302505148937:web:05f9caf3eb3bf860ac2ed8",
+  measurementId: "G-FZFTH0MVNY",
+};
+
+const app = initializeApp(firebaseConfig);
+const storage = getStorage(app);
 
 const Personal = ({ loggedIn, email }) => {
   const [isPopupVisible, setPopupVisible] = useState(false);
@@ -78,7 +98,55 @@ const Personal = ({ loggedIn, email }) => {
   };
 
   const handleImageUpload = (files) => {
-    // console.log("Replace with image upload API");
+    if (files && files[0]) {
+      setImageFile(files[0]);
+      setImageFileName(files[0].name);
+      axios
+        .get(`/api/current-user`, {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${user.accessToken}`,
+          },
+        })
+        .then((response) => {
+          const storageRef = ref(storage, `/photos/${response.data.uid}`);
+          const uploadTask = uploadBytesResumable(storageRef, files[0]);
+          uploadTask.on(
+            "state_changed",
+            (snapshot) => {
+              const prog = Math.round(
+                (snapshot.bytesTransferred / snapshot.totalBytes) * 100
+              );
+            },
+            (error) => {
+              console.error("Photo upload failed:", error);
+            },
+            () => {
+              getDownloadURL(uploadTask.snapshot.ref).then((url) => {
+                setProfile((prevProfile) => ({
+                  ...prevProfile,
+                  profile_img_url: url,
+                }));
+                axios.post('/api/update-pfp', 
+                  { profile_img_url: url },
+                  {
+                    headers: {
+                      "Content-Type": "application/json",
+                      "Authorization": `Bearer ${user.accessToken}`,
+                    },
+                  })
+                  .then(response => {
+                    console.log("Profile picture updated successfully:", response.data);
+                  })
+                  .catch(error => {
+                    console.error("Error updating profile picture:", error);
+                  });
+              });
+            }
+          );
+        })
+        .catch((err) => console.error(err));
+    }
     setOpened(false);
   };
 
@@ -225,7 +293,7 @@ const Personal = ({ loggedIn, email }) => {
             </div>
 
             <div className='followers'>
-              <Link href="/platform/network">{profile.follower_count} connections</Link>
+              <Link href="/platform/network" style={{ color: "#747474", fontWeight: "bold"}}>{profile.follower_count} connections</Link>
               {/* <p>{profile.following_count} following</p> */}
             </div>
             
@@ -236,8 +304,9 @@ const Personal = ({ loggedIn, email }) => {
                     // padding: "10px 15px",
                     // backgroundColor: "rgba(189, 189, 189, 1)",
                     // borderRadius: "20px",
-                    color: "red",
+                    color: "#FF7C7C",
                     textDecoration: "underline",
+                    fontWeight: "bold"
                   }}
                   onClick={() => logout()}
                   href="/"

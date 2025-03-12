@@ -2,7 +2,7 @@
 
 import React, { useState, lazy, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import axios from 'axios';
 import useSWR from 'swr';          // <-- SWR import
 import { useAuth } from '@/components/auth-provider';
@@ -29,7 +29,7 @@ import {
 import '@mantine/core/styles/Button.css';
 import './navbar.css';
 import Catalog from './catalog';
-
+import OnboardingWrapper from "./(onboarding)/onboarding-wrapper";
 
 const SortDropdown = lazy(() => import("./sort-dropdown"));
 const FilterDropdown = lazy(() => import("./filter-dropdown"));
@@ -76,6 +76,8 @@ export default function Navbar() {
   const pathname = usePathname();
   const { user } = useAuth();
 
+  const searchParams = useSearchParams();
+
   // Local states for search UI
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState([]);
@@ -93,6 +95,7 @@ export default function Navbar() {
   const subjectOptions = ['AAS', 'ACC', 'ADABRD', 'AERO', 'AEROSP', 'AES', 'ALA', 'AMAS', 'AMCULT', 'ANATOMY', 'ANESTH', 'ANTHRARC', 'ANTHRBIO', 'ANTHRCUL', 'APPPHYS', 'ARABIC', 'ARCH', 'ARCHAM', 'ARMENIAN', 'ARTDES', 'ARTSADMN', 'ASIAN', 'ASIANLAN', 'ASIANPAM', 'ASTRO', 'AT', 'AUTO', 'BA', 'BARCELLO', 'BCOM', 'BCS', 'BE', 'BIOINF', 'BIOLCHEM', 'BIOLOGY', 'BIOMATLS', 'BIOMEDE', 'BIOPHYS', 'BIOSTAT', 'BL', 'BUSABRD', 'CANCBIO', 'CATALAN', 'CCS', 'CDB', 'CEE', 'CELLO', 'CHAMBER', 'CHE', 'CHEM', 'CHEMBIO', 'CJS', 'CLARINET', 'CLCIV', 'CLIMATE', 'CLLING', 'CMBIOL', 'CMPLXSYS', 'COGSCI', 'COMM', 'COMP', 'COMPFOR', 'COMPLIT', 'CONDUCT', 'CSE', 'CSP', 'CZECH', 'DANCE', 'DATASCI', 'DBLBASS', 'DENT', 'DENTHYG', 'DERM', 'DESCI', 'DIGITAL', 'DUTCH', 'EARLYMUS', 'EARTH', 'EAS', 'ECE', 'ECON', 'EDCURINS', 'EDUC', 'EEB', 'EECS', 'EER', 'EHS', 'ELI', 'EMERGMED', 'ENGLISH', 'ENGR', 'ENS', 'ENSCEN', 'ENTR', 'ENVIRON', 'EPID', 'ES', 'ESENG', 'FAMMED', 'FIN', 'FINENG', 'FLUTE', 'FPIANO', 'FRENCH', 'FTVM', 'GEOG', 'GERMAN', 'GREEK', 'GREEKMOD', 'GTBOOKS', 'GUITAR', 'HARP', 'HARPSCH', 'HBEHED', 'HBHEQ', 'HEBREW', 'HISTART', 'HISTORY', 'HMP', 'HONORS', 'HS', 'HUMGEN', 'HYGDCE', 'IMMUNO', 'INSTHUM', 'INTLRGN', 'INTLSTD', 'INTMED', 'INTPERF', 'INTPHARM', 'IOE', 'ISD', 'ISLAM', 'ITALIAN', 'JAZZ', 'JUDAIC', 'KINESLGY', 'KINSTUDY', 'KRSTD', 'LACS', 'LADINO', 'LATIN', 'LATINOAM', 'LAW', 'LING', 'LSWA', 'MACROMOL', 'MATH', 'MATSCIE', 'MBAN', 'MCDB', 'MECHENG', 'MEDADM', 'MEDCHEM', 'MEDPREP', 'MELANG', 'MEMS', 'MENAS', 'MFG', 'MICRBIOL', 'MIDEAST', 'MILSCI', 'MKT', 'MO', 'MOVESCI', 'MUSED', 'MUSEUMS', 'MUSIC', 'MUSICOL', 'MUSMETH', 'MUSPERF', 'MUSTHTRE', 'NATIVEAM', 'NAVARCH', 'NAVSCI', 'NERS', 'NEURO', 'NEUROL', 'NEUROSCI', 'NEUSURG', 'NURS', 'NUTR', 'OBOE', 'OBSTGYN', 'OPERA', 'OPHTH', 'ORALHEAL', 'ORGANLIT', 'ORGSTUDY', 'OTO', 'PAT', 'PATH', 'PEDDENT', 'PEDIAT', 'PERCUSS', 'PERSIAN', 'PHARMACY', 'PHARMSCI', 'PHIL', 'PHRMACOL', 'PHYSED', 'PHYSICS', 'PHYSIOL', 'PIANO', 'PIANOLP', 'PIBS', 'PMR', 'PNE', 'POLISH', 'POLSCI', 'PORTUG', 'PPE', 'PROSTHOD', 'PSYCH', 'PSYCHIAT', 'PUBHLTH', 'PUBPOL', 'QMSS', 'RACKHAM', 'RADONCO', 'RAV', 'RCARTS', 'RCASL', 'RCCORE', 'RCCWLIT', 'RCDRAMA', 'RCHUMS', 'RCIDIV', 'RCLANG', 'RCMUSIC', 'RCNSCI', 'RCSID', 'RCSTP', 'REEES', 'RELIGION', 'RESTORA', 'ROB', 'ROMLANG', 'ROMLING', 'RUSSIAN', 'SACREDMU', 'SCAND', 'SEAS', 'SI', 'SIADS', 'SLAVIC', 'SM', 'SOC', 'SPACE', 'SPANISH', 'STATS', 'STDABRD', 'STRATEGY', 'STS', 'SURGERY', 'SW', 'TCHNCLCM', 'TCS', 'THEORY', 'THTREMUS', 'TO', 'TROMBONE', 'TURKISH', 'UARTS', 'UC', 'UKR', 'UROLOGY', 'URP', 'UT', 'VIOLA', 'VIOLIN', 'VOICE', 'VOICELIT', 'WELLNESS', 'WGS', 'WMBA', 'WRITING', 'YIDDISH']
   const creditOptions = ["1", "2", "3", "4", "5+"]
   const distOptions = ['Bachelor of Science', 'Creative Expression (CE)', 'Experiential', 'First Year Writing (FYWR)', 'Humanities (HU)', 'Independent Study', 'Interdisciplinary (ID)', 'Language', 'Math &amp; Symbolic Analysis (MSA)', 'Natural Sciences (NS)', 'Quantitative Reasoning 1 (QR/1)', 'Quantitative Reasoning 2 (QR/2)', 'Race &amp; Ethnicity (R&amp;E)', 'Social Sciences (SS)']
+  const [showOnboardingPopup, setShowOnboardingPopup] = useState(searchParams.get("new") === "true");
 
   const premiumFilters = [
     "Career Relevance",
@@ -120,10 +123,14 @@ export default function Navbar() {
         : [...prev, filter] // Select
     );
   };
+  const handleClose = (e) => {
+    e.preventDefault()
+    setShowOnboardingPopup(false);
+  };
 
-  // const togglePremiumFilterPopup = (filter) => {
-  //   setShowPremiumPopup(true); 
-  // };
+  const togglePremiumFilterPopup = (filter) => {
+    setShowPremiumPopup(true); 
+  };
 
   // --- SWR for Filters ---
   const {
@@ -223,299 +230,306 @@ export default function Navbar() {
   }
 
   return (
-    <div className='main-grid'>
-      <div className='sidebar'>
-        <Image src='/images/full-logo-white.png' className='collage-header' />
-      </div>
+    <div>
+      {showOnboardingPopup && 
+        <div className="onboarding-overlay">
+          <OnboardingWrapper handleClose={handleClose}/>
+        </div>
+      }
+      <div className={`main-grid ${showOnboardingPopup ? "disabled" : ""}`}>
+        <div className='sidebar'>
+          <Image src='/images/full-logo-white.png' className='collage-header' />
+        </div>
 
-      {/* MOBILE TOP-BAR */}
-      {pathname === '/platform' && (
-        <div className='mobile-topbar'>
-          <img src={profImg} alt='Profile' className='mobile-profile-pic' />
+        {/* MOBILE TOP-BAR */}
+        {pathname === '/platform' && (
+          <div className='mobile-topbar'>
+            <img src={profImg} alt='Profile' className='mobile-profile-pic' />
 
-          <TextInput
-            styles={{
-              input: { backgroundColor: '#E4E4E4' },
-              section: { color: 'black' },
-              // root: { width: '100%' },
-            }}
-            onKeyDown={handleEnterKey}
-            value={search}
-            onChange={(e) => setSearch(e.currentTarget.value)}
-            leftSection={<IconSearch style={{ width: rem(16), height: rem(16) }} />}
-            radius='xl'
-            placeholder='Search...'
-          />
-
-          <Popover
-            width={300}
-            opened={mobileOpened}
-            closeOnClickOutside={false}
-            closeOnEscape={false}
-            onClose={() => setMobileOpened(false)}
-            trapFocus
-            position='bottom'
-            withArrow
-            shadow='md'
-          >
-            <Popover.Target>
-              <Button
-                styles={{
-                  root: {
-                    color: '#242424',
-                    fontWeight: 'normal',
-                    width: '90px',
-                  },
-                }}
-                variant='filled'
-                color='#E4E4E4'
-                radius='xl'
-                onClick={() => {
-                  if (!mobileOpened) {
-                    setMobileOpened(true);
-                  } else {
-                    setMobileOpened(false);
-                    setValue(filters);
-                  }
-                }}
-                leftSection={<IconAdjustmentsHorizontal style={{ width: rem(16), height: rem(16) }} />}
-                rightSection={opened ? <IconChevronUp size={14} /> : <IconChevronDown size={14} />}
-              />
-            </Popover.Target>
-            <Popover.Dropdown
+            <TextInput
               styles={{
-                dropdown: { color: 'black', backgroundColor: 'white' },
+                input: { backgroundColor: '#E4E4E4' },
+                section: { color: 'black' },
+                // root: { width: '100%' },
               }}
-              radius='md'
+              onKeyDown={handleEnterKey}
+              value={search}
+              onChange={(e) => setSearch(e.currentTarget.value)}
+              leftSection={<IconSearch style={{ width: rem(16), height: rem(16) }} />}
+              radius='xl'
+              placeholder='Search...'
+            />
+
+            <Popover
+              width={300}
+              opened={mobileOpened}
+              closeOnClickOutside={false}
+              closeOnEscape={false}
+              onClose={() => setMobileOpened(false)}
+              trapFocus
+              position='bottom'
+              withArrow
+              shadow='md'
             >
-              {/* Check if filters are loading or error */}
-              {filtersLoading && <Text>Loading filters...</Text>}
-              {filtersError && <Text color='red'>Error loading filters!</Text>}
-
-              <CheckboxGroup value={value} onChange={setValue}>
-                {fetchedFilters.map((category) => (
-                  <div key={category.category}>
-                    <Text ta='center'>{category.category}</Text>
-                    <div className='filter-borders'>
-                      <ScrollArea h={200} offsetScrollbars>
-                        {category.filters.map((f) => (
-                          <Checkbox
-                            key={f.filter_name}
-                            value={f.filter_name}
-                            label={f.filter_value}
-                          />
-                        ))}
-                      </ScrollArea>
-                    </div>
-                  </div>
-                ))}
-              </CheckboxGroup>
-
-              <div className='filters-footer'>
-                <div className='confirm-button'>
-                  <Button
-                    styles={{ root: { color: 'black' } }}
-                    variant='filled'
-                    color='#D9D9D9'
-                    radius='xl'
-                    onClick={() => {
-                      setFilters(value);
+              <Popover.Target>
+                <Button
+                  styles={{
+                    root: {
+                      color: '#242424',
+                      fontWeight: 'normal',
+                      width: '90px',
+                    },
+                  }}
+                  variant='filled'
+                  color='#E4E4E4'
+                  radius='xl'
+                  onClick={() => {
+                    if (!mobileOpened) {
+                      setMobileOpened(true);
+                    } else {
                       setMobileOpened(false);
-                    }}
-                    size='xs'
-                  >
-                    Confirm
-                  </Button>
-                </div>
-                <div className='cancel-button'>
-                  <Button
-                    styles={{ root: { color: 'black' } }}
-                    variant='filled'
-                    color='#D9D9D9'
-                    radius='xl'
-                    onClick={() => {
-                      setValue([]);
-                    }}
-                    size='xs'
-                  >
-                    Clear All
-                  </Button>
-                </div>
-              </div>
-            </Popover.Dropdown>
-          </Popover>
-        </div>
-      )}
-
-      {/* DESKTOP NAVBAR */}
-      <div className='navbar'>
-        <Group grow justify='space-between' style={{ width: '100%' }}>
-          {pathname === '/platform' && (
-            <>
-              <TextInput
+                      setValue(filters);
+                    }
+                  }}
+                  leftSection={<IconAdjustmentsHorizontal style={{ width: rem(16), height: rem(16) }} />}
+                  rightSection={opened ? <IconChevronUp size={14} /> : <IconChevronDown size={14} />}
+                />
+              </Popover.Target>
+              <Popover.Dropdown
                 styles={{
-                  input: { backgroundColor: '#E4E4E4' },
-                  section: { color: 'black' },
-                  root: { width: '40%', minWidth: '10vw', marginLeft: '30px' },
+                  dropdown: { color: 'black', backgroundColor: 'white' },
                 }}
-                onKeyDown={handleEnterKey}
-                value={search}
-                onChange={(e) => setSearch(e.currentTarget.value)}
-                leftSection={<IconSearch style={{ width: rem(16), height: rem(16) }} />}
-                radius='xl'
-                placeholder='Search for a course, professor, subject, etc.'
-              />
-            </>
-          )}
-          <Group
-            gap='xs'
-            justify='right'
-            wrap="nowrap"
-            style={{ marginRight: '10px' }}
-          >
-            <Link
-              href='/platform'
-              className={`nav-link ${pathname === '/platform' ? 'active explore' : ''}`}
+                radius='md'
+              >
+                {/* Check if filters are loading or error */}
+                {filtersLoading && <Text>Loading filters...</Text>}
+                {filtersError && <Text color='red'>Error loading filters!</Text>}
+
+                <CheckboxGroup value={value} onChange={setValue}>
+                  {fetchedFilters.map((category) => (
+                    <div key={category.category}>
+                      <Text ta='center'>{category.category}</Text>
+                      <div className='filter-borders'>
+                        <ScrollArea h={200} offsetScrollbars>
+                          {category.filters.map((f) => (
+                            <Checkbox
+                              key={f.filter_name}
+                              value={f.filter_name}
+                              label={f.filter_value}
+                            />
+                          ))}
+                        </ScrollArea>
+                      </div>
+                    </div>
+                  ))}
+                </CheckboxGroup>
+
+                <div className='filters-footer'>
+                  <div className='confirm-button'>
+                    <Button
+                      styles={{ root: { color: 'black' } }}
+                      variant='filled'
+                      color='#D9D9D9'
+                      radius='xl'
+                      onClick={() => {
+                        setFilters(value);
+                        setMobileOpened(false);
+                      }}
+                      size='xs'
+                    >
+                      Confirm
+                    </Button>
+                  </div>
+                  <div className='cancel-button'>
+                    <Button
+                      styles={{ root: { color: 'black' } }}
+                      variant='filled'
+                      color='#D9D9D9'
+                      radius='xl'
+                      onClick={() => {
+                        setValue([]);
+                      }}
+                      size='xs'
+                    >
+                      Clear All
+                    </Button>
+                  </div>
+                </div>
+              </Popover.Dropdown>
+            </Popover>
+          </div>
+        )}
+
+        {/* DESKTOP NAVBAR */}
+        <div className='navbar'>
+          <Group grow justify='space-between' style={{ width: '100%' }}>
+            {pathname === '/platform' && (
+              <>
+                <TextInput
+                  styles={{
+                    input: { backgroundColor: '#E4E4E4' },
+                    section: { color: 'black' },
+                    root: { width: '40%', minWidth: '10vw', marginLeft: '30px' },
+                  }}
+                  onKeyDown={handleEnterKey}
+                  value={search}
+                  onChange={(e) => setSearch(e.currentTarget.value)}
+                  leftSection={<IconSearch style={{ width: rem(16), height: rem(16) }} />}
+                  radius='xl'
+                  placeholder='Search for a course, professor, subject, etc.'
+                />
+              </>
+            )}
+            <Group
+              gap='xs'
+              justify='right'
+              wrap="nowrap"
+              style={{ marginRight: '10px' }}
             >
-              Explore
-            </Link>
-            <Link
-              href='/platform/network'
-              className={`nav-link ${
-                pathname.startsWith('/platform/network') ? 'active network' : ''
-              }`}
-            >
-              Network
-            </Link>
-            <Link
-              href='/platform/activity'
-              className={`nav-link ${
-                pathname.startsWith('/platform/activity') ? 'active activity' : ''
-              }`}
-            >
-              Activity
-            </Link>
-            <Link
-              href='/platform/alumni-mentor'
-              className={`nav-link ${pathname.startsWith('/platform/alumni-mentor') ? 'active mentor' : ''}`}
-            >
-              Mentor
-            </Link>
-            <Link
-              href='/platform/profile/my-profile'
-              className={`nav-link ${
-                pathname.startsWith('/platform/profile/my-profile') ? 'active profile' : ''
-              }`}
-            >
-              Profile
-            </Link>
-            {/* <Link href='/platform/settings' style={{ display: 'flex', alignItems: 'center' }}>
-              <IconSettings
-                className={`${
-                  pathname.startsWith('/platform/settings') ? 'active settings' : 'settings'
+              <Link
+                href='/platform'
+                className={`nav-link ${pathname === '/platform' ? 'active explore' : ''}`}
+              >
+                Explore
+              </Link>
+              <Link
+                href='/platform/network'
+                className={`nav-link ${
+                  pathname.startsWith('/platform/network') ? 'active network' : ''
                 }`}
-              />
-            </Link> */}
+              >
+                Network
+              </Link>
+              <Link
+                href='/platform/activity'
+                className={`nav-link ${
+                  pathname.startsWith('/platform/activity') ? 'active activity' : ''
+                }`}
+              >
+                Activity
+              </Link>
+              <Link
+                href='/platform/alumni-mentor'
+                className={`nav-link ${pathname.startsWith('/platform/alumni-mentor') ? 'active mentor' : ''}`}
+              >
+                Mentor
+              </Link>
+              <Link
+                href='/platform/profile/my-profile'
+                className={`nav-link ${
+                  pathname.startsWith('/platform/profile/my-profile') ? 'active profile' : ''
+                }`}
+              >
+                Profile
+              </Link>
+              {/* <Link href='/platform/settings' style={{ display: 'flex', alignItems: 'center' }}>
+                <IconSettings
+                  className={`${
+                    pathname.startsWith('/platform/settings') ? 'active settings' : 'settings'
+                  }`}
+                />
+              </Link> */}
+            </Group>
           </Group>
-        </Group>
-      </div>
-
-      {/* MOBILE FOOTER */}
-      <div className='mobile-footer'>
-        <Link
-          href='/platform'
-          className={`nav-link ${pathname === '/platform' ? 'active explore' : ''}`}
-        >
-          Explore
-        </Link>
-        <Link
-          href='/platform/network'
-          className={`nav-link ${
-            pathname.startsWith('/platform/network') ? 'active network' : ''
-          }`}
-        >
-          Network
-        </Link>
-        <Link
-          href='/platform/messages'
-          className={`nav-link ${
-            pathname.startsWith('/platform/messages') ? 'active messages' : ''
-          }`}
-        >
-          Activity
-        </Link>
-        <Link
-          href='/platform/profile/my-profile'
-          className={`nav-link ${
-            pathname.startsWith('/platform/profile/my-profile') ? 'active profile' : ''
-          }`}
-        >
-          Profile
-        </Link>
-      </div>
-
-      {/* Renders the search results (already fetched & cached via SWR) */}
-      {pathname === '/platform' && <>
-        {showPremiumPopup && <PremiumFeaturePopup onClose={() => setShowPremiumPopup(false)} />}
-          <div className='right-col explore-header'>
-            <div style={{ marginLeft: "30px" }}>
-              <Title order={1}>Explore Courses</Title>
-              <p>Take a look at courses that have been popular with your peers!</p>
-
-              <div className="filters" style={{ marginLeft: "0px" }}>
-                <FilterDropdown
-                  title="Credits"
-                  options={creditOptions}  // TODO: Hardcoded values
-                  selectedFilters={selectedCredits}
-                  setSelectedFilters={setSelectedCredits}
-                />
-
-                <FilterDropdown
-                  title="Subject"
-                  options={subjectOptions} // TODO: Hardcoded values
-                  selectedFilters={selectedSubjects}
-                  setSelectedFilters={setSelectedSubjects}
-                />
-
-                <button
-                  className={selectedFilters.includes("Major Requirement") ? "selected" : ""}
-                  onClick={() => toggleFilter("Major Requirement")}
-                >
-                  Major Requirement
-                </button>
-
-                <button
-                  className={selectedFilters.includes("Minor Requirement") ? "selected" : ""}
-                  onClick={() => toggleFilter("Minor Requirement")}
-                >
-                  Minor Requirement
-                </button>
-                
-                <FilterDropdown
-                  title="Distribution Requirement"
-                  options={distOptions} // TODO: Hardcoded values
-                  selectedFilters={selectedRequirement}
-                  setSelectedFilters={setSelectedRequirement}
-                />
-
-                <SortDropdown setSortOption={setSortOption} />
-              </div>
-
-              <div className="premium-filters">
-                {premiumFilters.map((filter) => (
-                  <button
-                    key={filter}
-                    className={`premium-button ${selectedPremiumFilters.includes(filter) ? "selected" : ""}`}
-                    onClick={() => togglePremiumFilter(filter)}
-                  >
-                    {filter}
-                  </button>
-                ))}
-              </div>
-            </div>
         </div>
-        <Catalog currData={filteredCourses} />
-      </>}
+        {/* MOBILE FOOTER */}
+        <div className='mobile-footer'>
+          <Link
+            href='/platform'
+            className={`nav-link ${pathname === '/platform' ? 'active explore' : ''}`}
+          >
+            Explore
+          </Link>
+          <Link
+            href='/platform/network'
+            className={`nav-link ${
+              pathname.startsWith('/platform/network') ? 'active network' : ''
+            }`}
+          >
+            Network
+          </Link>
+          <Link
+            href='/platform/messages'
+            className={`nav-link ${
+              pathname.startsWith('/platform/messages') ? 'active messages' : ''
+            }`}
+          >
+            Activity
+          </Link>
+          <Link
+            href='/platform/profile/my-profile'
+            className={`nav-link ${
+              pathname.startsWith('/platform/profile/my-profile') ? 'active profile' : ''
+            }`}
+          >
+            Profile
+          </Link>
+        </div>
+
+        {/* Renders the search results (already fetched & cached via SWR) */}
+        {pathname === '/platform' && <>
+          {showPremiumPopup && <PremiumFeaturePopup onClose={() => setShowPremiumPopup(false)} />}
+            <div className='right-col explore-header'>
+              <div style={{ marginLeft: "30px" }}>
+                <Title order={1}>Explore Courses</Title>
+                <p>Take a look at courses that have been popular with your peers!</p>
+                <br />
+                <p><b>Filter by:</b></p>
+                <div className="filters" style={{ marginLeft: "0px" }}>
+                  <FilterDropdown
+                    title="Credits"
+                    options={["1", "2", "3", "4", "4+"]}  // TODO: Hardcoded values
+                    selectedFilters={selectedCredits}
+                    setSelectedFilters={setSelectedCredits}
+                  />
+
+                  <FilterDropdown
+                    title="Subject"
+                    options={["AAS", "AERO", "ALA", "AMAS", "AMCULT"]} // TODO: Hardcoded values
+                    selectedFilters={selectedSubjects}
+                    setSelectedFilters={setSelectedSubjects}
+                  />
+
+                  <button
+                    className={selectedFilters.includes("Major Requirement") ? "selected" : ""}
+                    onClick={() => toggleFilter("Major Requirement")}
+                  >
+                    Major Requirement
+                  </button>
+
+                  <button
+                    className={selectedFilters.includes("Minor Requirement") ? "selected" : ""}
+                    onClick={() => toggleFilter("Minor Requirement")}
+                  >
+                    Minor Requirement
+                  </button>
+                  
+                  <FilterDropdown
+                    title="Distribution Requirement"
+                    options={["Natural Science", "Race & Ethnicity", "Social Science", "Humanities"]} // TODO: Hardcoded values
+                    selectedFilters={selectedRequirement}
+                    setSelectedFilters={setSelectedRequirement}
+                  />
+
+                  <SortDropdown setSortOption={setSortOption} />
+                </div>
+
+                <div className="explore-premium-filters">
+                  {premiumFilters.map((filter) => (
+                    <button
+                      key={filter}
+                      className={`explore-premium-button ${selectedPremiumFilters.includes(filter) ? "selected" : ""}`}
+                      onClick={() => togglePremiumFilter(filter)}
+                    >
+                      {filter}
+                    </button>
+                  ))}
+                </div>
+              </div>
+          </div>
+          <Catalog currData={currData} />
+        </>}
+      </div>
     </div>
   );
 }
