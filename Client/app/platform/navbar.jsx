@@ -216,9 +216,14 @@ export default function Navbar() {
         </div>
       }
       <div className={`main-grid ${showOnboardingPopup ? "disabled" : ""}`}>
-        <div className='sidebar'>
-          <Image src='/images/full-logo-white.png' className='collage-header' />
-        </div>
+        {/* <div className='sidebar'> */}
+          <Link href="/platform" 
+            // style={{width: "100%", display: "flex", flexDirection: "row", justifyContent: "center"}}
+            className='sidebar'
+          >
+            <Image src='/images/full-logo-white.png' className='collage-header'/>
+          </Link>
+        {/* </div> */}
 
         {/* MOBILE TOP-BAR */}
         {pathname === '/platform' && (
