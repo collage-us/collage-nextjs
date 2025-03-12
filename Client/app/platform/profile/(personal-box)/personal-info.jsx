@@ -236,8 +236,9 @@ const Personal = ({ loggedIn, email }) => {
                     // padding: "10px 15px",
                     // backgroundColor: "rgba(189, 189, 189, 1)",
                     // borderRadius: "20px",
-                    color: "red",
+                    color: "#FF7C7C",
                     textDecoration: "underline",
+                    fontWeight: "bold"
                   }}
                   onClick={() => logout()}
                   href="/"

@@ -80,7 +80,7 @@ def get_profile_settings():
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
         profile_query = """
-            SELECT full_name, major, minor, college, graduation_year, linkedin_url, enrollment_date
+            SELECT full_name, major, minor, college, graduation_year, linkedin_url, enrollment_date, credits_completed
             FROM users
             WHERE email=%s
         """
