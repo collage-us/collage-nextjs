@@ -139,7 +139,7 @@ def ai_alum_mentor():
     # Add professor data to user input
     professors_df = pd.read_csv("./collage_server/server/data/rmp.csv")
     professor_data = find_professors_in_query(query, professors_df)
-    # print(f"professor_data: {professor_data}\n")
+    user_input = f"user_input: {user_input}\n"
     if professor_data:
         user_input += (
             f"\n\nAccurate Professor Data in the Collage Database:\n{professor_data}\nForm response as sentences like an impressive"
@@ -155,7 +155,11 @@ def ai_alum_mentor():
     )
     user_input += f"Example: [Bobbi Scott](https://www.linkedin.com/in/anthony-wohlfeil) - Business Analyst at McKinsey & Company. "
     user_input += f"You should only check the the alumni, classes, clubs and students in your response are from UMich-Ann Arbor. Do not cite those in other schools.\n"
-
+    user_input += (
+        f"Check whether the webpage content accurately reflects user_input.\n"
+        "For example, those linkedin profiles with no mention of Google or "
+        "a company different from Google should not recommended if the user wants UMich alums in Google."
+    )
     response = collage_ai_agent(system_prompt, user_input)
 
     return jsonify({'response': response})
