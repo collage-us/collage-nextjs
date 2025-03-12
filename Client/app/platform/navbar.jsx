@@ -35,43 +35,6 @@ const SortDropdown = lazy(() => import("./sort-dropdown"));
 const FilterDropdown = lazy(() => import("./filter-dropdown"));
 const PremiumFeaturePopup = lazy(() => import("./(premium-popup)/premium-popup"));
 
-// --- SWR Fetchers ---
-async function filtersFetcher([url, token]) {
-  if (!url || !token) return [];
-
-  const response = await axios.post(
-    url,
-    { Filter: 'Filtering' },
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
-  return response.data;
-}
-
-async function searchFetcher([url, token, searchString, filters]) {
-  if (!url || !token) return { results: [] };
-
-  const response = await axios.post(
-    url,
-    {
-      search_string: searchString,
-      filters,
-    },
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
-  return response.data;
-}
-
-
 export default function Navbar() {
   const pathname = usePathname();
   const { user } = useAuth();
@@ -92,6 +55,7 @@ export default function Navbar() {
   const [selectedFilters, setSelectedFilters] = useState([]);
   const [showPremiumPopup, setShowPremiumPopup] = useState(false);
   const [filteredCourses, setFilteredCourses] = useState([]);
+  const [currData, setCurrData] = useState([]);
   const subjectOptions = ['AAS', 'ACC', 'ADABRD', 'AERO', 'AEROSP', 'AES', 'ALA', 'AMAS', 'AMCULT', 'ANATOMY', 'ANESTH', 'ANTHRARC', 'ANTHRBIO', 'ANTHRCUL', 'APPPHYS', 'ARABIC', 'ARCH', 'ARCHAM', 'ARMENIAN', 'ARTDES', 'ARTSADMN', 'ASIAN', 'ASIANLAN', 'ASIANPAM', 'ASTRO', 'AT', 'AUTO', 'BA', 'BARCELLO', 'BCOM', 'BCS', 'BE', 'BIOINF', 'BIOLCHEM', 'BIOLOGY', 'BIOMATLS', 'BIOMEDE', 'BIOPHYS', 'BIOSTAT', 'BL', 'BUSABRD', 'CANCBIO', 'CATALAN', 'CCS', 'CDB', 'CEE', 'CELLO', 'CHAMBER', 'CHE', 'CHEM', 'CHEMBIO', 'CJS', 'CLARINET', 'CLCIV', 'CLIMATE', 'CLLING', 'CMBIOL', 'CMPLXSYS', 'COGSCI', 'COMM', 'COMP', 'COMPFOR', 'COMPLIT', 'CONDUCT', 'CSE', 'CSP', 'CZECH', 'DANCE', 'DATASCI', 'DBLBASS', 'DENT', 'DENTHYG', 'DERM', 'DESCI', 'DIGITAL', 'DUTCH', 'EARLYMUS', 'EARTH', 'EAS', 'ECE', 'ECON', 'EDCURINS', 'EDUC', 'EEB', 'EECS', 'EER', 'EHS', 'ELI', 'EMERGMED', 'ENGLISH', 'ENGR', 'ENS', 'ENSCEN', 'ENTR', 'ENVIRON', 'EPID', 'ES', 'ESENG', 'FAMMED', 'FIN', 'FINENG', 'FLUTE', 'FPIANO', 'FRENCH', 'FTVM', 'GEOG', 'GERMAN', 'GREEK', 'GREEKMOD', 'GTBOOKS', 'GUITAR', 'HARP', 'HARPSCH', 'HBEHED', 'HBHEQ', 'HEBREW', 'HISTART', 'HISTORY', 'HMP', 'HONORS', 'HS', 'HUMGEN', 'HYGDCE', 'IMMUNO', 'INSTHUM', 'INTLRGN', 'INTLSTD', 'INTMED', 'INTPERF', 'INTPHARM', 'IOE', 'ISD', 'ISLAM', 'ITALIAN', 'JAZZ', 'JUDAIC', 'KINESLGY', 'KINSTUDY', 'KRSTD', 'LACS', 'LADINO', 'LATIN', 'LATINOAM', 'LAW', 'LING', 'LSWA', 'MACROMOL', 'MATH', 'MATSCIE', 'MBAN', 'MCDB', 'MECHENG', 'MEDADM', 'MEDCHEM', 'MEDPREP', 'MELANG', 'MEMS', 'MENAS', 'MFG', 'MICRBIOL', 'MIDEAST', 'MILSCI', 'MKT', 'MO', 'MOVESCI', 'MUSED', 'MUSEUMS', 'MUSIC', 'MUSICOL', 'MUSMETH', 'MUSPERF', 'MUSTHTRE', 'NATIVEAM', 'NAVARCH', 'NAVSCI', 'NERS', 'NEURO', 'NEUROL', 'NEUROSCI', 'NEUSURG', 'NURS', 'NUTR', 'OBOE', 'OBSTGYN', 'OPERA', 'OPHTH', 'ORALHEAL', 'ORGANLIT', 'ORGSTUDY', 'OTO', 'PAT', 'PATH', 'PEDDENT', 'PEDIAT', 'PERCUSS', 'PERSIAN', 'PHARMACY', 'PHARMSCI', 'PHIL', 'PHRMACOL', 'PHYSED', 'PHYSICS', 'PHYSIOL', 'PIANO', 'PIANOLP', 'PIBS', 'PMR', 'PNE', 'POLISH', 'POLSCI', 'PORTUG', 'PPE', 'PROSTHOD', 'PSYCH', 'PSYCHIAT', 'PUBHLTH', 'PUBPOL', 'QMSS', 'RACKHAM', 'RADONCO', 'RAV', 'RCARTS', 'RCASL', 'RCCORE', 'RCCWLIT', 'RCDRAMA', 'RCHUMS', 'RCIDIV', 'RCLANG', 'RCMUSIC', 'RCNSCI', 'RCSID', 'RCSTP', 'REEES', 'RELIGION', 'RESTORA', 'ROB', 'ROMLANG', 'ROMLING', 'RUSSIAN', 'SACREDMU', 'SCAND', 'SEAS', 'SI', 'SIADS', 'SLAVIC', 'SM', 'SOC', 'SPACE', 'SPANISH', 'STATS', 'STDABRD', 'STRATEGY', 'STS', 'SURGERY', 'SW', 'TCHNCLCM', 'TCS', 'THEORY', 'THTREMUS', 'TO', 'TROMBONE', 'TURKISH', 'UARTS', 'UC', 'UKR', 'UROLOGY', 'URP', 'UT', 'VIOLA', 'VIOLIN', 'VOICE', 'VOICELIT', 'WELLNESS', 'WGS', 'WMBA', 'WRITING', 'YIDDISH']
   const creditOptions = ["1", "2", "3", "4", "5+"]
   const distOptions = ['Bachelor of Science', 'Creative Expression (CE)', 'Experiential', 'First Year Writing (FYWR)', 'Humanities (HU)', 'Independent Study', 'Interdisciplinary (ID)', 'Language', 'Math &amp; Symbolic Analysis (MSA)', 'Natural Sciences (NS)', 'Quantitative Reasoning 1 (QR/1)', 'Quantitative Reasoning 2 (QR/2)', 'Race &amp; Ethnicity (R&amp;E)', 'Social Sciences (SS)']
@@ -100,11 +64,9 @@ export default function Navbar() {
   const premiumFilters = [
     "Career Relevance",
     "Likely to be Available",
-    "Light Workload",
     "Best with Friends",
-    "Interesting",
-    "Fun",
-    "Don’t Take"
+    "Major Requirement",
+    "Minor Requirement"
   ];
 
   const togglePremiumFilter = (filter) => {
@@ -132,34 +94,34 @@ export default function Navbar() {
     setShowPremiumPopup(true); 
   };
 
-  // --- SWR for Filters ---
-  const {
-    data: swrFilters,        // The fetched filters
-    error: filtersError,
-    isLoading: filtersLoading,
-  } = useSWR(
-    // Key: only fetch if user is present
-    user ? ['/api/filters', user.accessToken] : null,
-    filtersFetcher
-  );
+  const handleSearch = async () => {
+    if (user) {
+      try {
+        const response = await axios.post(
+          "/api/search",
+          {
+            search_string: search,
+            filters: filters,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${user.accessToken}`,
+            },
+          }
+        );
+        setCurrData(response.data.results);
+        setFilteredCourses(response.data.results);
+      } catch (error) {
+        console.error("Error fetching search results:", error);
+      }
+    }
+  };
+  
 
-  // We'll store them in a local variable (or you could store them in state if needed):
-  const fetchedFilters = swrFilters || [];
-
-  // --- SWR for Search ---
-  const {
-    data: searchData,        // The fetched search results
-    error: searchError,
-    isLoading: searchLoading,
-  } = useSWR(
-    // Key: only fetch if user is present
-    user ? ['/api/search', user.accessToken, search, filters] : null,
-    searchFetcher
-  );
-
-  // If the search endpoint returns { results: [...] }, we can destructure that:
-  const currData = searchData?.results;
-  // console.log(currData);
+  useEffect(() => {
+    handleSearch();
+  }, [filters, user]);
 
   const checkValidCredit = (item, credits) => {
     var ret_value = true;
@@ -198,10 +160,26 @@ export default function Navbar() {
     if(selectedRequirement.length > 0){
       temp_data = temp_data.filter(item => selectedRequirement.includes(item.req_name))
     }
+    if(selectedPremiumFilters.includes('Career Relevance')){
+
+    }
+    if(selectedPremiumFilters.includes('Likely to be Available')){
+
+    }
+    if(selectedPremiumFilters.includes('Best with Friends')){
+
+    }
+    if(selectedPremiumFilters.includes('Major Requirement')){
+      temp_data = temp_data.filter(item => item.major == true);
+    }
+    if(selectedPremiumFilters.includes('Minor Requirement')){
+      
+    }
+    console.log(selectedPremiumFilters)
     setFilteredCourses(temp_data);
 
     
-  }, [selectedCredits, selectedSubjects, selectedRequirement])
+  }, [selectedCredits, selectedSubjects, selectedRequirement, selectedPremiumFilters])
 
 
   useMemo(() => {
@@ -223,6 +201,7 @@ export default function Navbar() {
   // Called on Enter key in search input
   function handleEnterKey(e) {
     if (e.key === 'Enter') {
+      handleSearch();
       // Optionally do something here—SWR will already re-fetch whenever
       // `search` changes, so you might not need an explicit call.
       // console.log('Enter pressed, searching...');
@@ -301,28 +280,6 @@ export default function Navbar() {
                 }}
                 radius='md'
               >
-                {/* Check if filters are loading or error */}
-                {filtersLoading && <Text>Loading filters...</Text>}
-                {filtersError && <Text color='red'>Error loading filters!</Text>}
-
-                <CheckboxGroup value={value} onChange={setValue}>
-                  {fetchedFilters.map((category) => (
-                    <div key={category.category}>
-                      <Text ta='center'>{category.category}</Text>
-                      <div className='filter-borders'>
-                        <ScrollArea h={200} offsetScrollbars>
-                          {category.filters.map((f) => (
-                            <Checkbox
-                              key={f.filter_name}
-                              value={f.filter_name}
-                              label={f.filter_value}
-                            />
-                          ))}
-                        </ScrollArea>
-                      </div>
-                    </div>
-                  ))}
-                </CheckboxGroup>
 
                 <div className='filters-footer'>
                   <div className='confirm-button'>
@@ -478,35 +435,28 @@ export default function Navbar() {
                 <div className="filters" style={{ marginLeft: "0px" }}>
                   <FilterDropdown
                     title="Credits"
-                    options={["1", "2", "3", "4", "4+"]}  // TODO: Hardcoded values
+                    options={creditOptions}  // TODO: Hardcoded values
                     selectedFilters={selectedCredits}
                     setSelectedFilters={setSelectedCredits}
                   />
 
                   <FilterDropdown
                     title="Subject"
-                    options={["AAS", "AERO", "ALA", "AMAS", "AMCULT"]} // TODO: Hardcoded values
+                    options={subjectOptions} // TODO: Hardcoded values
                     selectedFilters={selectedSubjects}
                     setSelectedFilters={setSelectedSubjects}
                   />
 
                   <button
-                    className={selectedFilters.includes("Major Requirement") ? "selected" : ""}
-                    onClick={() => toggleFilter("Major Requirement")}
+                    className={selectedFilters.includes("Light Workload") ? "selected" : ""}
+                    onClick={() => toggleFilter("Light Workload")}
                   >
-                    Major Requirement
-                  </button>
-
-                  <button
-                    className={selectedFilters.includes("Minor Requirement") ? "selected" : ""}
-                    onClick={() => toggleFilter("Minor Requirement")}
-                  >
-                    Minor Requirement
+                    Light Workload
                   </button>
                   
                   <FilterDropdown
                     title="Distribution Requirement"
-                    options={["Natural Science", "Race & Ethnicity", "Social Science", "Humanities"]} // TODO: Hardcoded values
+                    options={distOptions} // TODO: Hardcoded values
                     selectedFilters={selectedRequirement}
                     setSelectedFilters={setSelectedRequirement}
                   />
@@ -527,7 +477,7 @@ export default function Navbar() {
                 </div>
               </div>
           </div>
-          <Catalog currData={currData} />
+          <Catalog currData={filteredCourses} />
         </>}
       </div>
     </div>

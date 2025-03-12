@@ -1,4 +1,4 @@
-import { Menu, Button, Checkbox, Stack } from "@mantine/core";
+import { Menu, Button, Checkbox, Stack, ScrollArea } from "@mantine/core";
 import React from "react";
 import dropdown from "/public/icons/dropdown.svg";
 import Image from "next/image";
@@ -26,16 +26,18 @@ const FilterDropdown = ({ title, options, selectedFilters, setSelectedFilters })
 
             <Menu.Dropdown className="filter-dropdown">
                 <Stack spacing={0} className="filter-stack">
-                    {options.map((option) => (
-                        <Menu.Item key={option} className="filter-item" onClick={() => handleFilterChange(option)}>
-                            <Checkbox
-                                className= "filter-checkbox"
-                                label={option}
-                                checked={selectedFilters.includes(option)}
-                                onChange={() => handleFilterChange(option)}
-                            />
-                        </Menu.Item>
-                    ))}
+                    <ScrollArea h={200} offsetScrollbars>
+                        {options.map((option) => (
+                            <Menu.Item key={option} className="filter-item" onClick={() => handleFilterChange(option)}>
+                                <Checkbox
+                                    className= "filter-checkbox"
+                                    label={option}
+                                    checked={selectedFilters.includes(option)}
+                                    onChange={() => handleFilterChange(option)}
+                                />
+                            </Menu.Item>
+                        ))}
+                    </ScrollArea>
                 </Stack>
             </Menu.Dropdown>
         </Menu>
