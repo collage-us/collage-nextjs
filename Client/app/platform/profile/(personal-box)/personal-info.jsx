@@ -2,6 +2,7 @@
 import { useAuth } from "@/components/auth-provider";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import "./personal-info.css";
 import { Popover, Group, Button, Text, rem, Select } from "@mantine/core";
 import { Dropzone, IMAGE_MIME_TYPE } from "@mantine/dropzone";
@@ -52,6 +53,7 @@ const Personal = ({ loggedIn, email }) => {
   const [imageFileName, setImageFileName] = useState("");
   const [imageFile, setImageFile] = useState();
   const [opened, setOpened] = useState(false);
+  const router = useRouter();
   const { user } = useAuth();
 
   useEffect(() => {
@@ -150,13 +152,15 @@ const Personal = ({ loggedIn, email }) => {
     setOpened(false);
   };
 
-  const logout = async () => {
+  const logout = async (e) => {
+    e.preventDefault();
     try {
       await auth.signOut();
-      const response = await axios.post(
+      await axios.post(
         "/api/logout",
         {},
         {
+          withCredentials: true,
           headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${user.accessToken}`,
@@ -164,7 +168,8 @@ const Personal = ({ loggedIn, email }) => {
         }
       );
       // console.log(response)
-      user.accessToken = "-1";
+      // user.accessToken = "-1";
+      router.push("/");
     } catch (error) {
       console.error("Eror on Sign out:", error);
     }
@@ -299,20 +304,22 @@ const Personal = ({ loggedIn, email }) => {
             
             {loggedIn && 
               <div className='logout'>
-                <Link
+                <button
                   style={{
                     // padding: "10px 15px",
                     // backgroundColor: "rgba(189, 189, 189, 1)",
                     // borderRadius: "20px",
                     color: "#FF7C7C",
                     textDecoration: "underline",
-                    fontWeight: "bold"
+                    fontWeight: "bold",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
                   }}
-                  onClick={() => logout()}
-                  href="/"
+                  onClick={logout}
                 >
                   logout
-                </Link>
+                </button>
               </div>
             }
           </div>

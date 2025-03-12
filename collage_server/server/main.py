@@ -250,8 +250,14 @@ def current_user_id():
 def logout():
     # verify_user()
     try:
-      auth.revoke_refresh_tokens(request.user["sub"])
-      return jsonify({"status": "success", "registered": False, "message": "logout successful"}), 200
+        auth.revoke_refresh_tokens(request.user["sub"])
+        response = jsonify({
+            "status": "success",
+            "registered": False,
+            "message": "logout successful"
+        })
+        unset_jwt_cookies(response)
+        return response, 200
     except Exception as e:
         return jsonify({"error signing out": str(e)}), 401
 
