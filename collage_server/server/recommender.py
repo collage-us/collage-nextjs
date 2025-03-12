@@ -181,12 +181,22 @@ def search_with_filters():
         user_id = user_info['db_user_id']
         cursor.execute("SELECT major, college from users WHERE user_id=%s", (user_id,))
         user_ed = cursor.fetchone()
-        user_major = user_ed['major']
+        user_majors = user_ed['major'].split(',')
         user_school = user_ed['college']
-        cursor.execute("""SELECT mr.course_id FROM majors m, major_requirements mr
-                      WHERE m.major_id=mr.major_id and m.major_name LIKE '%{s}%'""".format(s=user_major))
-        major_reqs = set([x['course_id'] for x in cursor.fetchall()])
-
+        major_query = """SELECT mr.course_id FROM majors m, major_requirements mr
+                      WHERE m.major_id=mr.major_id and ("""
+        for i, major in enumerate(user_majors):
+            if i > 0:
+                major_query = major_query + " OR "
+            major_query = major_query + "m.major_name LIKE '%" + major.strip() + "%'"
+        major_query = major_query + ")"
+        print(major_query)
+            
+        cursor.execute(major_query)
+        found_classes = cursor.fetchall()
+        print(found_classes)
+        major_reqs = set([x['course_id'] for x in found_classes])
+        print(major_reqs)
         if not results:
             return jsonify({"error": "No results found"}), 404  # Handle empty query results
 
