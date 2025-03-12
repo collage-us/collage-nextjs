@@ -7,7 +7,7 @@ const nextConfig = {
           {
               source: '/api/:path*', // Match all routes starting with "/api/"
               destination: isProd
-                ? 'https://collage-backend-flask-meq4l.ondigitalocean.app/api/:path*'
+                ? 'https://collage-backend-jfdwh.ondigitalocean.app/api/:path*'
                 : 'http://localhost:8001/api/:path*', // Proxy to backend
           },
       ];
