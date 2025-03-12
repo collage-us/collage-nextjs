@@ -126,6 +126,7 @@ export default function Profile() {
                 searchable
                 value={editedProfile[key] || []}
                 onChange={(value) => handleChange(key, value)}
+                maxValues={3}
                 styles={{
                   dropdown: {
                     zIndex: 1100, // Ensure dropdown is above popups
