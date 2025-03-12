@@ -126,7 +126,7 @@ const Signup = () => {
           },
         }
       );
-      router.replace("/platform");
+      router.replace("/platform?new=true");
     } catch (error) {
       console.error(
         "Error during signup:",

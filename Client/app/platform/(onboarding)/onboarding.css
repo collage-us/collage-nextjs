@@ -1,0 +1,100 @@
+.onboarding-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 70px;
+    gap: 32px;
+
+    border-radius: 50px;
+    border: 1px solid #000;
+    width: 600px;  /* Set a fixed width */
+    min-width: 600px;
+    max-width: 600px;
+    background: #fff;
+}
+
+.onboarding-skip-button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.onboarding-skip-button {
+    background: none;
+    border: none;
+    color: #747474;
+    cursor: pointer;
+}
+
+.onboarding-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.onboarding-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 20px;
+}
+
+.onboarding-footer-buttons {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.onboarding-footer-buttons.single-button {
+    justify-content: flex-end; /* Aligns "Next" to the right when "Back" isn't present */
+}
+
+.onboarding-footer-buttons.double-button {
+    justify-content: space-between; /* Keeps "Back" and "Next" spread apart */
+}
+
+.onboarding-button {
+    display: flex;
+    padding: 0.4rem 0.6rem;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    gap: 6px;
+    background: none;
+    border: 1.5px solid #000;
+}
+
+.onboarding-button:hover {
+    cursor: pointer;
+    transform: scale(1.05) perspective(1px);
+}
+
+
+/*
+Onboarding One
+*/
+
+.onboarding-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 100%;
+    gap: 10px;
+}
+
+.onboarding-image {
+    border-radius: 20px;
+    border: 1px solid #000;
+    width: 100%;
+}
+
+.onboarding-five-images {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    width: 100%;
+    max-width: 48%;
+}

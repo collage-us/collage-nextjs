@@ -11,6 +11,19 @@ a:link, a:visited {
   color: black;
 }
 
+.onboarding-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  /* background: #fff; */
+  z-index: 9999; /* make sure it appears on top */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .main-grid {
   height: 100%;
   width: 100%;
@@ -19,6 +32,12 @@ a:link, a:visited {
   grid-template-rows: 80px;
 }
 
+.main-grid.disabled {
+  pointer-events: none;
+  overflow: hidden;
+  height: 100vh;
+  filter: blur(1px);
+}
 
 .navbar {
   grid-row-start: 1;
