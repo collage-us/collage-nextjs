@@ -114,25 +114,25 @@ def search_with_filters():
         return jsonify({"error": "Invalid or missing JSON body"}), 400
 
     user_major = data.get('user_major', '').lower()
-    filters = data.get('filters', [])
+    # filters = data.get('filters', [])
     search_string = data.get('search_string', "").lower()
-    print("🔎 Extracted Fields:", {"user_major": user_major, "filters": filters, "search_string": search_string})
+    # print("🔎 Extracted Fields:", {"user_major": user_major, "filters": filters, "search_string": search_string})
 
-    # Build filters into the SQL query
-    filter_class_conditions = []
-    filter_credit_conditions = []
+    # # Build filters into the SQL query
+    # filter_class_conditions = []
+    # filter_credit_conditions = []
 
-    for filter_item in filters:
-        if filter_item.startswith('s'):  # Subject filter
-            subject = filter_item[1:]
-            filter_class_conditions.append(f"class_topic = '{subject}'")
-        elif filter_item.startswith('c'):  # Credit hours filter
-            credit_hour = filter_item[1:]
-            credit_hour = int(credit_hour.split()[0])
-            filter_credit_conditions.append(f"credit_hours = {credit_hour}")
+    # for filter_item in filters:
+    #     if filter_item.startswith('s'):  # Subject filter
+    #         subject = filter_item[1:]
+    #         filter_class_conditions.append(f"class_topic = '{subject}'")
+    #     elif filter_item.startswith('c'):  # Credit hours filter
+    #         credit_hour = filter_item[1:]
+    #         credit_hour = int(credit_hour.split()[0])
+    #         filter_credit_conditions.append(f"credit_hours = {credit_hour}")
 
-    class_clause = f"({' OR '.join(filter_class_conditions)})" if filter_class_conditions else ""
-    credit_clause = f"({' OR '.join(filter_credit_conditions)})" if filter_credit_conditions else ""
+    # class_clause = f"({' OR '.join(filter_class_conditions)})" if filter_class_conditions else ""
+    # credit_clause = f"({' OR '.join(filter_credit_conditions)})" if filter_credit_conditions else ""
 
     # Add search_string condition
     search_conditions = []
@@ -146,10 +146,10 @@ def search_with_filters():
 
     # Combine all conditions
     where_conditions = []
-    if class_clause:
-        where_conditions.append(class_clause)
-    if credit_clause:
-        where_conditions.append(credit_clause)
+    # if class_clause:
+    #     where_conditions.append(class_clause)
+    # if credit_clause:
+    #     where_conditions.append(credit_clause)
     if search_clause:
         where_conditions.append(search_clause)
 
@@ -158,7 +158,7 @@ def search_with_filters():
     # Query to retrieve course details along with the count of users who saved each course
     query = f"""
         SELECT
-            c.course_id, c.course_code, c.credit_hours, c.course_name, c.class_topic, c.icon_url,
+            c.course_id, c.course_code, c.credit_hours, c.course_name, c.class_topic, c.req_name, c.icon_url,
             c.total_rating, c.num_ratings, c.tag_1, c.tag_2, c.tag_3, c.tag_4, c.tag_5,
             COUNT(sc.user_id) AS save_count
         FROM courses c
