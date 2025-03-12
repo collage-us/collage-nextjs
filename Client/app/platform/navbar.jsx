@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, lazy } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import axios from 'axios';
@@ -17,6 +17,7 @@ import {
   Group,
   Text,
   Image,
+  Title,
 } from '@mantine/core';
 import {
   IconSearch,
@@ -28,6 +29,11 @@ import {
 import '@mantine/core/styles/Button.css';
 import './navbar.css';
 import Catalog from './catalog';
+
+
+const SortDropdown = lazy(() => import("./sort-dropdown"));
+const FilterDropdown = lazy(() => import("./filter-dropdown"));
+const PremiumFeaturePopup = lazy(() => import("./(premium-popup)/premium-popup"));
 
 // --- SWR Fetchers ---
 async function filtersFetcher([url, token]) {
@@ -76,6 +82,43 @@ export default function Navbar() {
   const [value, setValue] = useState([]); // used for temporary filter UI
   const [opened, setOpened] = useState(false);
   const [mobileOpened, setMobileOpened] = useState(false);
+  const [sortOption, setSortOption] = useState("");
+  const [selectedCredits, setSelectedCredits] = useState([]);
+  const [selectedSubjects, setSelectedSubjects] = useState([]);
+  const [selectedRequirement, setSelectedRequirement] = useState([]);
+  const [selectedPremiumFilters, setSelectedPremiumFilters] = useState([]);
+  const [selectedFilters, setSelectedFilters] = useState([]);
+  const [showPremiumPopup, setShowPremiumPopup] = useState(false);
+  const premiumFilters = [
+    "Career Relevance",
+    "Likely to be Available",
+    "Light Workload",
+    "Best with Friends",
+    "Interesting",
+    "Fun",
+    "Don’t Take"
+  ];
+
+  const togglePremiumFilter = (filter) => {
+    setSelectedPremiumFilters((prevSelected) =>
+      prevSelected.includes(filter)
+        ? prevSelected.filter((t) => t !== filter)
+        : [...prevSelected, filter]
+    );
+  };
+  //TODO: onclick = togglePremiumFilter() is user is premium user
+
+  const toggleFilter = (filter) => {
+    setSelectedFilters((prev) =>
+      prev.includes(filter)
+        ? prev.filter((item) => item !== filter) // Deselect
+        : [...prev, filter] // Select
+    );
+  };
+
+  const togglePremiumFilterPopup = (filter) => {
+    setShowPremiumPopup(true); 
+  };
 
   // --- SWR for Filters ---
   const {
@@ -261,104 +304,6 @@ export default function Navbar() {
                 radius='xl'
                 placeholder='Search for a course, professor, subject, etc.'
               />
-              <Popover
-                width={300}
-                opened={opened}
-                closeOnClickOutside={false}
-                closeOnEscape={false}
-                onClose={() => setOpened(false)}
-                trapFocus
-                position='bottom'
-                withArrow
-                shadow='md'
-              >
-                <Popover.Target>
-                  <Button
-                    styles={{
-                      root: {
-                        color: '#242424',
-                        fontWeight: 'normal',
-                        padding: '0'
-                      },
-                    }}
-                    variant='filled'
-                    color='#E4E4E4'
-                    radius='xl'
-                    onClick={() => {
-                      if (!opened) {
-                        setOpened(true);
-                      } else {
-                        setOpened(false);
-                        setValue(filters);
-                      }
-                    }}
-                    rightSection={
-                      opened ? <IconChevronUp size={14} /> : <IconChevronDown size={14} />
-                    }
-                  >
-                    <IconAdjustmentsHorizontal style={{ width: rem(16), height: rem(16) }} />
-                  </Button>
-                </Popover.Target>
-                <Popover.Dropdown
-                  styles={{
-                    dropdown: { color: 'black', backgroundColor: 'white' },
-                  }}
-                  radius='md'
-                >
-                  {filtersLoading && <Text>Loading filters...</Text>}
-                  {filtersError && <Text color='red'>Error loading filters!</Text>}
-
-                  <CheckboxGroup value={value} onChange={setValue}>
-                    {fetchedFilters.map((category) => (
-                      <div key={category.category}>
-                        <Text ta='center'>{category.category}</Text>
-                        <div className='filter-borders'>
-                          <ScrollArea h={200} offsetScrollbars>
-                            {category.filters.map((f) => (
-                              <Checkbox
-                                key={f.filter_name}
-                                value={f.filter_name}
-                                label={f.filter_value}
-                              />
-                            ))}
-                          </ScrollArea>
-                        </div>
-                      </div>
-                    ))}
-                  </CheckboxGroup>
-                  <div className='filters-footer'>
-                    <div className='confirm-button'>
-                      <Button
-                        styles={{ root: { color: 'black' } }}
-                        variant='filled'
-                        color='#D9D9D9'
-                        radius='xl'
-                        onClick={() => {
-                          setFilters(value);
-                          setOpened(false);
-                        }}
-                        size='xs'
-                      >
-                        Confirm
-                      </Button>
-                    </div>
-                    <div className='cancel-button'>
-                      <Button
-                        styles={{ root: { color: 'black' } }}
-                        variant='filled'
-                        color='#D9D9D9'
-                        radius='xl'
-                        onClick={() => {
-                          setValue([]);
-                        }}
-                        size='xs'
-                      >
-                        Clear All
-                      </Button>
-                    </div>
-                  </div>
-                </Popover.Dropdown>
-              </Popover>
             </>
           )}
           <Group
@@ -449,7 +394,67 @@ export default function Navbar() {
       </div>
 
       {/* Renders the search results (already fetched & cached via SWR) */}
-      {pathname === '/platform' && <Catalog currData={currData} />}
+      {pathname === '/platform' && <>
+        {showPremiumPopup && <PremiumFeaturePopup onClose={() => setShowPremiumPopup(false)} />}
+          <div className='right-col explore-header'>
+            <div style={{ marginLeft: "30px" }}>
+              <Title order={1}>Explore Courses</Title>
+              <p>Take a look at courses that have been popular with your peers!</p>
+
+              <div className="filters" style={{ marginLeft: "0px" }}>
+                <FilterDropdown
+                  title="Credits"
+                  options={["1", "2", "3", "4", "4+"]}  // TODO: Hardcoded values
+                  selectedFilters={selectedCredits}
+                  setSelectedFilters={setSelectedCredits}
+                />
+
+                <FilterDropdown
+                  title="Subject"
+                  options={["AAS", "AERO", "ALA", "AMAS", "AMCULT"]} // TODO: Hardcoded values
+                  selectedFilters={selectedSubjects}
+                  setSelectedFilters={setSelectedSubjects}
+                />
+
+                <button
+                  className={selectedFilters.includes("Major Requirement") ? "selected" : ""}
+                  onClick={() => toggleFilter("Major Requirement")}
+                >
+                  Major Requirement
+                </button>
+
+                <button
+                  className={selectedFilters.includes("Minor Requirement") ? "selected" : ""}
+                  onClick={() => toggleFilter("Minor Requirement")}
+                >
+                  Minor Requirement
+                </button>
+                
+                <FilterDropdown
+                  title="Distribution Requirement"
+                  options={["Natural Science", "Race & Ethnicity", "Social Science", "Humanities"]} // TODO: Hardcoded values
+                  selectedFilters={selectedRequirement}
+                  setSelectedFilters={setSelectedRequirement}
+                />
+
+                <SortDropdown setSortOption={setSortOption} />
+              </div>
+
+              <div className="premium-filters">
+                {premiumFilters.map((filter) => (
+                  <button
+                    key={filter}
+                    className={`premium-button ${selectedPremiumFilters.includes(filter) ? "selected" : ""}`}
+                    onClick={() => togglePremiumFilterPopup(filter)}
+                  >
+                    {filter}
+                  </button>
+                ))}
+              </div>
+            </div>
+        </div>
+        <Catalog currData={currData} />
+      </>}
     </div>
   );
 }

@@ -30,7 +30,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "Show me alumni who work at McKinsey as a Business Analyst.",
     "What clubs should I join as a Pre-Law Transfer Student?",
     "Who is Max Feldman, CEO of Collage?",
-    "Who is the instructor of EECS 281?",
+    "What is EECS 281 and who is the instructor?",
     "Are there any alumni in the game industry who were not Computer Science majors?",
   ];
 
@@ -113,7 +113,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     <div>
       <div className="premium-warning-banner">
         <h1 className="limited-premium-text-h1">
-          Here’s a sneak peek into a premium feature!
+          Here's a sneak peek into a premium feature!
         </h1>
         <p className="limited-premium-text-p">
           Limited time free Collage Premium feature, try it while you can!
@@ -154,12 +154,12 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
             src="/icons/black-mentor.svg"
             style={{ width: "30px", height: "30px", marginRight: "5px" }}
           />
-          AI Alumni Mentor
+          AI Mentor
         </div>
 
         <div className="mentor-subheader-container">
           Understand the secrets to success in college and beyond with our AI
-          Mentor! We've trained our AI on the career journeys of thousands of
+          Mentor! We've built our AI on the career journeys of thousands of
           alumni and students across diverse industries. Discover the strategies
           they used to succeed in their education and career, and use those
           insights to pave your own path to success.
