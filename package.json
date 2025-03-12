@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@mantine/dates": "^7.17.1",
+    "tinycolor2": "^1.6.0"
+  }
+}
