@@ -26,12 +26,12 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   const { user } = useAuth();
 
   const placeholderQuestions = [
-    "What careers did alumni who loved EECS 281 go into?",
     "Show me alumni who work at McKinsey as a Business Analyst.",
-    "What clubs should I join as a Pre-Law Transfer Student?",
-    "Who is Max Feldman, CEO of Collage?",
-    "What is EECS 281 and who is the instructor?",
+    "What careers did alumni who were EECS 485 IA go into?",
     "Are there any alumni in the game industry who were not Computer Science majors?",
+    "Who is Max Feldman, CEO of Collage?",
+    "What is Michigan Hackers?",
+    "What is EECS 281 and who is the instructor?",
   ];
 
   const image_paths = [
