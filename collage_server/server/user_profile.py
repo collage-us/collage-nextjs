@@ -47,10 +47,10 @@ def update_pfp():
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
         update_query = """
-                    UPDATE users SET profile_img_url = %s WHERE email = %s
+                    UPDATE users SET profile_img_url = %s WHERE user_id = %s
                 """
         cursor.execute(
-            update_query, (data['profile_img_url'], email))
+            update_query, (data['profile_img_url'], user_id))
     connection.commit()
     # also send back any other needed information later
     return jsonify(success=True), 200
