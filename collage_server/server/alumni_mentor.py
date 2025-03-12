@@ -141,7 +141,11 @@ def ai_alum_mentor():
     professor_data = find_professors_in_query(query, professors_df)
     # print(f"professor_data: {professor_data}\n")
     if professor_data:
-        user_input += f"\n\nAccurate Professor Data in the Collage Database:\n{professor_data}\nForm response as sentences like an impressive 96% of students would take their classes again\n"
+        user_input += (
+            f"\n\nAccurate Professor Data in the Collage Database:\n{professor_data}\nForm response as sentences like an impressive"
+            "96% of students would take their classes again. "
+            "Always give a clear recommendation that's either \"I recommend\" or \"I don't recommend based on Collage's own data.\""
+        )
 
     user_input += f"\nExtracted information from webpages:\n{page_summaries}\n"
     user_input += f"Previous conversation history:\n{history_text}\n"
