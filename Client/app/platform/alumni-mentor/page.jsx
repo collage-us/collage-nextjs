@@ -29,9 +29,9 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
     "Show me alumni who work at McKinsey as a Business Analyst.",
     "What careers did alumni who were EECS 485 IA go into?",
     "Are there any alumni in the game industry who were not Computer Science majors?",
-    "Who is Max Feldman, CEO of Collage?",
+    "How are Professor Peter Chen and Lecturer Sindhu Kutty rated by students? Should I consider take their classes?",
     "What is Michigan Hackers?",
-    "What is EECS 281 and who is the instructor?",
+    "Who is Max Feldman, CEO of Collage?",
   ];
 
   const image_paths = [

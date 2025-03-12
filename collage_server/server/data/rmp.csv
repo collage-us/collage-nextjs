@@ -1,0 +1,4097 @@
+name,department,rating (out of 5),num_ratings,would_take_again_pct,level_of_difficulty (out of 5)
+William (Bill) Arthur,Electrical Engineering & Computer Science,4.5,84,88%,2.8
+Mark Fredrickson,Statistics,2.9,33,43%,3.3
+Giorgio Bertellini,Film,4.2,12,100%,2.8
+Karen Staller,Social Work,4,8,84%,3.6
+Jesse Capecelatro,Mechanical Engineering,3.4,8,50%,3.4
+Sue Savas,Social Work,4.3,6,84%,3.2
+Eric Rosen,Linguistics,2.2,5,40%,2.4
+Robert Ortega,Social Work,2.4,4,34%,3.3
+Shawn Welch,English,4,4,50%,1.5
+John Ryan,Communication Studies,1.5,2,0%,2.5
+Toafu Discord,Computer Science,4.8,16,94%,2
+Rachel Goldman,Materials Engineering,1.1,29,0%,3.3
+Tian Mi,Mechanical Engineering,4,4,75%,3.3
+Javier Cravino,Economics,1.8,60,34%,4.2
+Derek Vaillant,Communication,2.4,54,10%,4
+Tony Hessenthaler,Spanish,5,40,100%,2.3
+Eleanor Clowney,Biology,1.8,29,18%,4.6
+Leland Pierce,Electrical Engineering & Computer Science,2.8,15,54%,2.7
+Jill Haenfler,Biology,3.4,50,61%,3.2
+Mandeta Gjata,French,5,9,100%,3.1
+Chathuri Pathirage,Chemistry,2.8,4,50%,2.8
+Chris Proulx,Economics,2.4,234,35%,3.9
+Yaron Eliav,Near Eastern Studies,4.2,104,82%,2.9
+Fred Terry,Electrical Engineering,2.9,104,23%,4.1
+Catherine Brown,Spanish,4.1,36,67%,3.1
+Tim Smith,Aerospace Studies,3.2,14,60%,3
+Cathy Shakespeare,Accounting,4.2,7,84%,2.4
+Kartik Prasanna,Mathematics,4.5,7,100%,3.6
+Odest Chadwicke Jenkins,Computer Science,3.6,5,80%,4
+Tracy Zeman,English,3.8,5,80%,2.4
+Annah Macha,Engineering,1,4,0%,3.5
+Ishan Joshi,Political Science,4.2,98,79%,2.5
+John Snodgrass,Psychology,2.5,91,33%,3.4
+Mohammed Akaaboune,Biology,2.6,38,38%,3.1
+Michael Weiss,Mathematics,4.4,21,91%,3.7
+David BARTLEY,Chemistry,4.8,18,100%,2.6
+Noha Beydoun,English,5,16,100%,2.1
+Amy Shell-Gellasch,Mathematics,2,2,50%,4.5
+Matthew McManus,Political Science,4,29,76%,2.9
+Esteban Peralta,Economics,4.6,27,89%,2.5
+Alicia Ventresca-Miller,Anthropology,1.7,7,15%,3.9
+Michael Mueller,Mathematics,2.5,2,50%,2
+Nadiya Fink,Statistics,2.3,105,28%,3.8
+Alicia Romero,Statistics,3.2,122,48%,3.1
+Jonathan Marwil,History,3.1,119,41%,4.1
+Adam Simon,Earth Science,4.2,43,68%,2.6
+Gabriela Marcu,Information Science,1.7,18,17%,3.1
+Yasmin Moll,Anthropology,4.6,8,100%,3.4
+Jefferson Yarce,Geology,4,8,75%,2.6
+Marisa Eisenberg,Public Health,3.3,7,86%,2.9
+Matthew Lassiter,History,4.1,67,94%,3.6
+David Caron,French,4.2,21,34%,2.2
+George Halow,Aerospace Studies,4.3,17,83%,1.9
+Pauline Jones,Political Science,3.2,17,59%,2.5
+Mohammad Alhawary,Near Eastern Studies,4.1,14,72%,3.1
+Paul Zimmerman,Chemistry,2.4,11,23%,4.1
+Jason Hall,Finance,2.7,10,40%,4.2
+Adam Stevenson,Economics,3.6,208,67%,3.5
+Edward Cho,Economics,4.6,155,91%,3.1
+Nicole Tuttle,Chemistry,3.6,67,66%,3.8
+Aric Knuth,English,4.2,62,92%,3.7
+Hilary Archbold,MolecularCellularDev Biology,2.6,9,34%,4.7
+David Garmire,Electrical amp Comp. Engineering,2,6,50%,3.2
+Aaron Pixton,Mathematics,5,51,93%,3.4
+Allison Lamanna,Chemistry,3.3,26,68%,3.7
+Mrinalini Sinha,History,3.9,19,67%,3.4
+Henriette Elvang,Physics,4.9,18,100%,3.2
+Silvia Grzeskowiak,German,4.5,11,82%,2.6
+Sam Erman,History,3.6,5,40%,2.6
+Meagan Bardolph,English,5,3,100%,1.3
+Maciej Dudek,Economics,2.2,121,30%,3.3
+John Keane,Statistics,4.7,30,100%,2.7
+Rebecca Fantone,Chemistry,3.2,15,54%,2.7
+Mariya Zilberman,English,3.9,14,72%,2.6
+Scott Beal,English,4.6,13,86%,3
+Jen Steinorth,English,4.1,11,82%,2.9
+Luis Parra,Nursing,2.1,10,10%,2.6
+Nasreen Meah,Social Work,1,1,0%,4
+PJ McGann,Sociology,3.5,173,52%,3.4
+David Doris,Art History,3.9,34,56%,2.7
+Cole Meyer,Chemistry,5,21,100%,2.6
+Saquib Razak,Computer Science,5,14,100%,2.3
+Jeong Joon Park,Computer Science,2.2,10,20%,3.9
+Ruian Chen,Mathematics,4.6,5,100%,2.6
+Long Nguyen,Statistics,3.5,2,50%,3
+Michelle Orecchio,Spanish,4.8,74,100%,2.4
+Gideon Rothschild,Psychology,3.6,26,70%,3.3
+Vijay Pandiarajan,Business Administration,4.1,23,79%,2.8
+Mark Tucker,Art,4.3,20,78%,2
+Philip Arathoon,Mathematics,3.8,20,75%,3.9
+Andrew Tadd,Chemical Engineering,4.3,8,88%,2.4
+Charles Lwanga,Music,1.5,2,0%,3
+Carly Nowicki,Biology,3.7,45,78%,2.4
+Arthur Verhoogt,Classics,4.6,36,100%,1.4
+Leqi Zhu,Electrical Engineering & Computer Science,4.7,17,89%,3.1
+Brian Weeks,Communication Studies,5,8,100%,2.3
+Gina Brandolino,English,4.4,47,75%,3.2
+Oleg Zamulin,Economics,3.6,25,64%,4
+Yourdanis Sedarous,Linguistics,4.3,10,70%,2.6
+Stephen Pietromonaco,Mathematics,4.6,7,86%,2.7
+Lacey Knowles,Ecology & Evolutionary Biology,2.6,5,50%,1.8
+Heidi Packard,Accounting,4,2,100%,3
+Jacob Allgeier,Ecology & Evolutionary Biology,5,2,100%,2.5
+Marcus Ammerlaan,Biology,2.5,247,30%,3.6
+Benjamin Paloff,Comparative Literature,4.7,31,91%,3
+Libo Shan,Molecular/Cellular/Dev Biology,1.8,17,12%,4.6
+Daniel Weller,Physics,5,12,100%,2.1
+Michael Nebeling,Information Science,3,6,50%,1.7
+Anne Manuel,Political Science,3.4,73,70%,3
+Benjamin Zamzow,Economics,4.4,66,81%,2.9
+Vadim Besprozvany,Information Science,3.2,49,58%,3.9
+Catherine Marquardt,German,4.7,29,100%,1.9
+Annemarie Toebosch,German,4.5,24,80%,1.7
+Jeffrey Ward,Economics,3,24,38%,3.8
+John Carson,History,3.2,23,43%,3.4
+Stacey Ayotte,French,4.8,8,100%,3.8
+Murad Idris,Political Science,4.5,4,100%,3
+Rachael Goodyer,Philosophy,5,1,100%,4
+Steven Clark,Biology,3.1,121,69%,3.6
+Emily Graetz,Electrical Engineering Computer Science,4.3,60,80%,3.8
+Gregg Crane,Literature,4.8,11,100%,2.6
+Stephen Forrest,Electrical Engineering,1.7,6,17%,3.8
+Krishna Garikipati,Mechanical Engineering,4,18,100%,3.3
+Razan Taha,Mathematics,5,2,100%,3
+Matthew Soellner,Chemistry,4.7,31,94%,3.6
+Anthony Mora,American Studies,3.6,29,93%,3.1
+Hannah Bredar,English,5,4,75%,2.8
+Rebecca Uliasz,Film,3,1,0%,4
+Jeff Dunworth,Mathematics,3.1,78,50%,4.3
+Kali Israel,History,3.5,52,48%,2.7
+Ben Hansen,Statistics,1.9,38,34%,4.1
+Michael Thouless,Mechanical Engineering,3.1,31,25%,4
+Laura Okkema,German,5,22,100%,2.4
+Johann Gagnon-Bartsch,Statistics,2.6,19,32%,3.7
+Jon Estrada,Mechanical Engineering,4.6,17,89%,3.6
+Manos Kapritsos,Computer Science,5,14,100%,4.4
+Ricky Fountain,Comprehensive Studies,4.8,13,100%,2.8
+Jonathan Zelner,Public Health,5,3,100%,2.7
+Elizabeth Wolf,Mathematics,5,2,100%,2.5
+Rashmi Rama,Spanish,3.7,37,67%,3.4
+Sehkar Chandra Sripada,Cognitive Science,4.6,17,90%,2.6
+Jowei Chen,Political Science,4.8,31,94%,2.6
+Adelay Witherite,English,4.9,19,95%,2
+Germine Awad,Psychology,4,1,0%,3
+James Pinto,English,4.6,38,100%,3.1
+Gwyneth Foster,French,3.6,25,53%,3.6
+Josh Pasek,Communication Studies,3.3,19,100%,3.3
+Moulinath Banerjee,Statistics,3.4,36,66%,3.8
+Mark Newman,Physics,5,19,100%,2.8
+Malcolm McCullough,Architecture,3.5,10,67%,2.9
+Henry Sodano,Aerospace Studies,1.3,9,0%,3.6
+Audrey Hansen,Spanish,4,4,75%,2.5
+Yuri Popov,Physics,4.1,187,74%,3.4
+Laura Alford,Naval Science,4.2,45,89%,2
+Debra Levantrosser,Industrial Engineering,3.2,20,47%,2.5
+Lisa Grimble,Engineering,3.7,10,63%,2.8
+Monica Carvalho,Earth Science,2.4,8,38%,3.3
+Brian Coppola,Chemistry,3.9,263,71%,3.9
+Melanie Manos,Art,1.7,15,22%,3.4
+Kate Rubin,Art,1.9,12,25%,3.8
+John Marshall,Art,3.8,10,100%,4.1
+Zhongming Liu,Electrical & Comp. Engineering,1.6,8,13%,4.3
+Erin McKenna,Art,2.3,4,25%,4
+Aleksandra Szczuka,Engineering,5,1,100%,1
+Kathleen Jodl,Psychology,4.5,102,100%,2
+Emily Youatt,Public Health,2.9,50,46%,3.3
+Patricia Reuter-Lorenz,Psychology,3.5,43,34%,3.4
+Mark Conger,Mathematics,5,25,100%,1.7
+Natalie Fang,Information Science,4,7,72%,4.1
+Wijit Yangjit,Mathematics,5,1,100%,5
+Alex Poniatowski,Chemistry,4.2,123,77%,2.7
+John Vandermeer,Biology,3.6,67,70%,2.1
+Benjamin Hollenbach,Anthropology,5,64,100%,1.7
+Joshua Ackerman,Psychology,4.7,29,97%,2.3
+Debra Krolick,Accounting,3.9,21,62%,3.7
+Jessica Frelinghuysen,Art,3.1,18,29%,2.9
+Ann Hilberry,Spanish,4.8,16,100%,3
+Dmitry Stolyarov,Economics,2.9,16,25%,3.9
+Cynthia Pachickara,Art,2.8,14,38%,3
+John Tropman,Business,2.8,14,56%,3.4
+Adrian Deva,Art,4.9,8,100%,1.6
+Catherine VanVoorhis,Art,4.3,4,75%,1.3
+Avery Lawrence,Fine Arts,5,2,100%,1
+zach himes,Mathematics,1.5,2,0%,5
+Justin Wolfers,Economics,3.6,139,62%,3.6
+Jennifer Cummings,Psychology,4.3,94,83%,3.4
+Sandra Levitsky,Sociology,4.6,75,90%,3.2
+Denise Lee,Mathematics,3.7,41,43%,4.2
+Laura Eidietis,Ecology & Evolutionary Biology,2.6,34,27%,3.6
+Qiuli Zhao,Asian Studies,4.8,20,93%,2.5
+George Kling,Ecology & Evolutionary Biology,4.4,13,75%,2.9
+Paula Oliva-Fiori,Spanish,4.8,12,92%,3
+James Bodiford,Music,3.4,7,72%,1.6
+Paul Mammen,Mathematics,2.6,5,20%,3.4
+Alec Briggs,Nursing,4.3,4,100%,2
+Susan Miller,Business,4,4,75%,2
+Josephine Kurdziel,Biology,2.9,233,34%,3.5
+Jay Basten,Kinesiology,3.4,47,82%,2.2
+Alice Hou,Health Science,5,39,100%,1.7
+Johannes Foufopoulos,Environmental Science,3.9,26,62%,3
+Patricia Beals,Art,2.7,23,37%,3.4
+Heather Vinson,Women's Studies,2,16,19%,2.6
+Laura Napier,Art,1.2,11,0%,4.6
+Heidi Buchele,Kinesiology,4.2,8,72%,1.9
+Nicholas Montgomery,Economics,3.4,5,60%,2.6
+Kara Palmer,Kinesiology,1.9,4,34%,3.8
+Euiwoong Lee,Computer Science,5,2,100%,3
+Audrey Bennett,Art,5,1,100%,4
+Michele Bird,Kinesiology,5,1,100%,2
+Manjunath Pai,Pharmacy,0,0,N/A,0
+Ronald Caldwell,Economics,4.4,234,85%,3.1
+Terence James McGinn,Sociology,4.2,187,82%,2.4
+James Morrow,Political Science,3.5,176,62%,3
+Edward Chang,Psychology,3.7,167,55%,3
+Matthew Chapman,Biology,4.2,82,96%,3.3
+Gyorgyi Csankovszki,Biology,3.8,67,93%,3.9
+Maria Gull,Scandinavian,4.4,51,74%,2.4
+Robin Edelstein,Psychology,3.2,39,60%,2
+Dana Nichols,English Language & Literature,4.8,35,96%,2
+Ben Dantzer,Psychology,3.7,31,62%,3.8
+Mark Tessler,Political Science,3.6,23,65%,2.7
+Katherine French,History,3.5,20,100%,3.5
+Joshua Wall,English,3.8,18,67%,3
+Jack Fishstrom,Engineering,1.8,16,0%,4.1
+Tian Jing,Mathematics,2.7,3,34%,4
+Raevin Jiminez,History,3.7,3,67%,1.7
+Bilal Sharqi,Aerospace Studies,2.3,3,0%,4
+Juan de la Puente Herrero,Spanish,5,1,100%,3
+David Paoletti,Computer Science,4.8,89,99%,3.6
+Rolf Bouma,Environmental Science,3,19,47%,2.7
+Raed Al Kontar,Industrial Engineering,3.8,17,77%,2.7
+Thomas Walker,English,5,14,100%,1.4
+Ji Hong,Political Science,3.1,10,40%,3.6
+Yojairo Lomeli,Architecture,4.5,8,88%,4.3
+Justin Mitchell,English,5,3,100%,1.3
+Thomas Chivens,Anthropology,4,118,87%,1.7
+Elizabeth Rust,Physiology,4.2,75,88%,3.9
+David Akey,Biology,3.1,50,48%,4.1
+Enoch Brater,English,4.2,33,73%,2.8
+Kenneth Kiesler,Music,1.8,17,34%,3.9
+Claudia Creed,English,2.8,5,40%,2.2
+Saraellen Strongman,African-American Studies,4.4,5,100%,3
+Estefan Garcia,Civil Engineering,1.7,3,0%,4.3
+James Juett,Computer Science,4.9,86,100%,2.9
+Elizabeth Buvinger,Psychology,3.4,67,65%,2.3
+David Potter,Classics,3.9,55,45%,2.3
+John Whittier-Ferguson,English,4.7,42,63%,3.8
+James Barber,Mechanical Engineering,3.8,39,58%,3.5
+Michael Umbriac,Mechanical Engineering,4.2,32,80%,2.8
+Yixin Wang,Statistics,3.4,31,46%,3.3
+Mark Rulkowski,Statistics,4.9,30,100%,2.4
+Virginia Murphy,Environmental Science,4.4,29,63%,2.7
+Eric Swanson,Philosophy,4,27,83%,2.7
+Jacinta Beehner,Psychology,3.7,26,50%,3.2
+Youxue Zhang,Geology,3.8,24,100%,2
+Youngju Ryu,Asian Studies,4.7,14,80%,3.7
+Itay Kama,Accounting,4.5,11,100%,2.5
+CaVar Reid,American Studies,5,7,100%,1.4
+Megan Ewing,German,4.4,7,86%,2.6
+Retika Adhikari,Asian Studies,1.7,6,17%,4.3
+Jean-Paul Baldwin,Business,5,5,100%,2.8
+Audrey Becker,Theater,4.8,4,75%,2
+Megan Bardolph,English,5,1,100%,1
+Salam Aboulhassan,Sociology,5,1,100%,1
+Loren Townes,Business Administration,5,1,100%,2
+Tina Lasisi,Anthropology,5,1,100%,1
+Herbert Eagle,Languages,4,62,64%,3.1
+Jeanne Stuckey,Nursing,3,48,50%,3.8
+Scott Ellsworth,African-American Studies,3.9,27,75%,2.6
+Colleen Van Lent,Information Science,3.9,26,70%,2.7
+Omolade Adunbi,African-American Studies,3.1,23,34%,2.7
+Amaryllis Rodriguez,Italian,3.4,23,67%,3.7
+Thore Bergman,Psychology,3.7,20,60%,2.7
+Naomi Levin,Earth Science,3.7,13,62%,2.5
+Naomi Silver,Writing,4.3,11,86%,2.3
+David Gold,English,4.4,10,67%,2.3
+Mohammed Islam,Electrical Engineering,1.6,10,0%,3.4
+Fred Feinberg,Marketing,5,4,100%,3
+Michael Burke,Film,5,2,100%,4
+Christopher Vermillion,Mechanical Engineering,5,2,100%,3.5
+Achilleas Anastasopoulos,Electrical Engineering,2.5,87,29%,4.2
+Nansook Park,Psychology,4.3,64,81%,2.2
+Jeremiah Chamberlin,English,4.6,61,100%,3.3
+Yeray Ramos-Silgado,Spanish,4.6,55,89%,3
+Ginger Shultz,Chemistry,3.4,46,56%,3
+Paul Green,Industrial Engineering,2.7,30,30%,3.1
+Jennifer Rivas-Murillo,Spanish,4.3,25,87%,2.2
+Daniel Burns,Mathematics,2.9,23,22%,3.6
+Rajesh Rao Nadakuditi,Electrical Engineering,2.3,19,30%,4
+Caitlin Mileski,French,3.7,19,74%,3.6
+Lori Rogala,Business,4.9,18,100%,3.6
+Kin-Yee Ian Shin,History,3.4,16,63%,2.8
+Angele Anderfuren,English,4.8,15,94%,1.4
+Alice Mishkin,American Studies,3.8,6,84%,1.8
+Markos Koutmos,Biochemistry,3.8,6,67%,2.3
+Meg Garver,English Language & Literature,4.5,6,84%,3.2
+Richard Frey,Music,5,5,100%,1
+Jessie DeGrado,Near Eastern Studies,5,5,100%,1.8
+Viktor Burghardt,Mathematics,2.6,5,60%,3.6
+Natasha Pilkauskas,Public Policy,4.3,4,100%,2.8
+Samuel Anderson,Accounting,5,2,100%,3
+Tina Odonell,Languages,5,1,100%,1
+Daniel Brandes,Chemistry,4,1,100%,2
+Larry Ruff,Geology,2.6,73,50%,2.1
+Piotr Westwalewicz,Russian,4.5,54,90%,1.7
+Anna Edmonds,Philosophy,4.8,52,96%,2.8
+Kelly Allen,English,2.6,44,38%,3.2
+Bethany Kreps,French,4.7,41,96%,3
+Michael LoPresto,Aerospace Studies,4.3,33,85%,1.6
+Lauren Wester-Murphy,French,4.9,33,100%,2.9
+George Tyler,Political Science,3.9,22,86%,3.1
+Philip D'Anieri,Urban Planning,3.9,18,46%,3.2
+Teresa Piper,Spanish,4.6,18,93%,2.2
+Savithry Namboodiripad,Linguistics,4.3,10,70%,1.4
+Emilee Cardin,Mathematics,4.1,8,88%,3.4
+Colin Fogarty,Statistics,4.9,8,100%,3.4
+Ike Tan,Mathematics,4.8,6,100%,3.8
+Ekaterina Astashkina,Business Administration,4.8,5,100%,3.2
+Timothy Webb,Business,4.7,3,100%,2.7
+Arianna Afsari,Comparative Literature,1,2,0%,5
+Richard Lewis,Psychology,4.8,52,98%,2.3
+Raymond Deyoung,Natural Resources,3.3,39,58%,2.7
+Maria Rodriguez,Residential College,4.8,36,100%,3.8
+Zach Brown,Economics,2.1,20,30%,3.4
+Stacy Rosenbaum,Anthropology,4,16,75%,3.1
+Benjamin Gould,Mathematics,4.9,8,100%,2.3
+Michela Russo,Spanish,4.4,7,86%,1.9
+Abigail Finlay,Mathematics,2.5,2,100%,4
+Holly Nelson,English,5,2,100%,1.5
+Charlie O'Geen,Architecture,2,1,0%,4
+Michael Hayashi,Public Health,2,1,0%,4
+Peter Seiler,Electrical Engineering,5,1,100%,1
+Juliette Moutinou,French,3.2,142,55%,4.1
+John Kloosterman,Electrical Engineering Computer Science,4.6,38,95%,2.9
+Leigh Stuckey,Anthropology,4,33,73%,2.3
+Corey Powell,Information Science,1.9,29,11%,4
+Erik Mueggler,Anthropology,3.5,25,43%,3
+Christopher Peikert,Computer Science,4.7,13,100%,3.5
+Jonathan Brennan,Psychology,3.9,13,77%,1.9
+Tom Schwarz,Physics,4.4,26,87%,3.5
+Akshay Sharma,Nursing,4.9,16,100%,2.5
+Ali Shapiro,Art,4.2,15,75%,3.1
+Powel Kazanjian,Medicine,4.5,10,100%,1.7
+Fime de la Fuente,Environment,5,1,100%,3
+Joshua Cole,History,4.6,53,97%,3.3
+Yuekai Sun,Statistics,2.8,36,31%,4.6
+Larry Seiford,Industrial Engineering,3.9,8,100%,1.9
+Rula Alhindi,Arabic,4.8,6,100%,2.7
+Sol Hart,Communication Studies,4.4,10,90%,1.7
+Yamato Kitahashi,Japanese,3.4,9,56%,3.8
+Matthew Thompson,Music,5,8,100%,1.5
+Sarah Azmeh,American Studies,5,4,100%,2.3
+Andries Coetzee,Linguistics,4.2,55,89%,2.1
+George Hoffmann,French,4.5,40,85%,2.4
+Charlotte Karem Albrecht,Women's Studies,4.1,14,85%,2.4
+Ronald Woods,African-American Studies,2.4,10,40%,2
+Giorgio Young,Mathematics,4.5,2,100%,3
+Rachel O'Brien,Civil Engineering,5,1,100%,3
+Prakash Sathe,Industrial Engineering,5,1,100%,2
+Paul Pridham,Industrial Engineering,4,1,100%,2
+Jill Greene,Art,1.8,36,12%,3.9
+Kenneth Shorter,Mechanical Engineering,2.9,10,50%,3.1
+Charlotte Cavailleacute,Public Policy,3.8,6,84%,3.7
+Mark Schantz,History,5,2,100%,3
+Jenna Wiens,Computer Science,3.9,34,63%,3.6
+Lydia Kelow-Bennett,African-American Studies,4.4,10,90%,2.4
+Qianyu Chen,Mathematics,1,4,0%,3.8
+Janum Sethi,Philosophy,3.5,10,58%,2.9
+Terry Wilfong,Biblical Studies,4.9,8,100%,1.9
+Kathleen Nolta,Chemistry,4.8,520,91%,3.2
+Mitchell Dudley,Economics,4,172,79%,3
+Ursula Jakob,Biology,2.6,46,25%,4.3
+Kathleen Forrester,Spanish,4.8,38,95%,3
+S.E. Kile,Asian Studies,4.3,21,95%,2.8
+Iain Osgood,Political Science,4.1,18,71%,3.2
+Sarah Veatch,Biophysics,2.3,14,20%,3.5
+Susan Wintermeyer Pingel,Nursing,4.8,5,100%,2.4
+Christianne Myers,Theater,5,3,100%,3.7
+Ted London,Business,4.7,3,100%,3
+Theodore Dacko,Engineering,3,1,0%,2
+Lynda Pence,Nursing,4,1,0%,2
+David Zeglen,International Studies,3.9,42,72%,2.2
+Ron Roosevelt,Spanish,4.5,31,80%,3.5
+David Schoem,Sociology,4.3,31,40%,2.6
+Mark Burde,French,4.6,28,94%,3.4
+John Shaw,Aerospace Studies,4,19,67%,4.3
+Anuradha Nagarajan,Business,3.4,15,59%,3.4
+Ivette Perfecto,Environmental Studies,4.4,13,80%,2.5
+Donna Nagata,Psychology,4.6,13,100%,2.5
+Daniel Herwitz,Art History,4.6,13,73%,2.1
+Chris Matthews,Creative Writing,4.3,9,89%,2.7
+Ambuj Tewari,Statistics,4.5,6,84%,3.7
+Mike McGovern,Anthropology,3.2,5,67%,3.2
+John Wolfe,Chemistry,4.5,147,94%,3.4
+Robert Jansen,Sociology,4.2,43,75%,2.1
+Celia Schultz,Classical Studies,3.1,25,28%,3.3
+Anna Freidin,History,5,11,100%,2.8
+Ramon Torres-Isea,Physics,4.8,5,100%,2.2
+Yang Chen,Biostatistics,3,3,34%,2
+Thuy-Anh Nguyen,Foreign Languages,1,3,34%,3.7
+Karem Sakallah,Electrical Engineering,2.7,37,28%,3.8
+Paul Green,Statistics,3.1,31,59%,2.9
+Maureen Devlin,Anthropology,4.2,24,74%,2.3
+Eric Beuerlein,French,4.2,21,91%,2.9
+Nina Shkolnik,Russian,4.3,18,100%,2.6
+Kerby Shedden,Statistics,3.8,10,50%,3.3
+Asaf Cohen,Mathematics,4.6,9,78%,2.9
+Lauren Gwin,English,5,6,100%,2.5
+Salar Fattahi,Industrial Engineering,4.2,5,80%,2.4
+Jordan Horowitz,Biophysics,4.5,2,100%,3
+Malia Maxwell,English,5,1,100%,1
+Arvind Mandair,Asian Studies,3.9,28,67%,3
+Alan Ames,French,4.9,27,100%,3.1
+Kenneth Lowande,Political Science,2,17,18%,3.8
+Leila Kawar,American Studies,1.7,15,7%,3.3
+James Wheeler,Mathematics,5,11,100%,3.1
+Pat Hammett,Industrial Engineering,5,10,100%,2.8
+Katie Snyder,Engineering,3.6,5,20%,2.4
+Omar Ahmed,Psychology,4.3,4,75%,3.3
+Hao Yanlong,Mathematics,4.5,2,100%,2
+Randall Tessier,English,4.6,58,89%,1.8
+Alejandro Uribe,Mathematics,3.6,22,78%,3.5
+Amal Fadlalla,Women's Studies,2.3,20,25%,3.1
+Alanson Sample,Electrical Engineering & Computer Science,4,14,79%,3.4
+Jenna Munson,Geology,4.2,11,73%,1.4
+Alvaro Perez- Gomez,Spanish,3.7,11,73%,3.3
+Jonathan Guzman,Mathematics,2.6,8,38%,4.1
+Gideon Bradburd,Ecology & Evolutionary Biology,4.8,5,100%,2.4
+Tracy Juliao,Psychology,3,4,50%,2.5
+Theresa Peters,Languages,2.3,4,25%,1.3
+James Hoeffner,Psychology,3.2,136,43%,2.4
+David Manley,Philosophy,3.5,38,49%,2.6
+Myron Campbell,Physics,3.9,36,89%,3.8
+Roberto Mosciatti,Italian,4.9,31,95%,2.2
+Gordon Belot,Philosophy,3.5,23,88%,2.9
+Amir Vig,Mathematics,3.2,21,53%,3.5
+Bruno Renero-Hannan,Anthropology,3.5,17,53%,3.1
+Lisa Levinson,Linguistics,3.7,15,60%,1.9
+Julie Halpert,Environmental Science,3.6,10,34%,3.3
+Minseon Park,Economics,2.5,4,25%,3.3
+Brittany Joyce,History,5,1,100%,3
+Germaine Halegoua,Communication Studies,5,1,100%,2
+Brian Malley,Psychology,3.3,362,62%,3
+Pavel Nagorny,Chemistry,4.2,43,72%,3.2
+David Frye,Anthropology,3.2,41,93%,2.3
+Nancy Perez,Spanish,4.5,32,95%,2.7
+Ying Fan,Economics,3.2,22,29%,3.6
+David Baker,Philosophy,3.7,21,55%,3
+John Buckley,English,4.3,17,89%,3.3
+Derek Peterson,African Studies,3.1,16,34%,3.9
+Margot Finn,Not Specified,4.6,15,100%,2.3
+Greg Bodwin,Computer Science,5,14,100%,3
+Necmiye Ozay,Electrical Engineering,4.5,9,100%,2.9
+Joshua Spitz,Physics,5,6,100%,3
+Xijin Hiraga,Art,1.5,2,0%,3.5
+Alexander Dobner,Mathematics,5,1,100%,3
+Lisa Disch,Political Science,4.4,95,93%,2.5
+Fritz Swanson,English,4.3,72,100%,2.8
+James Casey Jr.,Biology,3.5,46,61%,3.4
+Robert Krasny,Mathematics,4.8,42,100%,3.2
+Jeffrey Veidlinger,History,4.6,34,93%,2.4
+Regina Baucom,Ecology & Evolutionary Biology,2.8,26,50%,3.7
+Sugih Jamin,Electrical Engineering,2.7,24,34%,4
+Julie Harrell,Spanish,4.2,22,73%,3.6
+Jayashree Ravi,Statistics,2.7,15,40%,3.5
+Manan Desai,American Studies,4.7,13,100%,2.6
+Molly Lynch,Creative Writing,4.6,13,93%,2.6
+Brandon Nguyen,Electrical Engineering amp Computer Science,4.5,13,85%,1.9
+Magdalena Ivanova,Biophysics,1.2,6,0%,3.3
+Bethany Hughes,American Studies,3.5,6,67%,2.7
+Christina Eckhoff,Business,2,1,0%,2
+Mika Lavaque-Manty,Political Science,4,124,77%,2
+Tobias Eckhause,Physics,2.3,120,19%,3.6
+Alexander Ganago,Computer Engineering,2.1,74,24%,2.4
+Valerie Kivelson,History,3.5,56,53%,3.1
+Diarmaid O'Foighil,Biology,3.2,55,50%,3.4
+Claus Borgnakke,Mechanical Engineering,3.8,44,58%,3.2
+Chinedum Okwudire,Mechanical Engineering,3,27,23%,4.3
+Sarah Buss,Philosophy,4.4,27,100%,3
+Pinderjeet Gill,Asian Studies,4.9,26,100%,2.4
+Mark Moldwin,Aerospace Studies,4.3,19,100%,2
+William Burgard,Art,3.7,17,65%,2.7
+Eugene Bondarenko,Slavic Languages,3.9,15,74%,3
+Yue Fan,Mechanical Engineering,4.7,14,93%,3.9
+Shelley Perlove,Art History,3.2,11,40%,2.5
+Geeta Mehta,Materials Engineering,2.3,9,40%,3.7
+Brian Devour,Astronomy,4.6,8,80%,1.9
+Laura Gess,Spanish,5,6,100%,2.3
+Andrei Boutyline,Sociology,4,6,100%,2.7
+Shelly Schreier,Psychology,4.8,365,98%,2.1
+Amy Gottfried,Chemistry,3.6,212,74%,4.1
+Andrew Deorio,Computer Science,4.6,135,89%,3.5
+Kent Berridge,Psychology,4.5,76,84%,3.1
+Mark Kligerman,Film,4.5,56,87%,3.3
+Patricia Coleman-Burns,Nursing,1.8,49,16%,2.2
+Par Cassel,History,3.5,44,39%,3
+Rebecca Zurier,Fine Arts,2.6,36,40%,3.3
+Andrea Chaney,Physics,3.8,28,79%,3.8
+Kimberly Diaz,Computer Science,4.8,16,100%,3.1
+William Calvo-Quiros,American LngCulture Institute,3.4,15,58%,2.4
+Felix Warneken,Psychology,4.2,13,85%,2.2
+Brian McCall,Economics,2.2,12,25%,4
+Jessica Marsack,Nursing,4.3,8,88%,2.9
+Cherry Meyer,Languages,3.1,7,58%,1.6
+Yevgeniya Tarasova,Mathematics,1.1,7,0%,4.3
+Nicole Wein,Computer Science,5,5,100%,3.2
+Doug Merchant,Linguistics,4.8,4,100%,1.5
+Sangseraima Ujeed,Asian Studies,4.5,4,75%,2.3
+Elliot Blackstone,Mathematics,3,4,25%,3.8
+Allie Hirsch,Writing,4.7,3,100%,2.7
+Claudia Loebel,Materials Engineering,5,3,100%,2.7
+Lydia Fettig,University Courses,4,3,67%,3.7
+Timothy Chambers,Materials Engineering,5,3,100%,2.3
+Chuhao Sun,Mathematics,4,2,0%,3
+Carrie Karvonen-Gutierrez,Public Health,5,2,100%,3
+Cameron Cross,Near Eastern Studies,5,2,100%,2
+David Tamayo,History,5,1,100%,2
+Scott Dexter,Computer Science,2,1,0%,3
+Jess Fialko,Theater,1,1,0%,3
+Stephen Guest,Biostatistics,5,1,100%,3
+John Benedict,Environment,4.5,38,90%,2.4
+Jonathan Beaumont,Electrical Engineering amp Computer Science,4.8,36,98%,2.9
+Cristhian Espinoza-Pino,Residential College,3.6,23,67%,3.3
+Jono Sturt,Architecture,2.4,14,28%,4.1
+Gail Hohner,Engineering,2.2,11,25%,3.5
+Emilio Borghesan,Economics,4.7,10,90%,3.2
+David Fouhey,Computer Science,4.9,9,100%,3.2
+Aimkamon Bunmee,Genetics,3.5,8,63%,4.1
+Christopher Mueller,Business Administration,3.3,7,72%,2.9
+Meghna Sapui,English,5,4,100%,2.3
+Jennifer Goltz-Taylor,Residential College,5,3,100%,1.7
+Jasmine Boster,Psychology,4,3,50%,1
+Victor Liu,Computer Science,5,2,100%,2
+Demir Eken,Mathematics,5,1,100%,2
+Mark Schlissel,Molecular/Cellular/Dev Biology,5,1,100%,3
+James Gleason,Geography,4.8,83,99%,1.3
+Bill Gehring,Psychology,4.8,78,95%,2.3
+Richard Janko,Classics,3,55,33%,4
+Mike Melnichuk,Physics,4.8,54,90%,2.8
+Vincent Hutchings,Political Science,4.2,48,91%,2.9
+Qin Lei,Finance,2.9,33,43%,3.7
+Neil Marsh,Chemistry,2.6,32,50%,3.4
+Susanna Petrosyan,Nursing,3.7,29,66%,4.3
+Ehsan Afshari,Electrical Comp. Engineering,2.9,26,54%,4
+Roger De Roo,Environmental Science,4.4,24,86%,1.7
+Westley Weimer,Computer Science,4.6,22,91%,3
+Quentin Stout,Computer Science,2.1,20,16%,3.7
+Hakki Erdem Cipa,History,4.1,20,80%,2.8
+Peter Miller,Mathematics,3.2,17,31%,3.9
+Olga Lazareva,Economics,1.7,12,9%,4
+Jon Lee,Industrial Engineering,4.1,7,67%,4.1
+Rebecca Christensen,Sociology,3.7,6,67%,2.2
+Sung Chul Park,Mathematics,2.8,6,34%,2.8
+Jaeeun Kim,Sociology,4.2,6,84%,3.5
+Burcu Tasoluk,Marketing,1.8,6,17%,3.8
+Cara Rock-Singer,Judaic Studies,2.4,5,20%,2.8
+Evangelos Nikitopoulos,Mathematics,1,1,0%,5
+Peter Chen,Electrical Engineering,4.7,59,96%,3.9
+Clifford Lampe,Information Science,3.8,56,70%,3
+David Lubensky,Physics,3,47,31%,4.1
+Scott Masten,Business Economics,1.6,10,10%,3.4
+David Wooten,Business,4.4,8,100%,1
+Matthew Noble-Olson,Film,4.2,5,80%,2.8
+Jared Cory,Political Science,2.5,4,25%,3.5
+Venkat Raman,Aerospace Studies,4.7,3,100%,3.3
+Melanie Sanford,Chemistry,4.5,71,87%,3.4
+Philip Christman,English Language & Literature,4.8,55,97%,2.2
+Lyle Simmons,Biology,4.3,49,74%,3.3
+Julie Biteen,Chemistry,4.2,41,65%,2.8
+Hannah Smotrich,Art,2.3,38,20%,3.7
+Jens-Christian Meiners,Physics,2.5,36,36%,4.2
+Sara Forsdyke,Classics,4.1,36,67%,2.3
+Mara Bollard,Philosophy,4.7,26,93%,2
+Stephanie Moody,English,4.6,19,85%,2.2
+Erik Nielsen,Biology,2,17,24%,4.1
+Murat Koksalan,Business,4.5,14,86%,3.4
+Jeremy Semrau,Engineering,3.9,13,72%,2.7
+Elizabeth Whitaker,University Courses,1.9,11,28%,2.5
+Daniel Inman,Aerospace Studies,4.5,10,90%,2.2
+Lutgarde Raskin,Civil Engineering,2.7,6,40%,4.5
+Volodymyr Hiiuk,Chemistry,1,5,0%,3.4
+Ann Miller,MolecularCellularDev Biology,4,4,75%,3
+Irene Gonzaga,Languages,5,2,100%,1.5
+Marguerite Kearney,Physiology,1,1,0%,3
+Michael Ybarra,Sociology,3.5,86,65%,2.4
+Nicholas Harp,English,4.9,70,100%,2.7
+Karen Gu,Chinese,4.6,39,82%,2.5
+Elizabeth Guilmet,Art,4.5,18,89%,3.6
+Sofya Khagi,Russian,4,13,60%,2.9
+Greg Dooley,Education,4.1,8,75%,3.1
+Albert Berahas,Industrial Engineering,5,8,100%,2.9
+Daniel Weissman,Psychology,2.6,8,15%,3.3
+Christopher Crowder,English,5,6,100%,1.2
+Lee Marchalonis,Fine Arts,2.4,5,40%,4
+Gabriella Liburdi,Foreign Languages,5,4,100%,3.8
+Toni Whited,Finance,3,2,50%,3.5
+Kim Diver,Natural Resources,4.5,2,100%,2.5
+Allie Piippo,Writing,5,2,100%,1.5
+Deepa Butoliya,Art,3,2,50%,3.5
+Eric Toups,History,5,2,100%,2.5
+Chengzhi Shi,Mechanical Engineering,4,1,100%,3
+Michael Hickok,History,5,1,100%,4
+Brian Noble,Electrical Engineering,3.5,62,44%,3.7
+Eric Fretz,Psychology,4,60,64%,1.6
+David Hancock,History,2.8,54,19%,3.7
+Roger Butler-Borruat,French,3.1,49,56%,3.6
+James Tappenden,Philosophy,3.9,41,91%,2.8
+Dante Amidei,Physics,4,35,58%,2.9
+Victoria Langland,History,3.5,30,57%,3.3
+Daniel Weissman,Physiology,3.5,22,54%,3.4
+Javier Entrambasaguas,Spanish,4.8,21,93%,2.2
+Benjamin Brose,Asian Studies,4.6,21,100%,2.2
+Romesh Saigal,Industrial Engineering,2.1,18,0%,3.5
+Hanna Bennett,Mathematics,3.7,15,58%,3.5
+Nilo Couret,Spanish,2.3,14,38%,4.2
+Austin Yarger,Electrical Engineering & Computer Science,4.9,14,100%,3.9
+Laura Motta,Art History,2.2,13,67%,3.1
+Elyssa Fogleman,Sociology,1.4,13,8%,3.8
+Amina Mohamed,Arabic,4.3,12,84%,2.6
+Osman Khan,Art,2.7,10,0%,3.4
+Justin Huang,Business,4.6,9,89%,2.9
+Ryan Bailey,Chemistry,4.8,5,100%,3
+Sara Crider,Social Work,4,5,80%,2.2
+Paul Rhode,Economics,4.1,4,100%,2.8
+Andrew Murphy,Political Science,5,3,100%,2
+George Wynarsky,Engineering,3.3,183,30%,3.5
+Brian Porter,History,4.5,83,84%,2.6
+Elaine McNulty,Linguistics,3.5,63,30%,2.2
+Pamela Brandwein,Political Science,4.2,40,94%,3.7
+Michael Makin,Russian,3.5,39,54%,3.3
+Luis Garcia-Guzman,Industrial Engineering,4.7,37,93%,1.8
+Amy Cohn,Industrial Engineering,4.7,29,100%,3
+Artemis Leontis,Greek,4.1,22,75%,3.4
+Dina Gohar,Psychology,4.3,20,85%,3
+Tatjana Aleksic,Comparative Literature,3.8,19,100%,2.7
+Cynthia Gabriel,Women's Studies,4,18,73%,2.4
+Emily Drogt,Accounting,3.8,14,60%,4
+Sanjeev Kumar,Business,3.9,14,64%,2.7
+Jason Duvall,Environment,4.5,13,82%,2.6
+Joseph Harms,English,4.8,13,93%,1.5
+Kayhan Gultekin,Astronomy,3.6,13,85%,2.9
+Margaret Foster,Classics,4.4,8,88%,2.8
+Deborah Field,History,4.6,7,86%,2.4
+Viswanath Nagarajan,Industrial Engineering,3.9,7,60%,3.4
+Ruth Caston,Classics,3.6,6,67%,2.2
+Gabriel Villarroel,Spanish,4.3,6,84%,2.7
+Laurel Billings,Women's Studies,4.3,4,75%,2
+Alexander Rodriguez,Astronomy,3.8,4,50%,2.5
+Michael Pifer,East Asian Studies,5,3,100%,2
+Paul Kramer,Molecular/Cellular/Dev Biology,5,2,100%,2
+Julian Rome,Philosophy,5,1,100%,1
+Clarinda Barnett-Harrison,Architecture,2,1,0%,4
+Paul Horvath,Mathematics,5,34,100%,3.3
+Igor Kriz,Mathematics,2.7,28,67%,2.9
+Sara Ahbel-Rappe,Classical Studies,3.3,24,34%,2.6
+Krzysztof Fidkowski,Aerospace Studies,4.8,23,89%,3.7
+Ingrid Hendy,Geology,2.6,22,45%,2.5
+James Cogswell,Art,4.7,19,100%,3.5
+Julie Cushman,Social Work,1.8,18,12%,3.8
+Megan Carlson,English,4.9,18,100%,3.5
+Antonio Rodriguez,Spanish,4.9,16,100%,2.3
+Allison Alexy,Asian Studies,4.2,13,70%,3.2
+Consuelo Digon Arroba,Spanish,5,9,100%,2.6
+Anca Trandafirescu,Architecture,3.6,9,72%,3.6
+Daicia Price,Social Work,3.3,8,50%,2.4
+Coquis Galvan,Spanish,4.9,8,100%,3.1
+Heather Thompson,History,4.1,7,75%,3.3
+Edward Sarath,Music,3.3,6,100%,2.8
+Brandon Finn,Natural Resources,4.3,3,100%,3
+Maureen Okasinski,Social Work,1,2,0%,4.5
+Yarden Katz,American Lng/Culture Institute,5,2,100%,1
+Zain Abuseir,Architecture,4.5,2,100%,4
+Athar Mufreh,Architecture,4,1,100%,3
+Peter Halquist,Architecture,4,1,100%,2
+Elena Fort,Russian,5,1,100%,2
+Joanne Bailey,Women's Studies,4.4,83,86%,2.2
+Peter Gavin Larose,Mathematics,4.5,81,79%,3.6
+Tatiana Calixto,Spanish,4.3,68,95%,2.9
+Micah Auerback,Asian Studies,3.4,35,58%,3.4
+Greg Schutz,English,3.8,30,59%,3
+Paul Christopher Johnson,History,4.4,21,100%,2.5
+Erik (richard) Gordon,Entrepreneurship,2,16,12%,3.8
+Mikhail Krutikov,Slavic Languages,4.1,15,100%,1.6
+Ariel Kaplowitz-Hahn,English,5,14,100%,1.3
+Sandra Bontemps,French,4.1,10,80%,3.4
+Kentaro Toyama,Information Science,4.9,8,100%,3.1
+Nazanin Andalibi,Information Science,1.7,6,17%,3.8
+Jose Garcia,Spanish,3.8,6,50%,3.2
+Lisa Fein,Organizational Studies,1.6,5,0%,3.8
+Marko Mwipopo,African-American Studies,4,4,75%,2.8
+Miao Gu,Mathematics,5,3,100%,2
+Talia Moore,Engineering,4.3,3,100%,3.7
+Jennifer Gear,Art History,5,3,100%,1.7
+Luciana Chamorro,Anthropology,4,3,100%,2.3
+Carina Ray,History,2,2,0%,4
+Nirit Kurman,Hebrew,5,1,100%,2
+Nizhum Rahman,Mathematics,2,1,0%,5
+Jeri Antilla,Nursing,4,1,100%,3
+Guglielmo Audiberti,Italian,3.8,45,93%,2.6
+Victor Strecher,Health Education,4.6,36,82%,1.9
+Christopher McNamara,Film,4.2,13,67%,1.9
+Deborah Dash Moore,Judaic Studies,4.6,11,84%,2.8
+Hannah Ensor,English,5,9,100%,2.1
+Ragnhild Nordaas,Political Science,2,3,0%,3
+Glenn Fox,Medicine,4,3,67%,2.3
+Ariel Gavilan,Communication Studies,5,1,100%,1
+Diane Oliva,Music,5,1,100%,4
+Douglas Trevor,English,4,55,60%,3.4
+Catherine Cassel,Writing,4.9,12,100%,1.8
+Nina O'Connor,Spanish,4.1,9,67%,3.2
+Syed Ali,Asian Studies,4.8,9,100%,2.2
+Raquel Sant'ana,Spanish,2.3,4,0%,3.5
+Seungsu Lee,Mathematics,4.5,4,75%,2.3
+Yihe Huang,Earth Science,3.8,4,75%,1.3
+April Conway,English Language & Literature,4.7,3,100%,1.3
+Antonia Puchulu,Spanish,5,1,100%,3
+Michael Hawkins,Geography,5,1,100%,2
+Mariel Martinez Alvarez,Spanish,5,1,100%,2
+Peter Bodary,Kinesiology,4.2,32,90%,2.3
+Jonathan Holland,English,3.6,27,71%,3.4
+Sheila Murphy,Film,4.6,22,89%,2.2
+Shane Miller,Finance,1.5,21,10%,4.4
+Lisa Montes,Spanish,4.8,18,95%,2.8
+Tammie Glenn,Social Work,4.1,16,88%,2.1
+Aaron Burch,English,4.4,11,73%,2.7
+Scott Stonington,Anthropology,5,9,100%,1.9
+Seder Burns,Art,2.9,8,43%,3
+Hui Yang,Art,4,7,100%,1.7
+Sean Johnson,Astronomy,4.5,4,100%,3.3
+Kelli Sullivan,Medicine,3.3,3,34%,3.3
+Michelle Munro-Kramer,Nursing,2.5,2,100%,2
+Peter Brauer,Fine Arts,5,2,100%,2.5
+Andrew Poniatowski,Chemistry,4,2,100%,2.5
+Tausif Malik,Biology,5,1,100%,2
+Casidy Campbell,African-American Studies,1,1,0%,4
+Lisa Levin,Comparative Literature,5,1,100%,2
+Chris Rider,Business,3,1,100%,1
+Lynn Rivers,Political Science,2.9,71,20%,2.6
+Eric Lormand,Philosophy,2.7,59,47%,2.5
+Louis Cicciarelli,English,4.8,45,100%,2.4
+Dan Lowe,Philosophy,4.3,28,79%,2.9
+Sheryl Olson,Psychology,4.5,27,70%,2.9
+Victor Caston,Philosophy,3.9,25,83%,3.9
+Qian Liu,Chinese,4.7,20,93%,3.4
+Rose Cory,Earth Science,4.6,14,100%,2.9
+Karla Mallette,Italian,3.5,12,67%,2.1
+Gayle Rubin,Women's Studies,4,11,67%,2.6
+Korede Ajogbeje,University Courses,4.5,8,88%,2.1
+Adisa Chaney,Social Work,1.9,8,50%,3.3
+Kristin Drogos,Communication Studies,4.2,5,80%,3.4
+Jon Cho-Polizzi,Languages,5,3,100%,1.7
+Paramveer Dhillon,Information Science,1.7,3,0%,4.3
+Rebecca Lange,Earth Science,4.7,3,100%,3
+Rovel Sequeira,Women's Studies,5,2,100%,1.5
+Axelle Gardin,Earth Science,2.5,2,50%,3
+Ronald Slachta,Literature,5,2,100%,1.5
+Sigrid Anderson,English,4,1,100%,1
+Hongyi Zhou,Mathematics,4,1,0%,4
+San Duanmu,Linguistics,3.2,38,56%,2.4
+Diane Spillane,Biology,4,32,78%,2
+Oleg Gnedin,Astronomy,3.2,31,50%,3.1
+Lisa Nevett,Art History,3.8,24,55%,2.8
+Kerry Winkelseth,Physical Ed,4.8,16,84%,1.6
+Herek Clack,Engineering,3,14,86%,3.8
+Bruce Mannheim,Anthropology,1.8,14,34%,3.2
+Keren Sharon,Astronomy,4.2,13,90%,2.2
+Marianna Hagler,English Language & Literature,2.4,9,43%,4.3
+Janaya Lasker-Ferretti,Italian,3.8,6,67%,3.2
+Nikolas Webster,Sports Management,4.8,4,100%,2.8
+Julia Neal,Art History,2.7,3,0%,2.7
+Sarah Zimmerman,Business Administration,4.5,3,100%,2.7
+David Hawkins,Business,3.3,3,100%,1.7
+Kathleen Wroblewski,History,3.5,2,50%,3
+Elizabeth Houbeck,Spanish,4.5,2,100%,2.5
+Elizabeth Houbeck,Languages,5,2,100%,2
+Ittai Orr,English,3.7,11,64%,3.6
+Rebecca Wollenberg,Judaic Studies,4.3,4,75%,2.3
+Deborah Forger,Near Eastern Studies,4.5,2,100%,2
+Cagliyan Kurdak,Physics,3.5,37,0%,3.6
+Kathleen Meyer,French,4.2,33,100%,3.5
+Nicolai Lehnert,Chemistry,3,24,40%,3.3
+David Speyer,Mathematics,3,13,34%,3
+Soyeon Kim,Korean,5,2,100%,4
+Muhammad Anjum,Languages,5,1,100%,3
+Cyrus Omar,Computer Science,4.1,10,70%,3.7
+Juan Delgado,Sociology,5,1,100%,1
+Greta Uehling,Anthropology,3,78,50%,2.7
+William McAlister,Spanish,4.7,34,96%,2.6
+Gillian White,English,4.3,21,80%,3.3
+Xiaoming Mao,Physics,4,4,50%,2.5
+Carleen Hsu,Film,5,4,100%,3
+Sahil Kumar,Spanish,4.5,2,100%,2.5
+Victor Fanucchi,Film,3.9,18,67%,3.1
+Carlina Duan,English,5,3,100%,2
+Melissa Harris,Architecture,4.6,35,100%,3.1
+Paula Berwanger,Linguistics,3.8,32,78%,2
+Albert Shih,Mechanical Engineering,4,13,50%,2.2
+Stephanie Beatty,Languages,5,1,100%,2
+Elizabeth Gumbis,Social Work,5,2,100%,2.5
+Andrea Smith,Social Work,5,1,100%,2
+Udo Becker,Geology,2.7,34,10%,3.1
+Anthony Collings,Communication,4.3,31,75%,2.9
+Joshua Kupetz,English,4.3,20,83%,3.1
+Jessica Fayne,Earth Science,1,1,0%,5
+Alexander Knysh,Near Eastern Studies,3.2,44,67%,3.2
+Mark Kushner,Electrical Engineering,3.8,11,50%,3.7
+Daniel Cooper,Mechanical Engineering,4.6,5,80%,2.8
+Jon Wells,African-American Studies,4.5,4,100%,3
+María Umaña,Biology,3.7,3,67%,2
+Akiko Imamura,Languages,1,1,0%,5
+Gaetan Thomas,History,5,1,100%,2
+Michael Hess,Information Science,3.6,8,50%,3.3
+Reem Aburukba,African-American Studies,5,1,100%,1
+Mar Sotelo-Padrón,Spanish,5,5,100%,2.6
+Andrei Markovits,Political Science,4.5,137,97%,3.5
+Ben Torralva,Electrical Engineering & Computer Science,2.9,23,53%,2.7
+Stefano Mengozzi,Music Education,3.5,17,80%,2.2
+Kailey Neubecker,Engineering,5,3,100%,1
+Deirdre Hennebury,Museum Studies,5,2,100%,2.5
+Dave Winn,Physics,4.6,260,92%,3.6
+Jeffrey Evans,Residential College,4.2,17,78%,2.1
+Yopie Prins,English Language Literature,3.8,17,54%,1.9
+Mustafa Naseem,Information Science,5,1,100%,3
+Sigried Anderson,Anthropology,4,1,100%,2
+Dominique Butler-Borruat,Residential College,4.6,35,100%,3.2
+Evyonne Shakir,Kinesiology,5,2,100%,3
+Candace Ziglor,Social Work,3.5,2,50%,3.5
+Jacob Haus,Kinesiology,4,1,0%,3
+Anthony Whyte,Information Science,2.2,13,31%,3.5
+Satish Narayanasamy,Computer Science,3.4,13,67%,3.1
+Grant Schoenebeck,Computer Science,2.8,11,40%,3.2
+William Stroebel,English,3.6,4,50%,2.5
+Wenhao Sun,Materials Engineering,5,2,100%,4
+Cameron Gibelyou,University Courses,4.9,12,100%,1.7
+Johanna Mathieu,Electrical Engineering,4.1,10,78%,3.4
+Angela Fong,Kinesiology,1,1,0%,5
+Hosagrahar Jagadish,Electrical Engineering,3.6,28,70%,3
+Hashim Al Hashimi,Chemistry,4,18,100%,2.5
+Catherine Ventura,English,5,3,100%,2.3
+Jennifer Zdroik,Kinesiology,2,2,0%,3
+Yeqin Liu,Mathematics,5,1,100%,3
+John Knoedler,Music,4.2,5,80%,2.6
+Sarah Murray,Film,3.6,9,56%,3.2
+Jared Frantz,Industrial Engineering,3,2,50%,2.5
+Ashley Lacombe-Duncan,Social Work,5,1,100%,2
+Sumit Banduni,Mechanical Engineering,5,1,100%,3
+Richard Brent Gillespie,Mechanical Engineering,2.8,28,28%,4
+Gerry Hargrove,Business Administration,3.6,5,60%,3.8
+Megan Gabruk,Business,3,1,0%,2
+Joline Uichanco,Business,5,1,100%,3
+Elizabeth Walz,Spanish,5,9,100%,2.4
+Cheri Alexander,Business,4.4,7,86%,2.9
+Mao Ji,Mathematics,1.7,3,100%,1.7
+Paul Nucci,Business,4.5,2,100%,2.5
+Megan Sweeney,English,3.6,13,34%,3.9
+Elizabeth Levesque,Political Science,5,1,100%,3
+Susan Funkenstein,Art History,2.4,25,40%,3.1
+Amir Mortazawi,Electrical Engineering,2.1,15,64%,3.7
+Molly Lynch,English,4.6,5,100%,1.8
+Charles McCrory,Chemistry,3.3,12,67%,3.3
+Ya'acov Ritov,Statistics,3.4,9,45%,2.3
+Alexander Barvinok,Mathematics,3.3,28,36%,3
+Timothy Houchin,Physiology,3.7,12,72%,3.3
+Martin Ruiz-Mendoza,Spanish,4.7,3,100%,2
+Rosanne Sension,Chemistry,3.4,13,56%,4
+Matt Sullivan,Sociology,4.9,12,100%,2.1
+Sierra Petersen,Earth Science,1.9,11,28%,3.7
+Yasmina Laouar,Microbiology,2.2,10,40%,3.8
+Kevin Carr,Art History,4.4,35,86%,2.1
+Susan Brown,Kinesiology,2.3,27,14%,4.6
+Sam Anderson,Accounting,5,3,67%,2.3
+Charles Garrett,Music,4.6,49,100%,1.6
+Kenneth Alfano,Engineering,3.5,36,34%,2.4
+Angela Violi,Mechanical Engineering,2.5,30,54%,3.4
+Jeffrey Koller,Engineering,5,13,100%,3
+Kim Lewis,Engineering,4.2,6,67%,2
+Weiyi Zhang,Mathematics,3.3,3,0%,2
+Lesa Begley,Computer Science,5,1,100%,2
+James Liu,Physics,4.8,16,100%,2.1
+Daniel Visscher,Mathematics,3.9,12,67%,3.9
+Justin Colacino,Environment,5,4,100%,1.8
+Amy Buckenmeyer,Nursing,2,2,50%,3
+Yash Kumbhat,English,5,1,100%,1
+Kerri Pratt,Chemistry,2.9,10,34%,4
+Mateusz Ruszkowski,Astronomy,3.2,26,38%,3
+Paul Frantz,Industrial Engineering,4.1,5,0%,2
+Tung-Hui HU,English,3,5,50%,3.4
+Ezra Keshet,Linguistics,3.7,47,58%,2
+Amy Chang,Biology,1.5,44,0%,4.4
+Dimitra Panagou,Aerospace Studies,3.3,3,67%,3
+Brandon Aragona,Psychology,3.7,165,82%,3
+Robert Griess,Mathematics,1.8,37,29%,4.6
+Megan Eagle,Women's Studies,4.4,7,100%,1.9
+Kamal Sarabandi,Electrical Engineering,2.4,14,10%,4.5
+Steve Oney,Information Science,4.8,12,92%,3.1
+Marjorie Weber,Biology,5,1,100%,2
+Aline Cotel,Civil Engineering,3.7,21,75%,2.7
+Julie Deeke,Statistics,2.7,10,40%,3.4
+Carla Iglesias-Garrido,Spanish,4.6,42,80%,3
+Kenneth Balazovich,Biology,3.2,173,48%,4.2
+Steven Yalisove,Materials Engineering,2,29,16%,2.8
+David Karczynski,English Language & Literature,4.4,20,93%,2.1
+Amir Kamil,Computer Science,4.3,30,86%,3
+Victor Lieberman,History,4.6,176,93%,3
+Alex Halderman,Computer Science,3.9,9,58%,3.3
+Christian De Pee,History,3.3,27,15%,2.8
+David Barrett,Mathematics,4,21,56%,3.7
+Silas Alben,Mathematics,3.2,11,67%,3.1
+Anne Pitcher,Political Science,2.7,23,20%,3.6
+Anchal Sareen,Engineering,2.7,3,34%,2.7
+Despina Margomenou,Greek,3.4,17,40%,2.6
+Eugene Rogers,Music,3.7,9,58%,2.1
+Peter Gaskell,Engineering,1,1,0%,5
+Maria Coolican,Business Administration,4,1,100%,2
+Emir Murathanoglu,Business,3,2,50%,4
+Stephen Ward,African-American Studies,3.3,22,67%,2.6
+Rebekah Modrak,Art,2.8,56,58%,4.3
+Mariela De La Torre,Spanish,4.4,50,74%,3
+Jonathan Carmel,Finance,5,1,100%,3
+Jonathan Ready,Classics,5,3,100%,1.7
+James Rampton,Information Science,3,2,50%,4
+Ageeth Bol,Chemistry,2.5,2,0%,3.5
+Eranda Nikolla,Chemical Engineering,1.3,4,0%,5
+Mishal Isphahani Sadozai,Mathematics,4.1,14,79%,3.4
+Daniel Romero,Information Science,3.5,14,70%,3.1
+Hai Le,Mathematics,3.9,7,72%,3.3
+Ben Green,Information Science,5,1,100%,1
+Adam Ashforth,African Studies,3.2,11,50%,3.1
+danny alvarez,Sociology,2.2,6,17%,2
+Ana Sabau,Spanish,5,1,100%,2
+Kyger Lohmann,Geology,4,51,60%,2.3
+Zetian Mi,Electrical Comp. Engineering,4.7,3,100%,2
+Shai Revzen,Engineering,1.5,10,0%,4.8
+Erin McKenna,Fine Arts,5,1,100%,2
+Mari Kira,Psychology,3.8,16,57%,2.6
+Chris Jinag,Mathematics,4,4,50%,3
+Brenda Gunderson,Statistics,4.7,287,93%,2.7
+Sandeep Pradhan,Electrical Engineering,3.4,54,28%,3.7
+George Siedel,Business Administration,4.9,7,100%,3
+Nirupama Rao,Economics,5,2,100%,3
+David Miller,Economics,3.4,45,54%,3.9
+Mark Newman,Information Science,2.8,16,34%,2.9
+Christian Sandvig,Communication Studies,2.3,3,34%,3.7
+Rebecca Hasson,Kinesiology,3,3,34%,3.3
+Ctirad Uher,Physics,4.6,73,93%,2.8
+Lynn Carpenter,Ecology & Evolutionary Biology,4.7,52,95%,2
+John Branch,Business,2.9,12,42%,2.8
+Madison Fansher,Psychology,4.4,5,80%,2.4
+Jason Young,History,4.5,8,88%,2.6
+Anne Mondro,Art,4.4,16,80%,3.3
+Toby Millman,Art,3.3,3,67%,3
+Richard Neitzel,Environmental Science,4.7,3,100%,2
+Carl Lavigne,English,5,3,100%,1
+Heath Hofmann,Electrical Engineering,3.5,14,75%,4.2
+Al-Thaddeus Avestruz,Electrical Engineering,1.9,9,34%,4.4
+Jing Tang,Mechanical Engineering,1.5,2,0%,2
+Sabine Gabaron,French,4.5,45,95%,3.4
+Sally Clegg,Art,4.8,6,100%,3.7
+Cathryn Fabian,Psychology,1.5,2,0%,2
+Laury Wood,Biology,4.9,81,100%,3.4
+Ian Hiskens,Electrical & Comp. Engineering,1.8,8,0%,3.8
+Diane Aretz,Comprehensive Studies,5,2,100%,2.5
+Charles Shipan,Political Science,3.6,32,77%,2.7
+Rebecca Lindsey,Engineering,2,2,50%,3
+Benjamin Mullins,Information Science,4,2,50%,5
+Andrei Prokhorov,Mathematics,2.8,5,60%,3.6
+Hannah Cohen,Art History,5,3,100%,3.7
+David Jurgens,Information Science,2,23,35%,4
+Endi Poskovic,Art,2.9,14,28%,3.4
+Zhan Chen,Chemistry,3,12,67%,3
+Andrzej Wierzbicki,Biology,3.2,30,53%,3.7
+Taraz Lee,Psychology,4.8,24,96%,2.8
+Laura Buttitta,Biology,4.6,9,100%,3.6
+Harley Etienne,Urban Planning,4.1,6,50%,2.3
+Swapnil Rai,Film,3.8,6,67%,3
+Qing Qu,Computer Science,2,2,0%,3
+Joshua Rabinowitz,Psychology,2.6,44,32%,3.5
+Sunitha Nagrath,Chemical Engineering,3.2,13,100%,3.2
+Grace Hsia,Entrepreneurship,4.2,5,80%,2.4
+Lisa Martin,Women's Studies,3,2,50%,3
+Marshall Van Alstyne,Information Science,3.5,3,100%,3.3
+Lilia Campos,Languages,3.5,4,75%,3.5
+Stephanie Goetz,Spanish,5,11,100%,2.2
+Adriana Phelan,Kinesiology,4.1,7,80%,1.9
+Faijul Hoque,Languages,4.5,15,87%,2.1
+Jennifer Murillo,Spanish,5,11,100%,2.2
+Jeffrey Cook,Electrical Engineering,4.5,18,100%,2
+Annica Cuppetelli,Art,3.5,6,84%,2.8
+Mark Brehob,Computer Engineering,4.4,91,83%,3.5
+Tailen Hsing,Statistics,3.6,18,72%,2.6
+Dario Gaggio,History,4.4,40,90%,2.8
+Krisztina Fehervary,Anthropology,3,20,44%,3.1
+Scott Spector,History,3.4,12,67%,3.3
+Hubert Cohen,Film,3.2,22,56%,3.5
+Jimmy Draper,Communication Studies,4.1,21,84%,3.2
+Kon-Well Wang,Mechanical Engineering,4.6,5,100%,2.6
+Peter Railton,Philosophy,3.8,37,100%,3.6
+Ellen Muehlberger,History,4.8,24,100%,2.9
+Mario Mateo,Astronomy,4.1,60,43%,2.5
+Silvia Cordero-Sancho,Environment,1,1,0%,4
+Robert Bruno,English,3.7,19,64%,2.5
+Kazushiro Saitou,Engineering,1.3,8,0%,3.3
+Amy Cell,Entrepreneurship,4,4,67%,3.3
+Kevin Field,Nuclear Engineering,5,1,100%,1
+Alyssa Paredes,Anthropology,4.2,5,80%,3.4
+Lizhen Ji,Mathematics,3.3,25,75%,3.4
+Kathy Meyer,French,4.6,5,100%,3.8
+Igor Jovanovic,Nuclear Engineering,1,3,0%,5
+Cheng Li,Engineering,4.5,2,100%,5
+George Tzimpragos,Electrical Engineering & Computer Science,3,2,50%,3
+Lisa Makman,English,4.3,35,85%,2.4
+Jennifer Hartson,Spanish,4,9,78%,3.4
+Twila Tardif,Psychology,3.1,9,56%,3
+Robin Beck,Anthropology,4.4,7,80%,1.9
+Daniel Herbert,Film,4.7,30,100%,3
+Claire A Zimmerman,Art History,2.6,20,23%,3.3
+Kyle McCormick,English,4.9,9,100%,1.7
+Laura Motta,Classics,3.8,5,40%,2.2
+Jake Hooker,Theater,4,1,100%,1
+Jessica Mirrielees,Chemistry,3.9,25,80%,2.6
+Mercedez Dunn,Sociology,5,1,100%,3
+Cunming Duan,Biology,3.3,66,65%,3.3
+Bing Zhou,Physics,2.9,13,43%,3.5
+Anthony Bloch,Mathematics,3.9,12,100%,3.3
+Simona Goldin,Education,4.6,39,89%,3.1
+Raymond McDaniel,English,4.6,39,100%,3
+James Desimpelare,Accounting,4.9,21,100%,3.7
+Jesse Austin-Brenman,Mechanical Engineering,3.5,4,50%,3
+Ryan Sharpstene,International Studies,5,1,100%,2
+Jianming Qian,Physics,4.2,19,88%,3.5
+Carol Ann Castaneda,Chemistry,4,30,80%,3
+Gabriela Cruz,Music,3.4,24,55%,2.5
+Juhn Ahn,Asian Studies,4.4,20,100%,2.2
+Kristin Fontichiaro,Information Science,1,2,0%,4
+Oshin Tyagi,Industrial Engineering,5,2,100%,1.5
+Matthew Hull,Anthropology,3.4,18,58%,2.8
+Aaron Pierce,Physics,5,7,100%,2.7
+Allen Hicken,Political Science,4.8,50,100%,2.8
+Thomas Duda,Ecology & Evolutionary Biology,3.2,16,20%,2.8
+Sarah Keane,Chemistry,2.8,9,45%,3.1
+Naisyin Wang,Statistics,1.4,18,6%,4.4
+Len Middleton,Entrepreneurship,4.5,9,75%,2.1
+Hyman Bass,Mathematics,4.8,5,100%,2.8
+Pedro Aguilera-Mellado,Spanish,4.8,5,100%,2
+Megan Holmes,Art History,4,35,93%,2.6
+Emily Peterson,Philosophy,4.8,22,95%,2.5
+Sarah Moss,Philosophy,4.2,20,84%,3.2
+Elena Gallo,Astronomy,2.4,20,34%,3.4
+Elaine Lande,Mathematics,3.2,9,45%,3.6
+Andrea Morrow,Writing,4.7,6,80%,2.3
+Marija Rosic,Slavic Languages,5,5,100%,1.4
+Renée Jorgensen,Philosophy,5,3,100%,2
+Zhongshan An,Mathematics,5,1,100%,2
+Nattalie Tamam,Mathematics,5,1,100%,4
+Asenka Asenova,Economics,3.9,47,68%,2.6
+Thomas Toon,English,2.7,44,67%,2.7
+Daniel Hack,English,3.3,17,46%,3.1
+Sergey Fomin,Mathematics,4.1,17,84%,3.4
+Megan Behrend,English,4.8,8,100%,2.9
+Benjamin Jorns,Aerospace Studies,4.3,6,84%,3.7
+David Sabin-Miller,Political Science,4,5,60%,2.4
+Daniel Welling,Engineering,5,1,100%,2
+Emma Riley,Economics,5,1,100%,3
+Ralph Crisci,Chemistry,4.1,18,84%,2.6
+Chris Teplovs,Information Science,4.3,13,100%,2.8
+Jay Crisostomo,Near Eastern Studies,4.5,11,80%,1.9
+Jackie Wolf,Information Science,3.8,4,50%,2
+Stephanie Tharp,Art,1,2,0%,4
+Keith Riles,Physics,3.2,57,71%,3.7
+Elizabeth Tibbetts,Biology,3.7,41,84%,2.5
+Dominika Zgid,Chemistry,4.3,18,78%,2.4
+Brian Klein,African-American Studies,4.6,11,91%,2.6
+Manos Kioupakis,Materials Engineering,4.7,10,100%,2.5
+Lorrel Sullivan,French,3.6,9,56%,3.8
+Sarah Hortsch,Nursing,4.4,5,80%,1.4
+Christopher Limbach,Aerospace Studies,1,4,0%,4.8
+Kevin Joiner,Nursing,5,1,100%,1
+Reynold Fregoli,Mathematics,3,1,0%,5
+Brian Weatherson,Philosophy,3.1,14,50%,3.2
+Alexandra Murphy,Sociology,3.6,10,40%,3.9
+Finn Larsen,Physics,2,5,20%,3
+Scott Campbell,Communication,3.7,47,66%,2.7
+Robert Sulewski,Engineering,4.5,31,58%,3
+Hitomi Tonomura,History,2.6,28,23%,3.2
+Luke Hyde,Psychology,4.2,24,78%,2.9
+Vijay Subramanian,Electrical Engineering,1.9,15,14%,4.3
+Gary Huffnagle,Microbiology,3.9,13,78%,3.2
+Clayton Scott,Computer Engineering,2.5,11,25%,3.6
+Arthur Hyde,Engineering,1.7,9,13%,4
+Nadia Charania,Nursing,4.6,9,78%,1.7
+Christopher Dick,Ecology & Evolutionary Biology,3,7,40%,4.4
+JJ (Jeong Joon) Park,Computer Science,3,2,50%,4
+Xiaofan Liang,Urban Planning,5,2,100%,2.5
+Richard Norton,Environment,3.5,2,50%,5
+Paolo Squatriti,History,4.3,50,67%,3.4
+Henry Cowles,History,4.8,33,97%,2.5
+Benjamin Fortson,Latin,4.3,31,70%,2.3
+Charles Taylor,English,4.7,29,100%,2.4
+Yan Zhong,Chinese,4.9,15,100%,3.2
+Doo Jae Park,Kinesiology,3.9,9,78%,1.9
+Yu-Tung Yau,Mathematics,3.5,2,50%,4
+Claudia Yun,Mathematics,5,2,100%,3
+Matthew Biro,Art History,4.5,2,100%,1.5
+Monique Ward,Psychology,4.8,54,100%,1.6
+Jose Luis Fernandez Garcia,Spanish,4.2,46,50%,2.5
+Karen Fournier,Music,3.7,23,57%,2.6
+Abigail Dumes,Anthropology,4.5,19,85%,1.6
+Nancy Kotzian,Business,4.3,9,100%,2.9
+Bradley Killaly,Business Administration,3.8,5,80%,1.6
+Barbara Pearsall,Fine Arts,4.7,3,100%,2.7
+Sarah Miller,Business,4,1,100%,1
+Patrick Boland,Mathematics,4.8,35,100%,3.6
+Ioulia Kovelman,Psychology,4.5,30,85%,2.1
+Mary Gell,German,4.8,25,89%,1.6
+Carolina Purdy,Spanish,4,21,67%,3.9
+Janet Richards,Ethnic Studies,4.1,20,100%,2.2
+Jeff Stanzler,Education,4.9,18,94%,1.6
+David Dowling,Mechanical Engineering,3.2,15,0%,4.1
+Lucretia Ward,Psychology,4.9,15,100%,2.1
+Rada Mihalcea,Computer Science,4,12,78%,2.6
+Vikram Gavini,Mechanical Engineering,3.9,10,67%,3.3
+Michael Andrews,Art,2.8,6,50%,2.5
+Cathy Barry,Art History,4.6,5,100%,2.6
+Alexander Hazeltine,Mathematics,5,1,100%,3
+Lexie Huang,Linguistics,5,1,100%,2
+Anne Curzan,English,4.4,48,67%,3.3
+Andrea Stiasny Carruthers,Foreign Languages,2.9,36,41%,3.8
+Wei Liu,Asian Studies,4.2,13,67%,2.5
+Sarita Schoenebeck,Information Science,2.6,7,15%,2.6
+Grace Kanzawa-Lee,Nursing,1.5,2,0%,5
+Emily Staugaitis,Fine Arts,2,1,0%,5
+Matthew Riley,Psychology,5,1,100%,3
+Xiaogan Liang,Mechanical Engineering,5,15,100%,2.2
+Mark Burns,Chemical Engineering,4.7,12,100%,2.6
+Carrie Ferrario,Pharmacology,4,2,50%,5
+Laura Strout,English,5,3,67%,2.3
+Eli Lichtenstein,Philosophy,4.5,2,100%,2.5
+Jodi Berry,English,3.5,2,100%,3
+Hannah Chantavolarak,Chemistry,5,1,100%,2
+Robert Bender,Biology,3.3,61,66%,2.6
+Selim Esedoglu,Mathematics,3.4,44,50%,3.6
+Amy Angell,Business,3.1,15,54%,3.4
+Raoul Minetti,Economics,5,5,100%,1
+Sosy Mishoyan,Foreign Languages,5,2,100%,2
+Adrian Fortino,Entrepreneurship,5,1,100%,1
+Julian Levinson,English,4.6,41,96%,2.3
+Douglas Northrop,History,4.2,30,62%,3.5
+Aaron Ridley,Astronomy,4.8,27,100%,2.2
+Ted Brader,Political Science,3.3,20,67%,2.9
+Michael Johnson,Mathematics,4.4,16,88%,3.3
+Laura Ruetsche,Philosophy,3.5,14,80%,2.9
+Jeroen Ritsema,Not Specified,4.1,10,50%,2.1
+Nilay Sevinç,Turkish,4.5,8,100%,2.1
+Craig Rodriguez-Seijas,Psychology,4.6,5,100%,2.4
+Oleg Gusikhin,Industrial Engineering,5,2,100%,1.5
+Jan Den Bulck,Communication Studies,5,1,0%,1
+Eric Bell,Astronomy,4.6,52,92%,1.8
+Michael Kennedy,Sociology,3,23,0%,3.7
+Peter Honeyman,Computer Science,2,21,16%,3.6
+Tina Hetzel,English Language & Literature,4.3,19,100%,1.9
+Gustavo Verdesio,Spanish,4,18,63%,2
+Shelley Manis,Writing,4.7,13,90%,1.5
+Mark Guzdial,Electrical Engineering & Computer Science,2.5,13,31%,2.3
+Tiffany Ball,Women's Studies,5,7,100%,2.4
+David Brang,Psychology,4,6,67%,2.8
+Helen Vandoren,French,4.1,5,100%,3.6
+Xiaoying Yu,Chinese,5,4,100%,3
+Carrie Wood,Classics,4.8,50,96%,1.7
+Paul Kessenich,Mathematics,4.7,35,100%,3.2
+Jayakrishnan Nandakumar,MolecularCellularDev Biology,4.9,31,95%,3.4
+Kristin Smith-Koutmou,Chemistry,2.3,16,39%,3.6
+Joyce Marcus,Anthropology,3.5,12,17%,2.5
+Nachiket Chanchani,Art History,3.1,12,45%,3.4
+Maia Farrar,English,4.3,11,82%,2.6
+Wenjing Wang,Chemistry,4.2,9,89%,3.7
+Peggy McCracken,French,4.3,6,0%,2.5
+Myles Durkee,Psychology,4.7,6,100%,2.3
+Stephen West,Music,5,6,100%,3.2
+Catherine Fairfield,Women's Studies,5,5,100%,2.4
+M'Lis Bartlett,Environment,4.8,5,100%,2.2
+Julie Buntin,English,5,3,100%,2.3
+Mary Gallagher,Political Science,3.7,48,50%,2.5
+Susana Pecina,Psychology,4.3,22,77%,2.5
+Geneviève Zubrzycki,Sociology,4.3,18,80%,2.5
+Nick Tobier,Art,3.5,17,100%,3.1
+Nahomi Ichino,Political Science,2.7,16,28%,4.3
+Pamela Ballinger,History,5,4,100%,1.8
+Darcy Brandel,Residential College,4.8,4,100%,2.8
+Alicia Little,Art,4,2,100%,1
+Andrew McInnerney,Linguistics,5,1,100%,2
+Melissa Valerie,English,5,1,100%,2
+Lisa Brown,Art,1,1,0%,5
+Amy Davis,Fine Arts,3,1,100%,2
+Steve Rush,Music,4.8,6,100%,2
+Michela Arnaboldi,Earth Science,4,6,67%,2.8
+Abigail Eiler,Social Work,4.8,5,100%,2.6
+Franc Nunno-Quarcoo,Art,4.1,4,100%,1.3
+Jonathan Terhorst,Statistics,1.8,33,16%,3.9
+Jillian Hardee,Psychology,4.2,31,78%,3
+Shinobu Kitayama,Not Specified,3.9,7,0%,2.6
+Clare Croft,Dance,3,3,0%,3.7
+Kristin Hass,American Studies,2.7,75,72%,2.9
+Cynthia Giffen,Biology,4.3,37,73%,3.6
+Alina Makin,Russian,2.8,36,28%,4.3
+Pej Rohani,Ecology & Evolutionary Biology,2.8,11,100%,3.7
+Alexandra Rosati,Psychology,3,8,50%,3.5
+Jeremy Levine,Organizational Studies,4.3,3,67%,3
+Susan Douglas,Communication,3.6,55,58%,2.9
+Alisse Portnoy,English,3.7,51,86%,3.2
+Raven Garvey,Anthropology,4.4,17,93%,2.2
+Shubhangi Dabak,German,3.5,15,58%,2.4
+Massoud Kaviany,Mechanical Engineering,2.3,12,15%,3.2
+Guenther Kellner,Chemistry,5,7,100%,1
+Maxime Foerster,French,3.8,5,100%,3.6
+Nathan Martin,Music,3.8,4,75%,3.3
+Ge Zeng,Psychology,5,2,100%,2
+Sagarika Kannoly,Biology,5,1,100%,2
+Tien Phan,Chemistry,5,1,100%,2
+Jim Faulkner,Psychology,5,1,100%,1
+Dayanira Perez,Spanish,5,1,100%,3
+Yelizaveta Tischenko,English,5,1,100%,2
+Joseph Duncan,Nursing,4,1,100%,3
+Chanel Beebe,Urban Planning,5,1,100%,1
+Silvia Pedraza,Sociology,3.3,44,54%,2
+Michael Hinken,English,3.6,40,56%,3.7
+Delbert Green,Biology,1.8,28,15%,4.3
+Christine Aidala,Physics,3.6,13,67%,2.2
+Nate Sanders,Biology,5,9,100%,1.8
+Ann Jeffers,Civil Engineering,5,7,100%,2
+Jeremy Kress,Business,5,3,100%,2
+Matías Larramendi,Languages,4.3,3,67%,2.7
+Emily Dove-Medows,Nursing,1,3,0%,3
+Jessica Lucas,Political Science,1,1,0%,5
+Richard Hume,Biology,2.7,75,37%,4.3
+Elissa Bayraktar,French,4.4,25,89%,3.6
+Duane Lee,Mathematics,4.7,19,100%,3.1
+Sara Soderstrom,Operations Management,4.1,18,74%,3.1
+Sarah Aton,Biology,4,10,100%,3
+Cynthia Finelli,Electrical Comp. Engineering,3.9,7,67%,3
+Serife Tol,Mechanical Engineering,3,7,43%,3.1
+Terence Joiner,Medicine,4.3,6,100%,1.7
+Bénédicte Boisseron,African-American Studies,5,2,100%,2.5
+Steven Bogaerts,Computer Science,4,1,100%,3
+Sindhu Kutty,Computer Science,4,28,79%,3.8
+Olga Cotin,Spanish,4.1,8,100%,3.8
+Yin-Long Qiu,Biology,3.2,27,85%,2.7
+Katherine Downie,Art,5,3,100%,2.3
+Edgar Meyhofer,Mechanical Engineering,2.5,25,34%,2.7
+Kathleen Sienko,Mechanical Engineering,4.3,10,100%,3.4
+Wendy Sepponen,Art History,4.8,5,100%,3.6
+Aaron Cox,Mathematics,5,1,100%,2
+Rayhaneh Akhavan,Mechanical Engineering,3,16,67%,4.4
+Anthony Vecchiarelli,MolecularCellularDev Biology,4.9,11,100%,3.8
+Marc Andrew Choi,Mathematics,5,3,100%,3.3
+Fatma Gocek,Sociology,3.6,37,70%,2.2
+Stilian Stoev,Statistics,2.3,12,17%,3.4
+Supriya Nair,English,4.8,4,100%,3
+Aaron Kall,Communication Studies,1,3,0%,1
+Aaron Kall,University Courses,1,2,0%,1
+Catherine Ambler,Economics,0,0,N/A,0
+Jaimien Delp,English,4.6,37,88%,3.1
+Mary Spooner,English,3,1,100%,3
+Zachary Binkley,Sports Management,2,2,0%,4
+Andrew Thompson,Art,4.6,15,87%,2.1
+Lisa Vandenbossche,English,5,10,100%,2.2
+Nicole Marroquin,Fine Arts,5,1,100%,3
+Oksana Briukhovetska,Fine Arts,5,1,100%,3
+Meredith Thibeault,Computer Science,5,1,100%,1
+Follett Carter,Business Administration,3.9,22,70%,2
+Vasileios Tzoumas,Aerospace Studies,5,1,100%,3
+Mehmet Begen,Business Administration,5,1,100%,2
+James Joyce,Philosophy,3.4,34,43%,3.6
+David Wentzloff,Electrical Engineering,4.1,8,50%,3.1
+Roland Graf,Art,2,7,34%,4
+Todd Herrenkohl,Social Work,3,2,50%,3
+George Steinmetz,Sociology,5,1,100%,3
+Thomas Fricke,Anthropology,4.5,115,96%,1.6
+Olga Lopez-Cotin,Residential College,4.5,34,80%,3.5
+Cindy Lustig,Psychology,3.4,25,0%,2.9
+Edward Ionides,Statistics,1,8,0%,4.5
+John Kingston,Anthropology,3,15,43%,2.5
+Alison Cornish,Italian,3.2,41,42%,3.6
+Scott Rick,Marketing,4.9,8,100%,3
+Ebony Thomas,Education,5,1,100%,2
+Lindsay Bornheimer,Social Work,1,1,0%,5
+Jindrich Toman,Not Specified,3.6,21,0%,1.7
+Honglak Lee,Computer Science,4,20,40%,3.9
+Gina Soter,Classics,4,19,100%,4
+Fei Gao,Nuclear Engineering,4,3,67%,2.7
+Jennifer Royston,Engineering,4.5,2,100%,3
+Peter Washabaugh,Aerospace Studies,4.9,52,100%,2.7
+Christian Casper,Engineering,4.9,9,100%,2.6
+Kenneth Cadigan,Biology,3,75,50%,4
+Jane Dutton,Business Administration,5,3,100%,4
+Scott TenBrink,Information Science,3,2,50%,2.5
+Lauren Bigelow,Business,5,1,100%,4
+Marcelle Soares-Santos,Physics,4.5,2,100%,1.5
+Joyce Brienza,Art,2,14,30%,2.9
+Sarah Messer,Residential College,5,9,100%,2.3
+Maha Ali,Electrical Engineering & Computer Science,5,2,100%,2
+Monica Valluri,Astronomy,1,1,0%,5
+Umayyah Cable,Film,3,7,58%,3
+Suljo Linic,Chemical Engineering,3.5,25,20%,3.7
+Robert Bordley,Industrial Engineering,3.3,6,67%,2.7
+Khaled Mattawa,English,1.8,21,25%,3.4
+Lisa Steichmann,Art,1.5,14,8%,3.6
+Atul Prakash,Computer Science,3.5,22,38%,3.4
+Christian Fong,Political Science,4.2,27,78%,3.4
+Kelly Shakoor,Nursing,3.3,3,67%,3.7
+Vincent Pecoraro,Chemistry,3.4,18,72%,4.6
+Kate Jenckes,Spanish,4.2,14,100%,1.6
+Seth Pettie,Computer Engineering,3,32,39%,3.9
+Rajeshwari Janakiraman,Biology,4.2,24,67%,3.3
+Stephanie Preston,Psychology,3.2,14,50%,2.9
+Melissa Chalmers,Information Science,4,2,50%,2.5
+Jeremy Edwards,Music,4.5,2,100%,2
+Elle O'Brien,Information Science,5,2,100%,3
+Sean Cotner,Mathematics,5,1,100%,3
+Matthew Solomon,Film,3.4,22,70%,2.3
+Beverly Strassmann,Anthropology,2.7,29,35%,2.8
+Luisa Garrido-Baez,Italian,5,11,100%,2.5
+Eduardo Villamor,Epidemiology,2.1,10,43%,4.8
+Victor Mendoza,Women's Studies,4.7,26,100%,3
+Mbala Nkanga,Theater,1.7,6,25%,3.5
+Courtney Snyder,Music,4,4,75%,3
+Robert Plumaker,Business,3,1,100%,5
+Gary Beckman,Near Eastern Studies,3.1,7,34%,2.6
+Weiyun Chen,Kinesiology,2.2,5,20%,3.2
+Jill Halpern,Mathematics,4.9,33,100%,3.4
+Louise Stein,Music,2.2,19,12%,3.7
+Patrick Harlin,Music,4,1,100%,2
+David Rolston,Asian Studies,2.9,21,38%,3.1
+Michael Flynn,Electrical Engineering,4.5,6,100%,3.7
+Christopher Quinn,Entrepreneurship,5,2,100%,2.5
+Mar Hermida,Spanish,4.5,8,88%,3
+Alexandra Fischer,Natural Resources,3,1,0%,4
+Karyn Lacy,Sociology,2.9,23,34%,3.1
+Howard Stein,African Studies,3.6,14,60%,3.1
+Howard Lay,Art History,4.5,59,83%,2.6
+Erin Swennes,German,5,16,100%,2.4
+Laura Aull,English,4.9,10,100%,3.4
+Lori Smithey,English,1.4,10,0%,4.6
+Zoë Cullen,Information Science,5,1,100%,4
+James Heffers,Mathematics,4.9,25,100%,3.6
+Michael Zhai,English,4.5,4,75%,2
+Marcy Epstein,English,2.6,7,58%,2.4
+Mark Dincecco,Political Science,4,9,86%,2.8
+Allison Earl,Psychology,4.6,46,85%,1.9
+Pauline Luong,Political Science,2.2,11,0%,3.4
+Irene Pasquetto,Information Science,4.3,6,84%,2.7
+Andrea Bolivar,Women's Studies,5,4,100%,1.5
+Ana León,Art History,5,3,100%,2.3
+David Brick,Asian Studies,4.3,3,67%,1.7
+Greta Kippner,Sociology,4,1,100%,2
+Maggie Frye,Sociology,2,1,0%,3
+Jennifer Bridwell-Rabb,Chemistry,3.1,31,46%,4.2
+Sarah Koch,Mathematics,4.6,19,95%,3.9
+Yael Kenan,Comparative Literature,2.9,14,36%,4.2
+Gareth Williams,Spanish,4.4,10,67%,2.2
+Carson Dudley,Mathematics,5,5,100%,2.2
+Brendan Haug,Classics,5,4,100%,2.5
+Noel Giebink,Electrical Engineering,5,1,100%,3
+Arthur Lupia,Political Science,4.7,55,95%,1.9
+Elizabeth Durham,Anthropology,5,1,100%,3
+Mihir Mehta,Accounting,5,1,100%,3
+Evangelia Gazaki,Mathematics,5,6,100%,3.5
+Jonah Brundage,Sociology,5,2,100%,1.5
+Thomas George,Sports Management,4.1,43,86%,3.6
+Francesca Schironi,Classical Studies,3.1,36,23%,3
+Kaitlin Guidarelli,Spanish,4.5,14,93%,2.9
+Boyang Wu,Mathematics,2,3,0%,3.7
+Zhenhua Yang,Public Health,3.7,3,67%,2.7
+Pierre-Louis Blayac,Mathematics,5,2,100%,3
+Susan Najita,American Studies,3.5,36,63%,2.4
+Lucy Hartley,English Language & Literature,3.9,28,46%,3.5
+Hadji Bakara,English,4.9,21,96%,3.5
+Jenni Gordon,French,3.8,20,78%,3.2
+Hector Garcia-Ramirez,Electrical & Comp. Engineering,3.9,16,93%,2.9
+Daniel Keating,Psychology,2.9,15,20%,2.5
+Laura Yakas,Social Work,4.3,4,75%,3.8
+Brian Stewart,Anthropology,2.3,3,34%,2.7
+Ruoyu Wu,Mathematics,5,3,100%,2.7
+David Marek,Film,4.7,11,100%,2.4
+SangHyun Lee,Civil Engineering,4.7,3,100%,3
+Kathleen (Kate) Tremel,Fine Arts,3,2,50%,3
+Anna Stefanopoulou,Mechanical Engineering,3.8,12,60%,3.3
+Jeff Sakamoto,Mechanical Engineering,3.3,6,50%,3.3
+Laura Richardson,Movement Sciences,5,1,100%,3
+Terri Conley,Psychology,3.8,59,58%,3.7
+Pablo Gaston,Sociology,4.4,16,94%,2.1
+Stacy Sant,Sports Management,3.7,3,67%,2
+Joel Bregman,Astronomy,2.4,51,21%,3.7
+Kristina Primorac,Spanish,4.7,43,100%,2.3
+Erika Block,Entrepreneurship,2,1,0%,3
+Wayne Lau,Physics,3.7,113,60%,2.7
+August Evrard,Physics,4.1,67,84%,3.6
+Stephane Lafortune,Electrical Engineering,4.1,21,89%,3
+Zhaohui Zhong,Electrical Engineering,4.4,6,100%,2.8
+Jennifer Ogilvie,Biophysics,4.5,6,100%,2.5
+deepak nagrath,Biomedical,2.5,4,25%,1.8
+Louise Willingale,Electrical Engineering,4.7,3,50%,2
+Daniel Bergman,Mathematics,5,2,100%,2
+Bobby Madamanchi,Information Science,3,1,100%,2
+Stephen Berrey,History,4.4,35,95%,2.7
+Jouha Min,Chemical Engineering,4.3,6,84%,3
+Brian Kish,Engineering,5,2,100%,3.5
+Meghan Duffy,Biology,3,71,50%,3.9
+Ji Zhu,Statistics,4.1,21,75%,2.6
+Ryan Hendrickson,French,4.2,18,74%,3.4
+Jackson Loper,Statistics,2.3,3,34%,2.7
+Marcus Collins,Marketing,4.5,6,84%,3.2
+Shylynn Lofton,Mathematics,4.6,33,86%,3.4
+Elliot Soloway,Computer Science,3.4,28,100%,2.3
+Devi Mays,Judaic Studies,4.7,21,89%,2
+Nicholas Henriksen,Spanish,4.6,15,100%,2.5
+David Stone,Classical Studies,4.6,14,86%,2.6
+Basil Dufallo,Classics,4.4,31,95%,2.8
+Robin Fowler,Engineering,3.8,14,80%,2.7
+Hunjin Jung,Korean,4.7,12,67%,1.8
+Natalie Nagl,Spanish,4.8,8,100%,2.8
+Kenneth Kollman,Political Science,3.9,76,71%,2.9
+Jerzy Kanicki,Electrical Engineering,4.1,56,86%,2.9
+Anna-Walburga Zahn,Engineering,2.9,22,30%,2.3
+Mahdi Cheraghchi,Computer Science,4.5,6,84%,2.7
+Josh Newell,Natural Resources,4.4,4,100%,1.8
+Ben Green,Public Policy,2,1,0%,2
+Farina Mir,History,3.5,42,55%,3.2
+Kathryn Babayan,Near Eastern Studies,2.3,35,25%,3.4
+Jionghua Jin,Industrial Engineering,2.5,14,40%,3
+Linda Tesar,Economics,2.3,8,100%,3.8
+Marc Perlin,Engineering,3.5,7,0%,4
+Ingrid Diran,African-American Studies,5,6,100%,2.8
+Niloofar Sarlati,Literature,5,2,100%,1.5
+Jim Adams,Economics,1,1,0%,3
+Hala Al Hajj Shehadeh,Mathematics,4.2,27,50%,2.8
+Barbara Ericson,Information Science,3.3,13,62%,2.3
+Matthew Spooner,History,4.7,13,100%,2.7
+Daniel Klionsky,Biology,3,12,50%,3.6
+Juan Cole,History,3.6,105,83%,3
+Marcus Darden,Computer Science,4.8,27,100%,3.7
+Kerry Larson,English,3.4,25,80%,3.4
+Fred Adams,Physics,4.1,25,100%,3.2
+Satinder Singh Baveja,Computer Engineering,3.3,23,17%,3.5
+Susan Parrish,English,4.6,22,100%,2.9
+Maria Measel,German,4.8,19,100%,2.7
+Perrin Selcer,History,4.5,14,84%,2.9
+Sascha Crasnow,Art History,4.5,12,92%,2
+Stephanie Rowden,Art,3.1,11,34%,3.4
+Ludmila Ferrari,Spanish,4.8,8,100%,2.8
+Nancy Burns,Political Science,3.6,7,72%,2.3
+Brian Min,Political Science,3.2,6,100%,2.5
+Bo Duan,Biology,3.3,4,75%,2
+Ann Heffernan,Political Science,3,2,50%,2
+Joe Montgomery,Engineering,5,2,100%,1.5
+Laura Burdick,Electrical Engineering & Computer Science,4,2,100%,2.5
+Ameya Burde,Chemistry,4,2,100%,3
+Benjamin Fish,Computer Science,1,1,0%,5
+Cherisa Allen,Social Work,1,1,0%,5
+Jacob Allgeier,Biology,5,1,100%,2
+Joseph Trumpey,Art,2.9,29,67%,3.9
+Helen Van Doren,French,4.7,21,93%,3.2
+Theodore Goodson,Chemistry,2.4,20,15%,3.6
+Deanna Gates,Movement Sciences,3.4,7,100%,3.9
+Eric Kort,Engineering,3.5,2,50%,3
+Emilia Yang,Art,5,1,100%,1
+Bradford Orr,Physics,4.2,76,90%,3.8
+Edwin Bergin,Astronomy,3.9,39,42%,2.9
+Barzan Mozafari,Computer Science,2.6,16,40%,3.8
+Wolfgang Lorenzon,Physics,3.8,11,80%,2.5
+Sara Heller,Economics,3.1,10,40%,4.2
+Vanessa Sih,Physics,4.5,5,0%,2.6
+mu zhang,Economics,5,2,100%,2.5
+Thad Polk,Psychology,4.9,120,100%,2.6
+Eunshin Byon,Engineering,3.7,17,75%,2.2
+Mariel Lavieri,Industrial Engineering,4.1,13,100%,2.5
+Kira Thurman,History,4.5,12,92%,2.6
+Antoine Traisnel,English Language Literature,4.8,8,100%,2.8
+Andrew Johnson,Spanish,3.3,4,50%,3.3
+Sahin Acikgoz,Comparative Literature,5,3,100%,2.3
+Gabrielle Boccaccini,Theology,4,56,84%,2.4
+Enrica Bernardini,Civil Engineering,4.5,14,93%,3.4
+Nils Walter,Chemistry,2.9,11,34%,3.8
+Christian Davenport,Political Science,2.3,10,29%,3.2
+Vincent Denef,Ecology Evolutionary Biology,3.2,7,67%,2.1
+Benjamin Passey,Earth Science,3,6,50%,3.3
+Michael Mueller-Smith,Economics,2,4,25%,3.8
+Vincent Longo,Film,4.5,2,100%,3.5
+William James Adams,Economics,4.6,81,91%,3
+Jeffrey Alt,Geology,4.5,37,88%,1.8
+David Burkam,Residential College,2.5,28,29%,3.2
+Jeffrey Heath,Linguistics,2.9,19,50%,3.3
+Yavuz Bozer,Industrial Engineering,2.3,15,29%,3.9
+Katherine Davis,Near Eastern Studies,4.7,7,86%,2.1
+Francine Lafontaine,Business,5,2,100%,1
+Michela Arnaboldi,Geology,2.7,76,41%,2.7
+Hartmut Rastalsky,German,4.9,41,100%,2.1
+Richard Hall,Political Science,3.7,21,63%,2.9
+Gongjun Xu,Statistics,3.8,19,69%,2.7
+Jamie Moshin,Communication Studies,4.3,12,75%,2.3
+Ayaka Sogabe,Asian Studies,4.9,10,100%,2.7
+Tajudeen Mamadou,Linguistics,1,1,0%,3
+Robert Franzese,Political Science,3.4,59,78%,4
+Isabel Larrotiz,Spanish,3.7,55,71%,3.1
+Ashley Lucas,Theater,5,2,100%,3
+Albert Liu,Chemical Engineering,4,1,100%,4
+Christopher Ratte,Classics,3.2,22,0%,3.4
+LaKisha Simmons,Women's Studies,3.1,17,48%,2.7
+Kristin Seefeldt,Social Work,5,4,100%,3
+Paula Lantz,Public Health,4.8,4,100%,2.5
+Youngkyun Choi,Spanish,5,2,100%,2
+Irina Arakelian,Mathematics,3.8,43,80%,3.7
+Marlene Beiza-Latorre,Spanish,3.8,15,67%,3.7
+Jamie Mitchell,Social Work,4.3,3,100%,2.3
+Monica Sampson,Social Work,5,2,100%,3
+Amichai Lampert,Mathematics,3,2,0%,4
+Steven Samford,Organizational Studies,4.5,2,100%,2.5
+Joel Blum,Geography,4,16,43%,2.1
+Marina Epelman,Industrial Engineering,2.3,15,15%,3.5
+Michael Hoffman,English,5,6,100%,2
+Catherine Griffiths,Architecture,1.3,3,0%,2
+Oliver Haimson,Information Science,2,1,0%,3
+Lilia Campos,Spanish,1,1,0%,5
+Toni Bushner,American Studies,5,1,100%,5
+Elizabeth Anderson,Philosophy,4,43,100%,3.5
+Maria Dorantes,Spanish,3.7,29,64%,2.4
+Susanna Coll,Spanish,4.3,28,75%,2.9
+Stephen Smith,Ecology & Evolutionary Biology,4.6,19,91%,2
+Erin Lavin,Spanish,5,14,100%,2.6
+Aaron Johnson,Aerospace Studies,4.9,10,90%,2.8
+Rohini Chandran,Mechanical Engineering,3.1,7,58%,3.3
+Zhong He,Nuclear Engineering,3.2,6,100%,3.3
+Shanna Daly,Engineering,5,6,100%,2.7
+James Freudenberg,Electrical Engineering,3.1,23,67%,2.2
+Amelia Pavlov,Engineering,3.6,7,60%,2.9
+James Weiland,Biomedical,4.6,5,80%,2.8
+Colleen Seifert,Psychology,4.4,73,77%,1.4
+Andrew Noverr,Spanish,4.6,58,88%,2.7
+John Lehman,Ecology & Evolutionary Biology,2.7,41,15%,2.6
+Yili Liu,Industrial Engineering,3.5,29,58%,2.8
+Kimie Hoffmeyer,Japanese,5,5,100%,2.2
+Amanda Peters,University Courses,3.3,3,67%,1.7
+Alfred Hero,Computer Science,2.4,17,37%,3.9
+Heidi Kumao,Art,2.8,16,34%,3.4
+Nora Venturelli-Ballario,Fine Arts,4.7,10,100%,1.6
+Yamato Kitahashi,Languages,5,2,100%,2.5
+Andrew Ault,Chemistry,2,2,0%,3.5
+Oliver Jia-Richards,Aerospace Studies,2,1,0%,3
+Phoebe Gloeckner,Art,3.2,21,43%,3
+Patricia Buslawski,Nursing,5,3,100%,1.7
+Jim Harbaugh,Zoology,1,2,0%,2.5
+Akshaya Tankha,Art History,1,1,0%,5
+Praveen Loganathan,Entrepreneurship,5,6,100%,1.5
+Johannes Von Moltke,Film,4.3,29,34%,2.9
+Matt Biro,Art History,3.6,19,75%,2.8
+Juan Leal Ugalde,Spanish,5,3,100%,3
+Jeff Williams,Accounting,4,26,67%,3.1
+Colin Gunckel,American Studies,4.5,12,50%,2
+Yanay Israeli,History,3,3,67%,3
+David Ward,English,4.4,25,93%,2.8
+Clement Hawes,English,3.7,20,87%,2.3
+Ishani Maitra,Philosophy,3.8,18,73%,2.9
+Paula Caproni,Business,2.3,14,13%,3.2
+Master Sergeant Castillo,University Courses,5,12,100%,1.3
+William Currie,Environmental Science,3.3,11,67%,2.8
+Yun Zhou,Sociology,4.2,5,80%,1.6
+Tomoko Okuno,Japanese,5,10,100%,3.6
+Giulia Ricco,Italian,5,3,100%,2
+Selena Smith,Environmental Science,1,1,0%,3
+Melissa Bathish,Nursing,5,1,100%,3
+Valerie Freund,Psychology,4.5,2,100%,3
+Obeid Rehman,Economics,5,2,100%,2
+Randy Stockbridge,Biology,3.4,13,70%,4.2
+Lissa MacVean,Civil Engineering,2.5,8,38%,3.5
+Bihter Esener,Art History,4,1,100%,2
+Serin Hong,Mathematics,5,48,98%,3.4
+Maria Elena Acacio Alonso,Spanish,4.3,4,75%,3.3
+Sandra Gunning,American Studies,3.8,26,69%,2.5
+Tzumin Lee,Molecular/Cellular/Dev Biology,1.5,2,0%,5
+John Jonides,Psychology,4.5,17,100%,3.1
+Virginia Estabrook,Anthropology,4.1,6,100%,2.3
+Maani Ghaffari,Engineering,2.3,3,34%,3.7
+Kimberlee Kearfott,Nuclear Engineering,4.5,2,100%,3
+Melissa Creary,Public Health,3.8,4,75%,2
+Abram Wagner,Epidemiology,4.5,2,50%,2.5
+Kristi Gamarel,Public Health,5,1,100%,2
+Dan Rabosky,Environmental Science,5,1,100%,4
+Kris Danford,Theater,5,4,100%,3
+Nancy Ambrose King,Music,4,12,100%,3
+Debra Mattison,Social Work,3.4,7,43%,3.7
+Charles Severance,Information Science,4.9,677,99%,2.2
+Daniel Birchok,University Courses,2.2,7,50%,4
+John Schwarz,Public Policy,5,4,100%,1.5
+Joy Rohde,Public Policy,1.5,2,0%,2.5
+Teresa Satterfield,Spanish,3.5,24,50%,2.3
+Jeffrey Regier,Statistics,2.2,18,17%,3.4
+Emily Provost,Computer Science,3.8,10,80%,2.4
+Stephen Maldonado,Chemistry,3.6,10,56%,2.5
+Roberto Merlin,Physics,2.4,32,28%,3.6
+Chris Miller,Astronomy,4.1,15,86%,3
+Aaron Towne,Mechanical Engineering,2.7,6,50%,4.2
+Joseph Conlon,Mathematics,2.2,5,20%,4.6
+Ken Sugino,Molecular/Cellular/Dev Biology,1,1,0%,5
+Laura Kasischke,Creative Writing,4.9,26,100%,2.3
+Stephen Strobbe,Nursing,3.9,15,79%,2.7
+Webb Keane,Anthropology,4,13,80%,2.7
+Elaine Hembree,Statistics,2.9,7,43%,3.4
+Ralph Cricsi,Chemistry,4,1,100%,3
+Eitan Geva,Chemistry,3.9,15,60%,2.9
+Yuki Kobayashi,Chemistry,5,1,100%,3
+Deirdre De La Cruz,History,3.6,21,50%,3
+Marc Gaden,Environmental Science,3,2,50%,3.5
+Eduardo Matos-Martin,Spanish,4.1,15,77%,2.9
+Jennifer Towns,Social Work,5,2,100%,1.5
+James Bardwell,Biology,4.4,57,100%,2.7
+Kai Cortina,Psychology,4.1,12,100%,2.2
+Elizabeth Ferszt,English Language amp Literature,1.5,2,0%,3.5
+Alan Hogg,Engineering,2.5,10,25%,3.4
+"Edward ""Rusty"" Barrett",Linguistics,3.9,8,50%,2.4
+Yuta Mori,Asian Studies,5,11,100%,2.4
+Alex Kuzmich,Physics,2.3,3,67%,3.7
+Gregory Dick,Environmental Science,4.6,22,100%,2.4
+Naveen Ibrahim,Photography,1,1,100%,5
+Janine Maddock,Biology,3.4,39,80%,3.7
+Mosharaf Chowdhury,Computer Science,3,5,40%,3.2
+Becky Peterson,Electrical Engineering,4.9,11,100%,3.4
+John Schiefelbein,Biology,4.4,31,75%,3.1
+Ian Roederer,Astronomy,4.6,7,100%,2.3
+Laura prochnow,Nursing,1.1,26,0%,4.8
+Erhan Bayraktar,Mathematics,2.2,5,40%,5
+Katie Rubin,Art,2.3,12,43%,4.5
+Edward Happ,Information Science,5,4,100%,2.3
+Inez Ibanez,Natural Resources,3.3,10,100%,3.5
+Cong Shi,Industrial Engineering,4.5,20,100%,2.2
+Donka Markus,Latin,3.7,25,43%,3.8
+Mary Hinesly,History,4.7,28,100%,3.3
+Andreas Gailus,German,5,9,100%,2.3
+Neil Gong,Sociology,3,2,50%,4.5
+Laura Balzano,Electrical & Comp. Engineering,4.3,11,89%,2.3
+Walter Merryman,Technical Communication,5,1,100%,1
+Reem Abou-samra,Comprehensive Studies,5,4,100%,1.5
+Zachary Dehm,Religion,1,1,0%,4
+Robert Dick,Electrical Engineering,2.8,28,54%,3.7
+Fiona Lee,Psychology,4.5,26,0%,2.3
+Alejandro Herrero-Olaizola,Spanish,4.5,15,72%,1.9
+Esmaeil Keyvanshokooh,Industrial Engineering,5,4,100%,3
+Bhramar Mukherjee,Biostatistics,3.3,3,0%,3.7
+Laurie Buis,Information Science,3,3,34%,2.3
+Deborah Beim,Political Science,5,2,100%,3
+Donald Lopez,Asian Studies,4.8,83,100%,2.1
+Olga Gallego,Spanish,4.4,18,100%,2.4
+Justin Joque,Information Science,5,2,100%,1.5
+Martin Sarter,Psychology,3.3,103,57%,3.3
+Mostafa Hussein,Judaic Studies,4.7,3,100%,2
+Michael Keogh,Mathematics,3.7,6,50%,3.7
+Charles Adside Iii,Political Science,4.6,36,89%,2.6
+M. Clara Castro,Geology,2.9,18,46%,2.7
+Mark Robbins,Geology,3.2,13,46%,3.1
+John Ciorciari,Public Policy,4.4,8,0%,2.8
+Valerie Traub,English Language & Literature,2.4,5,34%,4.4
+Emily Jutkiewicz,Pharmacology,1,1,0%,3
+Alaina Lemon,Anthropology,3.2,41,100%,2.9
+Carlos Aguilar,Biomedical,4.1,18,78%,3.6
+Xukun Cai,Music Performance,5,4,100%,2.5
+Trevor Mudge,Electrical Engineering,1.7,78,38%,4.1
+Andrew Wu,Business Administration,4.3,3,67%,3.7
+Robert Cochrane,Mathematics,5,6,100%,3.2
+Bob Pachella,Psychology,4.6,35,100%,1.5
+Mike Zieve,Mathematics,3.8,22,58%,4.2
+David Wallace,Information Science,4,2,50%,4
+Gabriel Ayoola,African Studies,5,1,100%,2
+Matthew Baldwin,Classics,1.4,8,0%,4.9
+Derek Lief,Business,5,1,100%,3
+Taylor Quiroga,Sociology,1,1,0%,5
+Nathan Niemi,Geology,3.6,9,75%,3.4
+Nathan Sheldon,Environmental Science,4.4,9,0%,2.4
+Daphne Brydon,Social Work,5,2,100%,3
+Debotri Dhar,Women's Studies,4.6,26,89%,2.9
+Steven Hixson,Art,4.7,3,100%,2.7
+Ruby Kim,Mathematics,5,2,100%,3
+Sherif El-Tawil,Civil Engineering,4,17,75%,3.5
+Katsuo Kurabayashi,Mechanical Engineering,4.7,12,100%,2.9
+Valeriy Ivanov,Civil Engineering,4.3,3,100%,3.3
+F. Seidl,Entrepreneurship,1,1,0%,3
+Eugene Zviagin,Chemistry,4.3,4,75%,4
+Ibrahim Khalaylih,Languages,4.8,5,100%,2
+Yeidy Rivero,Film,4.5,9,100%,2.2
+Sueann Caulfield,History,4,12,100%,3
+Sumita Chakraborty,English,4.8,4,100%,3.5
+Harsha Madhyastha,Computer Science,4.9,18,100%,4.1
+Nicholas McCleerey,Mathematics,4.9,8,100%,3.6
+Natasha Abner,Linguistics,3.2,5,20%,2.2
+Noel Perkins,Mechanical Engineering,4.8,51,91%,2.8
+Mariah Zeisberg,Political Science,3.9,38,65%,4.3
+Alejo Stark,Spanish,5,1,100%,3
+Tim McKay,Physics,4.2,45,93%,3.7
+Jennifer Schmidt-McCormack,Chemistry,2.1,8,13%,3.4
+Ruowen Liu,Mathematics,3.8,5,80%,3.6
+Carrasquillo Vernnaliz,Industrial Engineering,2.4,4,34%,3.5
+Deborah Ball,Mathematics,4.6,5,100%,2.2
+Isaac Wingfield,Art,4,6,84%,3.5
+Kai Sun,Physics,5,1,100%,2
+Bahman Angoshtari,Mathematics,3.5,6,100%,3.8
+Carol Holden,Psychology,5,10,100%,2.5
+Emily McLaughlin,English,4.8,23,100%,3
+Hui Zhu,Mathematics,2,12,34%,4.2
+Bryan Roby,Judaic Studies,2.6,11,46%,2.4
+Liliana Borcea,Mathematics,2.7,7,40%,4.3
+Jie Li,Earth Science,5,1,100%,1
+Sangseraima Ujeed,Religion,5,1,100%,1
+Kalli Federhofer,German,4.9,52,100%,2.6
+Michal Zochowski,Physics,4.5,38,77%,2.7
+Rafiqa Ameziane,Biology,4.9,15,91%,2.1
+Kevin Wood,Biophysics,5,10,100%,3.3
+Mona Oumais,Biochemistry,1.7,6,17%,3.5
+Yurii Burman,Mathematics,1.5,4,0%,4.8
+Deborah Watkins,Public Health,3.5,2,100%,2.5
+Abigail Jacobs,Information Science,1,3,0%,3.7
+Prakash Chakraborty,Mathematics,5,2,100%,3.5
+Semyon Meerkov,Electrical Engineering,3.6,57,67%,3.3
+John Cheney-Lippold,American Studies,3.4,26,54%,2.8
+Jonathan Zwicker,Asian Studies,4.6,18,100%,2
+Angela Kubena,Mathematics,3.3,15,50%,3.7
+Tao Chen,Mathematics,1.4,10,10%,3.7
+Kristen Moore,Mathematics,4.7,14,100%,2.8
+Tom Braun,Biostatistics,4.2,3,50%,2.7
+Travis Williams,Spanish,4.6,8,100%,2
+Glen Daigger,Civil Engineering,2,3,0%,4
+Sylvie Vitaglione,Languages,2,2,0%,5
+Abigail Finley,Mathematics,3,1,0%,2
+Gavin Arnall,Spanish,4.3,3,100%,2.3
+Robert Manduca,Sociology,5,3,100%,3.3
+Jack Baker,Engineering,5,1,100%,1
+Tricia Khleif,English Language & Literature,4.8,29,94%,2.9
+Steven Abney,Linguistics,3.6,27,40%,2.9
+Levana Aronson,Hebrew,4.8,12,100%,2.2
+Marc Hannaford,Music,3.8,9,67%,2.2
+Bogdan Popa,Mechanical Engineering,4.2,6,84%,3.2
+Tasho Kaletha,Mathematics,4,5,80%,3.8
+Maria Sandkvist,Microbiology,4.6,5,100%,2.4
+Acrisio Pires,Linguistics,3.3,28,100%,2.4
+Carolyn Yoon,Marketing,4,3,67%,2.7
+Qiong Yang,Physics,4,2,50%,2.5
+Isabel Neal,English,5,2,100%,2.5
+Kendon Smith,English,5,1,100%,2
+Muzammil Hussain,Communication Studies,3.6,8,80%,2.8
+Pamela Smock,Sociology,4.4,6,100%,2.5
+Nina White,Mathematics,3.9,5,100%,3.2
+Jianping Fu,Mechanical Engineering,3,4,34%,3.3
+Wei Lu,Electrical Engineering,4.7,3,100%,3.3
+Stephane Lafortune,Electrical Engineering amp Computer Science,4,1,100%,3
+Katherine Spindler,Microbiology,3.8,4,100%,3.3
+Angela Sun,Philosophy,5,3,100%,2.3
+Jessy Grizzle,Electrical Engineering,4.6,25,80%,2.8
+David Kwabi,Mechanical Engineering,2.6,5,40%,3.8
+Dawn Gilpin,Architecture,3.3,40,60%,3.7
+Mark Clague,Music,3.4,27,62%,2.4
+Dennis Oswald,Accounting,2.3,12,13%,3.7
+Vedran Catovic,English,4.4,7,100%,2
+Erin Brightwell,Asian Studies,3.5,6,67%,3
+George Tsebelis,Political Science,2,20,0%,2.7
+Jinyi Li,Chinese,4.7,18,88%,3.3
+Laura Hirshfield,Chemical Engineering,5,6,100%,2.7
+Yi-Li Wu,History,4,4,75%,3
+Robin Wilson,Dance,3,1,100%,3
+Masae Yasuda,Japanese,4.9,23,100%,2.2
+Chris Schad,Japanese,5,11,100%,2.5
+Thatchaphol Saranurak,Computer Science,4,6,67%,3.8
+Julia Seng,Nursing,5,1,100%,3
+Tammy Ross,Nursing,3,1,100%,2
+Raed Almomani,Computer Science,5,4,100%,2.8
+Ashley Bucseck,Mechanical Engineering,5,2,100%,3
+James Wolfe,History,5,1,100%,2
+Perry Samson,Geology,2.9,97,42%,3.1
+Bernard Martin,Industrial Engineering,1.4,21,13%,3.9
+Holly Hughes,Art,2.3,16,13%,2.8
+Shaowei Ke,Economics,4.7,5,67%,2.6
+Catherine Doman,Nursing,4.2,5,80%,1.6
+Scott Schneider,Mathematics,4.7,23,95%,3.5
+David Baylis,Environmental Science,5,2,100%,1
+Nicholas Valentino,Political Science,4.3,35,91%,3.5
+David Porter,English,3,10,0%,2.5
+Jack Miller,Statistics,4.5,93,86%,2.6
+Ani Bezirdzhyan,English Language & Literature,4.2,10,80%,2.5
+Dragan Huterer,Physics,3.3,19,60%,3.7
+Olga Maiorova,Russian,3.9,31,75%,2.3
+John Pasquale,Music,4.9,26,100%,1.4
+Emilia White,Fine Arts,4.8,6,100%,2.7
+Ana Popovic,Comparative Literature,5,2,100%,2.5
+Cherie Cofield,Nursing,1.5,2,0%,5
+Yun Jiang,Nursing,2,2,0%,3
+Robert Rayher,Film,3,28,0%,3.7
+David Davison,English Language amp Literature,5,4,100%,2
+Vilma Mesa,Mathematics,3,1,100%,3
+Jeehyae Chung,Korean,5,1,100%,1
+Kang Shin,Electrical Engineering,3.2,14,67%,3.5
+Andrew Moos,English,5,1,100%,2
+Ellen Poteet,History,4.6,32,73%,2.8
+Donald Malen,Mechanical Engineering,4.9,13,100%,1.7
+Gabe Habash,English Language & Literature,5,5,100%,2.4
+Guo Nan,Mathematics,5,1,100%,5
+Zhen Chao,Mathematics,4.9,12,100%,3.3
+Adam Miller,Architecture,1,2,0%,3.5
+Sung Kwon,Molecular/Cellular/Dev Biology,5,4,100%,3.8
+Jennifer Pierre,Information Science,5,1,100%,2
+Cedric Taylor,Sociology,5,1,100%,1
+Kelly Murdoch-Kitt,Art,2.2,5,20%,4
+Alain Cohn,Information Science,3,2,50%,3
+Said Hannouchi,Arabic,3.6,5,80%,2.8
+Robert Mickey,Political Science,4.4,58,96%,3
+John Monnier,Astronomy,3.6,33,63%,2.6
+Steven Mankouche,Architecture,3,2,100%,3.5
+Achim Timmermann,Art History,3.8,23,70%,2.5
+Hila Etzion,Business,4,23,84%,2.8
+Larry Gant,Social Work,2.7,9,67%,2.7
+Julie Boland,Psychology,2.6,19,20%,3.5
+Timothy Chupp,Physics,2.7,35,37%,3.3
+Meredith Miller,Architecture,3.3,3,0%,4.3
+Erin Martinez-Gilliard,Social Work,5,2,100%,3
+Aida Maraj,Mathematics,4.7,7,86%,3.7
+Steven Cundiff,Physics,3.8,5,75%,3
+Pauline Khan,Engineering,5,42,100%,3.4
+Charles Behling,Psychology,5,18,100%,1.2
+Kathleen Sevener,Materials Engineering,4.6,16,82%,2.9
+Mark Daskin,Industrial Engineering,2.9,16,55%,3.3
+Brian Kiedrowski,Nuclear Engineering,4.8,12,89%,3.3
+Justin Hodge,Social Work,5,7,100%,2.3
+Maria de Lourdes Dorantes,Spanish,4.6,5,100%,2
+Roy Clarke,Physics,3.2,26,100%,3.2
+Joy Knoblauch,Architecture,2,7,34%,3.1
+Elyce Rotella,Economics,2.8,42,45%,3.7
+Mingyan Liu,Electrical Engineering,3.1,6,50%,2.5
+Lauren Murray,Chemistry,4.6,8,88%,3.1
+Royan D'Mello,Aerospace Studies,4,1,100%,3
+John Heron,Materials Engineering,4.5,4,100%,2.3
+Pramila Kolekar,French,2.6,5,20%,4
+David Singer,Naval Science,4,4,75%,2.5
+Michael Gould,Residential College,4.2,5,67%,2.4
+Venky Nagar,Accounting,5,5,100%,2.8
+Barbara Koremenos,Political Science,2.3,47,19%,3.6
+Jun Zhang,Psychology,3,14,67%,3.5
+Sofia Saleem,Computer Science,5,5,100%,3.2
+Zhuoqing Morley Mao,Electrical Engineering,2.4,11,0%,3.1
+Jean-Baptiste Jeannin,Aerospace Studies,4.3,3,100%,4
+Chaya Norton,Mathematics,2.5,2,0%,3.5
+Alex Gorodetsky,Aerospace Studies,3,2,50%,4.5
+Benjamin Acosta-Hughes,Classics,4.1,32,67%,2.2
+Mika Manty,Political Science,4.5,8,100%,1.8
+Pavel Godfrey,Writing,3.8,6,67%,3.5
+Nathaniel Szymczak,Chemistry,3.5,5,50%,3.4
+Peter Koymans,Mathematics,4,3,67%,4.3
+Zach Norwood,Mathematics,2.8,13,31%,4.6
+Veerendra Prasad,Film,3.5,11,75%,2.8
+Natalie Tronson,Psychology,4.1,10,75%,3.2
+Timothy James,Biology,3.7,21,38%,3.7
+Stephen Debacker,Mathematics,4.6,84,93%,4.2
+Michael Lempert,Anthropology,2.8,10,50%,3.2
+jason Demers,Environmental Science,1,6,0%,3.7
+Anouck Girard,Aerospace Studies,3.9,11,100%,2.9
+Colleen Crane,Social Work,3.2,5,60%,3.4
+Wendy Tashian,Spanish,4.5,14,89%,3.8
+Reetuparna Das,Computer Science,2.4,11,37%,3.3
+Gregory Schutz,English Language & Literature,4.5,2,100%,2.5
+Audrey Michal,Psychology,4.3,7,100%,1.7
+Kate Castle,Sociology,5,3,100%,2
+Angela Berkley,English,4.5,25,89%,2.8
+Jacinda Townsend,Creative Writing,2.5,2,0%,2
+Solomon Adera,Mechanical Engineering,4.1,20,80%,3.6
+Adrion Dula,French,5,3,100%,2.3
+Nima Fazeli,Mechanical Engineering,5,2,100%,2.5
+Kean Ming Tan,Statistics,3.9,13,70%,3.1
+Betsey Stevenson,Public Policy,2.4,7,43%,3.9
+Brian Ellis,Civil Engineering,3.9,8,84%,3
+Mari Pitcher,Social Work,4,1,100%,1
+Laura Clapper,English,3,2,50%,4
+Hoyt Bleakley,Economics,2.3,16,29%,4.3
+Melissa Wrobel,Engineering,3.4,7,72%,4.4
+Ziwei Zhu,Statistics,2.6,16,38%,3.1
+Mark Rosentraub,Sports Management,3.5,2,100%,2.5
+Priti Shah,Psychology,4.6,18,67%,1.7
+Andrew Owens,Electrical & Comp. Engineering,2.9,9,45%,2.9
+Carl Akerlof,Physics,1.4,8,0%,4.4
+Elizabeth Roberts,Anthropology,3.8,21,80%,3.6
+Susan Crowell,Residential College,3.3,8,50%,4.1
+Yesim Orhun,Marketing,2.5,4,50%,1.5
+Massy Mutumba,Health Science,1.4,16,7%,3.4
+Kenneth Mills,History,4.7,10,100%,3
+Aileen Das,Classical Studies,5,6,100%,2.5
+Matthew Boulton,Public Health,3.6,5,50%,2.8
+Iman Sheydaei Baghdadeh,Linguistics,5,1,100%,1
+Shreyasi Datta,Mathematics,3.8,11,64%,2.9
+Frederick Amrine,German,3.6,46,20%,2.9
+Nicholas Rome,Statistics,4.8,5,100%,3
+Ella Atkins,Engineering,2,69,15%,4.2
+Peter Lenk,Business,2.9,8,25%,3.1
+Ben Van Der Pluijm,Geology,3.3,23,73%,2.8
+Corey Stephenson,Chemistry,2,22,19%,4.2
+Jose Uribe,Management,4.5,2,100%,2.5
+Martha Epperson,Education,4,1,0%,3
+Virginia Cangelosi,Chemistry,4,12,67%,2.9
+Ariel Hassell,Communication Studies,4.7,9,100%,2.7
+Daniel Smolkin,Mathematics,4.3,3,67%,3
+Kathleen Alsup,Medicine,3,2,50%,3
+Virginia Young,Mathematics,3.3,21,58%,3.8
+Benjamin Pearson,Communication Studies,2.2,16,32%,2.4
+Mattias Jonsson,Mathematics,3.9,10,60%,3.3
+Kevin Gaines,African-American Studies,3.3,9,0%,2.8
+Paige Sweet,Sociology,5,4,100%,2.3
+Christopher Hill,Asian Studies,4,3,67%,3
+Emmanuel Navarro,Spanish,4.3,3,100%,2.3
+Lingjia Tang,Computer Science,3,2,50%,3.5
+Hood Ahmed,Political Science,4,1,100%,2
+Ellery Rosenzweig,Sociology,5,1,100%,3
+Maria Arrate Telleria-Suinaga,Spanish,4,26,75%,3.3
+Lloyd Sandelands,Business,4.6,23,100%,2.3
+Somin Lee,Electrical Engineering,4,14,89%,2.6
+Michele Hannoosh,French,4,3,67%,3.3
+William Tarver,Entrepreneurship,1,2,0%,4
+Xiaoling Xiang,Social Work,5,1,100%,3
+Lindsey Wedow,English,4.3,6,67%,2.5
+Ian Robinson,Sociology,3.7,35,75%,2.7
+Daniel Nemser,Spanish,4.7,10,100%,2.4
+Miranda Brown,Asian Studies,4.1,30,100%,1.5
+Jennifer LaRoche,Kinesiology,4.1,12,70%,2.1
+Monica Lewis,Mathematics,5,5,100%,4
+Farzanna Mohamed,Molecular/Cellular/Dev Biology,5,1,100%,5
+Justine Davis,Political Science,4,1,100%,3
+John Erb-Downward,Microbiology,5,3,100%,2.3
+Tzveta Kassabova,Theater,4.5,2,100%,2
+Lindsey Gallo,Accounting,4.5,2,100%,3.5
+Shonda Tohm,Classics,4,1,100%,4
+Lisa Young,Anthropology,4.8,40,100%,2
+Robert Hunt,Nursing,5,2,100%,4
+Lindsay Haskett,Nursing,3,1,0%,5
+Sandra Graham-Bermann,Psychology,4.3,13,100%,2.1
+Bryan Kim-Butler,English Language & Literature,5,9,100%,3.7
+Nadine Hubbs,Women's Studies,3.6,29,84%,2.7
+Adam Sneed,English,3.3,8,67%,4.1
+Becca Pickus,Criminal Justice,4.3,7,86%,3.1
+Mason Jabbari,English,3.7,3,100%,2.7
+Zeynep Ozcan,Music,5,1,100%,2
+Scott Lyons,English,4.6,26,93%,2.7
+David Campbell,Spanish,5,2,100%,1.5
+Drew Gronewold,Environmental Science,4,1,0%,3
+Tonhi Lee,English,5,2,100%,2
+Adrienne Raw,English,5,3,100%,1.7
+Nancy Love,Engineering,5,1,100%,4
+Stephanie Yoon,History,5,1,100%,3
+Jennifer Jones,Women's Studies,5,5,100%,2.4
+Terri Voepel-Lewis,Nursing,5,2,100%,2.5
+Karen Springsteen,Engineering,4.3,3,67%,1.7
+Laura Thomas,Residential College,4.7,14,86%,3
+Aisha Sloan,English,3,6,50%,2.2
+Jenna Bednar,Political Science,4.5,12,100%,2.5
+Stephanie Leiser,Public Policy,4,1,100%,3
+Jeff Sternberg,Public Policy,3,1,100%,3
+Meenu Deswal,History,3,1,0%,5
+Margo Mahan,Sociology,2.7,18,45%,2.1
+Reza Kamaly,Engineering,1.9,8,34%,3.3
+Vonnie McLoyd,Psychology,2,2,0%,3.5
+Mark Ackerman,Electrical Engineering,2.8,26,20%,3
+Caleb Ashley,Mathematics,1.5,2,0%,3.5
+Brian Thelen,Statistics,3.7,15,75%,2.9
+Irene Inatty,English Language & Literature,1.3,3,0%,2.3
+Maegan Fairchild,Philosophy,4,4,75%,3
+Xinchang Wang,Mathematics,1,1,0%,5
+Chinmaya Kausik,Mathematics,1,1,0%,4
+David Thacher,Public Policy,3.4,5,100%,3.2
+Anant Nyshadham,Business Administration,2.5,4,25%,3.8
+Peggy Ursuy,Nursing,1.4,7,15%,3.4
+Hollis Griffin,Communication Studies,5,9,100%,3.1
+Jaime Gleason,Earth Science,4.8,4,100%,1
+Miriam Akoto,French,4.2,6,50%,3.8
+Theodore Norris,Electrical Engineering,4.6,4,100%,2.5
+Taha Rauf,Social Work,1,1,0%,5
+Harrison Bray,Mathematics,4.2,6,84%,4.2
+David Dunning,Psychology,5,5,100%,3
+Gregory Tarle,Physics,3.6,29,50%,3.5
+Susan Juster,History,4.3,28,100%,3.1
+Sonya Dal Cin,Communication Studies,3.6,12,50%,3.1
+Christina Athanasouli,Mathematics,5,5,100%,3.2
+Alexander Thomas,Physics,3.6,8,75%,2.4
+Elisa Geiss,Psychology,4.5,2,100%,2.5
+Jonathan Moore,Electrical Engineering & Computer Science,2,1,0%,4
+Yoshimi Sakakibara,Japanese,4.7,10,100%,2.1
+Beth Sherman,Social Work,4.1,13,63%,2.2
+Krista Wigginton,Civil Engineering,2.6,9,45%,3.8
+Stuart Kirsch,Anthropology,4.2,19,50%,2.3
+Nicholas Camp,Organizational Studies,3,1,0%,2
+Allen Flynn,Public Health,5,2,100%,2
+Bairam Khan,Languages,4.8,10,90%,2.2
+Barbara Caballero,Spanish,5,1,100%,2
+Amanda Kowalski,Economics,1.3,18,6%,4.6
+Giuseppe Martone,Mathematics,4.8,4,100%,3.3
+Michael Naylor,Comprehensive Studies,4.3,4,67%,2
+Shuwen Li,Writing,4.2,5,80%,2.2
+Lawrence La Fountain-Stokes,American Studies,4.1,20,50%,2.7
+Rolando Herrera,Mathematics,2,2,0%,4.5
+Zachary Severs,Spanish,5,2,100%,3
+Yazier Henry,Public Policy,3.8,17,60%,3.5
+Mike Tondre,English,4.7,6,100%,2.5
+Jung Hwan Koh,Economics,1.3,4,0%,3.3
+Ardina Hasanbasri,Economics,2.7,31,39%,3.4
+Warren Herold,Philosophy,4.3,4,100%,2.8
+David Halen,Music Performance,3.5,2,50%,2.5
+Megan Ankerson,Communication Studies,2,28,0%,3.5
+Noel Tichy,Business,2.5,3,50%,2.3
+Yoshihiro Mochizuki,Japanese,4.3,15,75%,2.9
+Anao Zhang,Social Work,4,2,100%,3
+Sun Young Park,Art,3,2,50%,3
+Nkem-Amin Khumbah,Mathematics,2.8,36,24%,3.6
+Julie Ribaudo,Social Work,5,9,100%,3.1
+Peter Collins,Mathematics,5,3,100%,2.3
+Jason Zurawski,Near Eastern Studies,4.5,2,100%,3
+Wei Lu,Mechanical Engineering,3.6,14,80%,3.2
+Anthony Marcum,Geography,5,3,100%,2.3
+Mary Ruffolo,Social Work,3.8,2,100%,3
+Kayvan Najarian,Electrical & Comp. Engineering,1,3,0%,2.3
+Kevin Thompson,Business,5,2,100%,2.5
+Joshua Mergos,Kinesiology,2.8,5,40%,3.4
+Elizabeth Batiuk,Music,1,2,0%,4
+Douglas Merchant,Linguistics,5,4,100%,2.5
+Kate Mendeloff,Residential College,3.5,13,50%,2.3
+Andrew Appleton-Pine,English,5,2,100%,3
+Justin Johnson,Electrical Engineering & Computer Science,5,3,100%,3.3
+Yuen Yuen Ang,Political Science,3.9,13,63%,2.4
+Timothy Ryan,Mathematics,5,3,100%,4
+Amy K. Stillman,Music,2.8,12,67%,2.5
+Patricia Deldin,Psychology,4.4,16,67%,3.1
+Terrence George,Mathematics,4.7,3,100%,3
+Sushama Pavgi,Biology,3,107,65%,3.4
+Dimitrios Pavlounis,Film,5,2,100%,3
+John Montgomery,Chemistry,4.3,90,86%,3.1
+Anthony Grbic,Electrical Engineering,4.4,4,100%,3
+Chris Smith,Music Performance,2,1,0%,3
+Joan Kee,Art History,4.3,13,80%,3.8
+Scott Larson,American Studies,4.7,6,84%,2.8
+Andrea Kelley,Sociology,4.3,4,75%,1.3
+Laura Biester,Computer Science,4,2,100%,1.5
+William Holden,History,5,1,100%,3
+Terry Robinson,Psychology,3.7,34,60%,3.9
+Wayne Stark,Electrical Engineering,3,26,54%,3.5
+Bart Bartlett,Chemistry,4.1,80,42%,3.4
+Cindy Crawford,Business,3.3,3,100%,3
+Matthew Stiffler,American Studies,4.6,38,86%,2
+Marlyse Baptista,Linguistics,4.4,22,91%,1.8
+Lionel Robert,Information Science,3.8,6,80%,2.5
+Markus Nornes,Film,5,2,100%,2.5
+Youness Farokhrani,Mathematics,4.4,61,85%,3.6
+Elizabeth Wingrove,Political Science,2.3,48,0%,3.5
+Howard Brick,History,4,29,100%,3.1
+Joel Howell,Medicine,4.2,13,80%,2.3
+James Borders,Music,2,59,4%,4.1
+Sarah Burgard,Sociology,3.9,40,67%,2.7
+Helmut Puff,History,3.6,13,0%,3.1
+Alexander Vargo,Mathematics,4.8,12,100%,3.4
+Tom Princen,Natural Resources,3.1,8,34%,3.3
+Howard Tsai,International Studies,4.7,18,95%,1.5
+Stephanie Chan,Mathematics,3.8,4,75%,2.8
+Eric Svaan,Business,3.6,20,34%,3.6
+Christopher Williams,Accounting,4.5,2,100%,2
+Charleen Case,Management,5,2,100%,1.5
+Carol Bardenstein,Arabic,3.6,32,75%,2.7
+Ashley Gearhardt,Psychology,4.9,21,100%,2.2
+Hanliang Guo,Mathematics,4.5,4,75%,3.5
+Yabin Zhang,Mathematics,2,3,0%,4.3
+Dennis Pollard,Spanish,4.6,43,93%,1.6
+Jennifer Metsker,English,4.7,21,50%,2.9
+Herbert Winful,Electrical Engineering,4.2,12,0%,2.6
+Parrish Wright,Classical Studies,4.4,5,50%,3.6
+Terri Sarris,Film,4.9,27,100%,2.5
+Emily Lawsin,American Studies,2.5,23,23%,2.9
+Ada Eban-Rothschild,Psychology,3,3,34%,3.7
+Lucas Applegate,Nursing,5,1,100%,3
+Ewa Pasek,Languages,4.7,14,100%,2.1
+Qian Liu,Italian,5,1,100%,3
+Richard Laine,Materials Engineering,1.2,8,0%,4.8
+Jason Mars,Computer Science,4,8,50%,3.3
+Holly Peters-Golden,Anthropology,4.3,186,79%,2.1
+Daniel Shere,Film,3.4,11,50%,3.1
+Yuan Liu,Mathematics,5,4,100%,2.3
+Joshua Miller,English,4.4,25,84%,2.9
+Andrew Mills,German,4.4,19,73%,2.9
+Geoffrey Hoffman,Nursing,3.8,4,75%,3
+Elaheh Ahmadi,Electrical & Comp. Engineering,5,1,100%,4
+Dominick Bartelme,Economics,3.5,9,50%,3.4
+Leah Richmond-Rakerd,Psychology,5,1,100%,3
+Robert Deegan,Physics,3.4,16,42%,4
+Marissa Pollick,Sports Management,3.8,4,100%,2.3
+Mia Smith,Mathematics,5,1,100%,2
+Jessica Young,English,4.5,19,0%,3.2
+Jayakrishnan Nandakumar,Biochemistry,5,4,100%,4
+Earl Lewis,African-American Studies,5,2,100%,4
+Shannon Dowd,Spanish,4.6,10,100%,2.3
+Jason Godfrey,English,4.8,4,100%,2.5
+Sebastian Sotelo,Economics,3,10,50%,3
+Junko Kondo,Asian Studies,4.9,17,100%,2.6
+Tariq Mughal,Business,3,4,50%,3
+Francisco Castro-Ibaseta,Spanish,3,3,0%,3
+Lauren Geiger,English,5,3,100%,1.3
+Jon Miller,Astronomy,3.9,15,80%,2.2
+Jeffery Morenoff,Sociology,3.6,19,67%,3.4
+Noha Ghannam,Information Science,5,4,100%,2.8
+Johanna Eriksson,Scandinavian,4.6,11,100%,2.4
+Kenn Oldham,Mechanical Engineering,3,8,40%,3.9
+Joseph Galura,Social Work,4.7,3,100%,1.3
+Caroline New,English Language amp Literature,5,3,100%,1.7
+Elena Luchina,Yiddish,5,3,100%,3
+Gregory Dowd,History,4,19,84%,2.8
+Liana Reading,Arabic,4.3,16,58%,3.8
+Cindee Giffen,Biology,1,1,0%,4
+Diana Louis,Women's Studies,1,1,0%,3
+Divakar Viswanath,Mathematics,2.6,28,37%,3.6
+Joi Mondisa,Engineering,2.4,5,20%,3.4
+Dawn Kaczmar,English Language amp Literature,4.5,4,75%,3.5
+Andrea Zemgulys,English,3.7,18,67%,2.7
+Carol Tell,Literature,5,13,100%,1.4
+Biz Nijdam,German,5,1,100%,1
+Junjie Xing,Electrical Engineering amp Computer Science,1,1,0%,5
+Gregory Hoffman,Social Work,4,1,100%,3
+Maria Han Veiga,Mathematics,5,1,100%,2
+Emily Rauscher,Astronomy,3.7,3,67%,3.7
+Mirela Sandulescu,Finance,5,1,100%,3
+Frieda Ekotto,Comparative Literature,3.4,28,100%,2.7
+Frank Thompson,Social Science,3.1,21,100%,3
+Natalie Abell,Classical Studies,3,2,50%,4
+Rose Mannino,Music,2,1,0%,4
+Christi Merrill,Comparative Literature,3.4,13,50%,3.1
+Yuan Li,Chinese,5,1,100%,3
+Ayokunle Falomo,English,3,2,50%,1.5
+Karla Taylor,English,3.3,23,75%,3.4
+Ratindranath Akhoury,Physics,2.7,21,0%,3.8
+Vera Irwin,German,4.8,10,100%,2.6
+Michael Haithcock,Music,3.8,9,58%,2.8
+Todd Austin,Electrical Engineering,4.8,16,100%,2.9
+Gary Glick,Chemistry,1.5,84,100%,4.4
+Ilya Volkovich,Computer Science,4,54,77%,3.6
+William Baxter,Linguistics,3.5,32,45%,1.8
+Alise Anaya-Ortega,Spanish,4.1,7,86%,3.1
+Tao Chen,Statistics,1,2,0%,5
+Heng Liu,Economics,5,1,100%,2
+Pam Davis-Kean,Psychology,4.5,5,100%,2.2
+Xiomara Santamarina,English,3.5,13,0%,3.3
+Jennifer Reeves,Chemistry,1,4,0%,4.8
+Martin Amesquita,German,5,1,100%,3
+Jenny Wilson,Mathematics,5,1,100%,3
+Thomas Anderson,Mathematics,3.7,3,67%,3.7
+William Glover,Architecture,3.8,14,25%,3.2
+Nils Hennes-Stear,Philosophy,4.3,3,100%,3.3
+Rabindar Subbian,Social Work,3.7,27,43%,3.2
+Barbara Anderson,Sociology,4.9,11,80%,1.7
+Mark Radosevich,Mathematics,3.8,35,69%,3.6
+Mindy Misener,English,4.8,8,100%,3.1
+Mark Kirschenmann,Music,5,5,100%,1.8
+Mark Epstein,Art,5,1,100%,2
+Thomas Moore,Microbiology,4.4,7,100%,3.7
+Jill Schloff,Business,1,1,0%,2
+Walter Mebane,Political Science,1.9,19,15%,3.5
+Klara Boger,English Language & Literature,5,3,100%,2.7
+Ali Bolcakan,English Language amp Literature,5,1,100%,2
+Janet Jansen,Health Education,5,1,100%,2
+Jelena Krivokapic,Linguistics,2.8,16,44%,1.8
+Mai Hassan,Political Science,4.9,8,100%,2.3
+Julio Blanco,Economics,2.3,6,17%,3
+Thomas Silverman,Mathematics,3,3,67%,3.3
+Yuan Li,Languages,5,1,100%,4
+Srdjan Cvjeticanin,Comparative Literature,4.7,10,90%,3.5
+Ava Purkiss,Women's Studies,5,4,100%,2.3
+Khashayar Filom,Mathematics,4,2,50%,4.5
+Anoff Cobblah,English,4.3,4,100%,2.5
+Se-Mi OH,Asian Studies,4.7,3,100%,3.3
+Gottfried Hagen,Near Eastern Studies,3.3,12,58%,2.4
+Kristin Dickinson,German,4,5,100%,2.4
+Jinho Baik,Mathematics,4.6,27,100%,2.7
+Max Shtein,Materials Engineering,4.3,10,100%,3.4
+Michael Meyer,Astronomy,4.1,8,88%,2.3
+Ian Moyer,History,3.7,21,100%,3.1
+Trevor Le Gassick,Arabic,4.3,3,67%,2
+Anne Gere,English,2,1,0%,4
+Tish O'Dowd,English,3.9,37,29%,3
+Brian Schmidt,Theology,4.2,15,75%,2.5
+Eytan Adar,Information Science,2.4,6,0%,3.5
+Zaccheus Harmon,Philosophy,4.6,5,100%,2.8
+Khalil Najafi,Electrical amp Comp. Engineering,4.6,5,100%,4.2
+Julia Hell,German,4,4,0%,1.8
+Brian Gilchrist,Electrical Engineering,4.5,2,100%,3
+Lauren Benjamin,English,5,2,100%,3
+Nancy Khalil,American Studies,4.5,2,100%,3
+Jane Lynch,Anthropology,2,1,0%,1
+Yumou Wei,Information Science,1,1,0%,5
+Madeline Thompson,Accounting,4.7,3,100%,3
+David Turnley,Art,1,2,0%,2
+Branko Kerkez,Civil Engineering,5,13,100%,3
+Brad Zebrack,Social Work,2.8,4,50%,3.5
+Sarah Aronowitz,Philosophy,4.3,3,100%,2.3
+Luis Felipe Sfeir-Younis,Sociology,3.6,113,41%,2.3
+Lydia LI,Social Work,3.2,7,100%,3.7
+Guchuan Li,Mathematics,3.3,3,34%,4
+Jacob Abernethy,Computer Science,4.1,42,75%,3.5
+Sarah Zelner,Sociology,4.4,17,89%,2.8
+Jeff Wilson,Geology,3.9,43,60%,2.7
+Corinna Schindler,Chemistry,4.8,37,95%,3.1
+Melissa Gross,Movement Sciences,4.4,20,100%,2.9
+Aida Levy-Hussen,English,5,2,100%,3
+Wayne Petty,Music,4.1,12,75%,3.4
+Leopoldo Zayas,Physics,3,3,67%,4.3
+Steven Skerlos,Mechanical Engineering,3.2,11,60%,2.9
+Tanya Rosenblat,Information Science,3.3,8,100%,3.4
+Lydia Bieri,Mathematics,4.3,6,100%,2.8
+Rob Murphy,Theater,5,4,100%,1.5
+Antonio Cuyler,Theater,1,1,0%,4
+Hai Zhu,Mathematics,2.5,2,50%,5
+Thomas Lyon,Business,1,1,0%,5
+Stanley Sedo,Economics,1.7,83,12%,3.5
+Elizabeth Duffy,Nursing,4.5,4,100%,2
+Luke Peterson,Chemistry,3.7,3,67%,3.7
+Tom Armstrong,Industrial Engineering,3.1,8,50%,2.3
+Baris Kasikci,Electrical Engineering amp Computer Science,4.9,8,100%,3.9
+Melissa Burch,Anthropology,5,5,100%,2.8
+Kellie Carbone,Health Education,5,3,100%,1.3
+Patrick Daniels,Mathematics,4,1,0%,4
+Gregory Wakefield,Electrical Engineering,3.1,21,100%,3.5
+David Williams,English,4.5,2,100%,2
+Nestor Lopez-Duran,Psychology,4.7,33,90%,2.3
+Elliot Ginsberg,Theology,3,27,84%,3.4
+Roberta Pergher,History,3.7,7,100%,3.4
+Tara Beebani,Arabic,4.7,7,100%,3.4
+James Vizthum,Arabic,4.8,4,100%,3.8
+Ahmad Barhoumi,Mathematics,3.3,3,34%,2.7
+Jay Barraza,Mathematics,4.3,7,100%,3
+Christine Leech,Nursing,4.8,4,75%,3.5
+Ryan Szpiech,Spanish,3.8,13,34%,3.3
+Hyun-Ju Oh,Korean,3,2,0%,1
+Douglas Richstone,Astronomy,2.1,11,19%,3.3
+Maya Barzilai,Hebrew,4.4,9,75%,2.7
+Emma Soberano,English,3.7,6,67%,3.2
+Elizabeth Bruch,Sociology,4.8,3,100%,2.3
+Johannes Schwank,Chemical Engineering,5,2,0%,2
+Deniz Bilman,Mathematics,4.8,33,96%,3.4
+Harwood McClerking,Political Science,3.5,31,0%,1.6
+Adam Matzger,Chemistry,3.8,20,67%,3
+Peter Ho Davies,English Language & Literature,4.8,6,100%,3.2
+Ralph Yang,Chemical Engineering,5,1,100%,1
+Caryl Flinn,Film,2.1,9,34%,3.7
+Satoru Ishikawa,Japanese,4.3,2,100%,4
+Sara Pozzi,Nuclear Engineering,5,1,100%,3
+Nathan Harman,Mathematics,5,1,100%,1
+Ronald Dreslinski,Electrical Comp. Engineering,4.9,7,75%,3.6
+Felipe Csaszar,Business,4.4,6,0%,2.8
+Joyce Chai,Computer Science,3,5,40%,4
+Julie Cadman-Kim,English Language & Literature,5,1,100%,2
+Hakem Al-Rustom,History,4.3,4,75%,2.5
+Rudy Pradenas Alvarez,Spanish,2,1,0%,3
+Andrew Tomasch,Physics,3.5,75,100%,3.5
+Mika Kennedy,English,5,9,100%,2.7
+Evangelos Dimou,Mathematics,3.8,5,60%,4.4
+Joseph Gamble,English Language amp Literature,5,3,100%,2.7
+Jennifer Kenkel,Mathematics,5,2,100%,3
+Laura MacLatchy,Anthropology,3.6,76,46%,3.2
+Laura Soter,Philosophy,3,5,40%,4
+Jacob Haley,Mathematics,5,5,100%,3.4
+Tiago Salvador,Mathematics,3,6,34%,3.5
+Jan Dewitt,History,5,1,100%,3
+Nicole Hamilton,Computer Science,4.7,27,86%,3.5
+Jamie Kynn,Social Work,5,1,100%,3
+Howard Markel,History,4.9,19,100%,2.5
+Barry Fishman,Education,5,6,100%,2.3
+Mary Rodena-Krasan,German,4.9,4,100%,2.3
+Ariel Renner,English,5,1,100%,1
+Patricia O'Dowd,English,4.3,8,100%,2.4
+Jeffrey Scruggs,Civil Engineering,3.1,13,20%,4.1
+Ben Bellis,Mathematics,3.3,7,58%,4
+Alison Narayan,Chemistry,4.4,28,90%,3.8
+Ross Martin,English Language Literature,4.9,12,100%,3.1
+Elyse Vigiletti,Engineering,4.7,3,100%,2
+Rebecca Lange,Geology,4.3,14,84%,2.3
+Jeffrey Fessler,Electrical Engineering,4.2,22,75%,3.4
+Yuri Zhukov,Political Science,4.2,17,82%,2.8
+Somayeh Molaei,Electrical Engineering & Computer Science,5,1,100%,2
+Yeshua Tolle,English,4,2,50%,3.5
+Laura Grande,Chinese,2.9,30,12%,3.3
+Xu Haoxing,Biology,3.6,6,60%,2.7
+Amy Hortop,Mechanical Engineering,1,1,0%,5
+Howard White,Art,4.1,10,34%,2
+Haley Albright,Chemistry,3.8,27,78%,3.7
+Paul Resnick,Information Science,2.7,42,54%,3.7
+Mayumi Oka,Japanese,4.3,22,100%,2.8
+Adam Eickmeyer,University Courses,4.5,38,93%,2.3
+Shanna Kattari,Social Work,4.7,3,100%,3.3
+Raffi Indjejikian,Accounting,1.5,6,0%,3.7
+Aleksin Ortega,Spanish,5,1,100%,3
+Glenn Tiffert,History,4.7,3,67%,4.3
+Jason Siegel,Mechanical Engineering,1.5,2,0%,4
+Chun-Shu Chang,History,2.8,39,50%,2.8
+Faith Sparr,Communication Studies,4.2,23,100%,3.2
+Robert Yoon,Communication Studies,5,16,100%,2.2
+Maxwell Owusu,Anthropology,3,31,50%,2.3
+Alan Wineman,Mechanical Engineering,4.5,34,80%,2.3
+Jatin Dua,Anthropology,3.9,7,50%,2.1
+Kodi Scheer,English Language & Literature,4.2,15,34%,2.8
+Somangshu Mukherji,Music,4.8,4,75%,2
+Ivan Garcia,English,2,1,0%,3
+Emily Na,English,4.5,2,100%,2
+Alexander Wirth,Finance,5,1,100%,4
+Jose Casas,Theater,1,1,0%,3
+Michale Johnson,Entrepreneurship,4,1,100%,2
+Anne Rebull,Asian Studies,2.1,7,29%,4.4
+Nicolette Salerno,Psychology,1,1,0%,3
+Brian Matzke,English Language & Literature,2.6,14,34%,3.7
+Emanuel Gull,Physics,1.8,10,0%,3.8
+Bryan Victor,Social Work,5,2,100%,3
+Nyeema Harris,Ecology Evolutionary Biology,1.5,25,8%,4.2
+Euisik Yoon,Electrical Engineering,4.6,6,100%,3
+Andreas Hagemann,Economics,4.7,3,100%,3.3
+Christopher House,Economics,4.1,35,78%,3.1
+Victor Rodriguez Pereira,Spanish,4.8,8,100%,3.6
+Pauli Weizman,Hebrew,4.9,14,100%,2.4
+Kevin Korsyn,Music,4.3,8,100%,3.5
+Tony Gillum,English,5,1,100%,3
+Elizabeth Reese,English,4.5,2,100%,3.5
+Haoxing Xu,Biology,3.3,39,77%,3.4
+Peretz Friedmann,Aerospace Studies,2.2,10,34%,3.6
+Cristian Minoccheri,Mathematics,3,3,34%,4.3
+David Chesney,Electrical Engineering,2.8,68,20%,3.4
+Matthew Bellamy,English Language amp Literature,4.9,7,100%,3
+Corey Everlove,Mathematics,5,4,100%,2.3
+Samer Ali,Near Eastern Studies,3.4,11,56%,1.6
+Joey Song,English,5,2,100%,2
+Laura Olsen,Biology,4.3,39,100%,3
+Pallab Bhattacharya,Electrical Engineering,4.3,11,100%,2.8
+Nicole Gardner-Neblett,Linguistics,3,1,0%,2
+Dana Moss,English,4,1,0%,3
+Joshua Errickson,Statistics,4,1,0%,3
+Kevin Leach,Computer Science,4.9,13,100%,3.2
+Karin Martin,Sociology,4.8,6,100%,2.3
+Devlin Mallory,Mathematics,4.9,4,100%,3.3
+Avi Steinberg,Creative Writing,5,2,100%,2
+Ruth Behar,Anthropology,4.1,19,100%,2.7
+Annette Joseph-Gabriel,French,4.6,13,85%,3.5
+Elona Van Gent,Fine Arts,3.3,3,0%,4
+Radoslaw Michalowski,Civil Engineering,4,10,75%,2.6
+George Raithel,Physics,2.6,10,0%,4.1
+Emily Emily Wilcox,Asian Studies,4.6,7,100%,2.3
+Kevin Miller,Psychology,3.4,6,50%,3.5
+Karein Goertz,Residential College,3.7,18,60%,3.3
+Ricardo Grande,Mathematics,3,2,50%,4
+Roger Natarajan,Mathematics,3.2,24,74%,3.8
+Jeffrey Ringenberg,Electrical Engineering,4.4,159,80%,2.9
+Alexey Kondrashov,Ecology & Evolutionary Biology,3.9,10,100%,2.7
+Bryan Goldsmith,Chemical Engineering,4.9,10,100%,3.2
+Derek Frasure,Literature,5,4,100%,1.5
+Javier Sanjines,Spanish,3.4,16,75%,2.8
+Ron Suny,History,4,41,100%,3.2
+Scott Page,Political Science,4.1,27,100%,3.3
+Sally Oey,Astronomy,3,22,0%,3.3
+Juli Highfill,Spanish,4.1,15,84%,1.7
+Kathleen Storey,Mathematics,4.9,15,100%,3.4
+Cindy Schipani,Business,3.7,3,100%,3.3
+Luke DeRoos,Industrial Engineering,5,2,100%,2
+Katie Doyle,Social Work,5,4,100%,2.3
+Richard Tolman,Social Work,5,2,100%,3
+Andrew Allman,Chemical Engineering,4,1,100%,4
+Leo Kattari,Social Work,5,1,100%,1
+Laura Zahodne,Psychology,4.6,7,86%,2.6
+Neel Patel,Mathematics,5,5,100%,3
+Newell Josh,Environment,5,1,100%,2
+Trivellore Raghunathan,Biostatistics,3.6,9,75%,3.3
+Andrea Stiasny,Spanish,3.5,5,100%,3.4
+Robert Megginson,Mathematics,4.3,4,50%,3.3
+Nilton Renno,Engineering,5,3,100%,2.7
+Peter Adriaens,Civil Engineering,4.3,3,100%,2.7
+Hardy Vieux,Public Policy,5,1,100%,4
+Kelly Askew,Anthropology,3.7,25,100%,2.2
+Ruby Tapia,Women's Studies,4,18,100%,2.4
+Howard Thompson,Mathematics,2.1,7,0%,3.7
+LaToya Brown,Nursing,5,1,100%,3
+Wade Munroe,Philosophy,5,1,100%,3
+Peter Bauland,English,3.5,41,100%,3.5
+Mario Gumiel,Spanish,2.6,5,40%,3.4
+Elizabeth Sears,Art History,4.7,17,100%,2.8
+Behrad Aghaei,Near Eastern Studies,4.6,11,100%,1.5
+Patrick Peel,Political Science,4.3,3,67%,3.7
+Celeste Watkins-Hayes,Sociology,5,1,100%,3
+Mark Greenfield,Mathematics,3,2,50%,5
+Ben Safdi,Physics,4.3,4,75%,3.8
+Josh Hunt,Philosophy,5,2,100%,3
+Diane Accurso,Nursing,2,1,0%,5
+Karthik Duraisamy,Aerospace Studies,4.6,8,75%,3.4
+Sophie Wunderlich,History,1,1,0%,3
+Britta Keener,German,4.5,6,84%,2.8
+Sarah Himsel-Burcon,Engineering,4.5,2,100%,2
+Tara Ward,Art History,3.3,20,67%,2.7
+Zaher Hani,Mathematics,3,1,0%,5
+Dennis Sylvester,Electrical Engineering,4,9,100%,4.4
+David Kaufman,Industrial Engineering,3.4,10,100%,3.6
+Karen Smith,Mathematics,4.8,18,80%,3.5
+Trina Shanks,Social Work,2.7,3,0%,3.7
+Alex Ninfa,Biochemistry,3.5,24,72%,4.2
+Diann Brei,Mechanical Engineering,1.9,21,60%,3.7
+Elizabeth Haas,Social Work,4.5,4,100%,2.8
+Anuj Kumar,Genetics,4.2,13,75%,3.5
+Zili Zhang,Mathematics,2,7,29%,4.4
+Diogenes Costa,Spanish,3.9,15,100%,2.9
+Liz Vivas,Mathematics,4,4,100%,3
+Anne Mecklenburg,English,4,4,75%,2.5
+Ania Aizman,Slavic Languages,4,12,67%,2.7
+Walt Borland,Information Science,4.8,22,91%,2.6
+Mehmet Onder,Political Science,4.5,4,75%,3.3
+Nigel Melville,Business,3,2,0%,3.5
+Shachar Pinsker,Judaic Studies,2.8,10,50%,2.6
+Jacob Waelder,Chemistry,1,1,0%,4
+David Nordsletten,Engineering,1,1,0%,5
+Michael Witgen,Ethnic Studies,3.9,15,100%,3
+Catherine Collins,Biology,2.3,7,15%,3.4
+Kathryn Clark,Movement Sciences,4.2,3,100%,3.3
+Paroma Chatterjee,Art History,4.1,9,84%,2.8
+Katsuyo Thornton,Materials Engineering,4,4,75%,3.5
+Wenche Wang,Sports Management,3.3,3,67%,2.7
+Robert Keener,Statistics,2.3,19,25%,2.2
+Elijah Kannatey-Asibu,Mechanical Engineering,3.6,15,75%,2.9
+Xuming HE,Statistics,4.7,13,100%,1.9
+Daniel Keane,English,2.4,7,15%,4.1
+Peter Vorissis,English,4.4,7,100%,3.6
+Omar Sosa-Tzec,Art,4.5,2,100%,3
+Yiwang Chen,Mathematics,4.8,5,100%,3.2
+Ian Tobasco,Mathematics,2.1,14,15%,4.4
+Snigdha Panigrahi,Statistics,1.6,9,0%,3.2
+Mirko Gamba,Aerospace Studies,3.2,17,0%,4.1
+Ruth Tsoffar,Judaic Studies,2.9,17,50%,3.1
+Phil Roe,Aerospace Studies,2,11,0%,3.7
+Sarah Jonovich,Psychology,4,5,67%,3
+Ilya Kolmanovsky,Aerospace Studies,4.9,4,100%,3
+Wei Ho,Mathematics,5,3,100%,3
+Andrea Belgrade,Psychology,5,2,100%,3
+Julie Skadsem,Music,4.8,5,100%,2.4
+Lacey Slizeski,Political Science,3,2,50%,3.5
+Amber Music,Mathematics,2.8,12,50%,3
+Erin Naffziger,Psychology,5,2,100%,2.5
+Greta Krippner,Sociology,4,14,100%,3.6
+Susan Hoge,Art,3.3,3,34%,4.3
+Sam Mukherji,Music,4.8,17,94%,2.5
+Greg Thurber,Chemical Engineering,4.2,20,100%,3.9
+Aaron Boalick,Spanish,5,2,100%,2.5
+Kenneth Powell,Aerospace Studies,4.5,27,84%,2.9
+Serena Dobson,English,4,1,100%,3
+Achyuta Adhvaryu,Economics,3,2,50%,4
+Lorell Sullivan,French,4.2,16,34%,2.6
+Kira Barton,Mechanical Engineering,3.3,11,100%,3.6
+Michael Awkward,English,2.2,13,34%,1.7
+Lee Hartmann,Astronomy,3.9,22,80%,2.5
+Jessica Walker,African-American Studies,4,1,100%,3
+Jovan Kamcev,Chemical Engineering,3,1,0%,4
+Marjorie Levinson,English,4,23,67%,3
+Mitchell Newberry,Mathematics,5,1,100%,4
+Rona Carter,Psychology,2.7,35,40%,2.5
+Robb Welty,Chemistry,1.7,6,0%,3.5
+Katie Waddle,Mathematics,5,1,100%,2
+Martin Pernick,History,4.5,37,90%,2.8
+Catherine Valdez,English,2,1,0%,3
+Andrei Levchenko,Economics,1.9,11,28%,4.2
+Kaitlin Raimi,Public Policy,4,5,100%,2.4
+Marlon Sales,Comparative Literature,1,1,0%,5
+Dana Murphy,English,2.8,5,40%,3.8
+Alyssa Penick,History,5,2,100%,2.5
+Christine Anderson,Nursing,2,4,25%,2
+Victoria Booth,Mathematics,4.8,4,100%,3.2
+Zoey Dorman,English,5,4,100%,4
+Jingyi Cao,Mathematics,1,1,0%,3
+Ronald Inglehart,Political Science,3.5,68,92%,2.4
+Milford Wolpoff,Anthropology,3.8,25,100%,3.2
+Donato Cianci,Mathematics,4.9,9,89%,3.8
+Ellen Quart,Psychology,4.4,9,100%,1.3
+Adam Dearing,Economics,4.9,11,86%,3.4
+Steven Wright,Civil Engineering,2.3,10,0%,3.8
+Michael Schoenfeldt,English,5,5,100%,2.4
+Arland Thornton,Sociology,4.4,4,100%,2.5
+Janet Page,Mathematics,5,2,100%,3.5
+Jane Kitaevich,English,4,1,100%,4
+Christopher Ruf,Earth Science,2.9,6,40%,3
+Pablo Ottonello,Economics,4,5,80%,2
+LaTara McLemore,English Language amp Literature,4.5,2,100%,2
+Paolo Pasquariello,Finance,4.7,3,100%,3
+Kierra Trotter,Administration,4,3,67%,2
+Dylan Ogden,English,5,1,100%,4
+Rodney Fort,Sports Management,2.5,5,0%,2
+Heather Thompson,African-American Studies,5,1,100%,2
+Valeria Bertacco,Computer Engineering,4.5,38,86%,2.6
+Paulina Alberto,History,3.9,29,75%,3
+Sridhar Kota,Mechanical Engineering,3.5,6,100%,2.8
+Ehud Har-Even,Hebrew,4.5,2,50%,3
+Angela Dillard,Residential College,3.3,9,100%,2.9
+Phil Hanna,Biomedical,4.8,5,100%,2.2
+Andrew Drew Nelles,English,5,2,100%,2.5
+LeAnn Auer,Administration,1,1,0%,1
+Brian Love,Materials Engineering,1.9,16,34%,3.4
+Tom Bowden,Engineering,2.2,10,50%,3.8
+William Birdsall,Social Work,4.8,8,100%,1.7
+Lisa Fedina,Social Work,5,5,100%,3
+Nick Ellis,Linguistics,3,21,65%,3.1
+Janet Maylie,Theater,4.8,6,100%,3.2
+Martin Murray,Urban Planning,2.5,4,0%,3.5
+Dawn Hollison,Film,5,3,100%,4
+Daniel Cantor,Theater,4,1,100%,4
+Elena Laricheva,Chemistry,2.8,9,0%,3.7
+Ashley Harrell,Organizational Studies,4.4,7,86%,2
+Yann Gustan-Grant,French,4,1,100%,4
+Nicole Smith,Nursing,4,1,100%,2
+Sophia Nunez,Spanish,1,1,0%,4
+Hussein Fancy,History,4.3,32,100%,2.7
+Thomas Lam,Mathematics,1.4,23,20%,4.7
+Lazarus Belle,English Language Literature,4.4,5,100%,4
+Melissa Duhaime,Microbiology,5,1,100%,4
+Konstantina Karageorgos,English Language & Literature,5,7,100%,2.4
+David Wehe,Nuclear Engineering,4.4,5,100%,2.8
+Sarah George,Nursing,5,2,100%,2.5
+Mark Reynolds,Astronomy,4.5,2,100%,3.5
+Robert Denver,Biology,2.9,53,100%,4.1
+Adam Johnson,History,5,2,100%,2.5
+Brendon Baker,Biomedical,3,1,0%,4
+Luis Baldomero Quintana,Economics,5,1,100%,5
+Jennifer McFarlane-Harris,Women's Studies,2.2,6,100%,4.5
+Robert Platt,Art,3,2,0%,2.5
+Judith Long,Sports Management,5,1,100%,3
+Michael Byers,English,4.2,12,100%,2
+William Paulson,French,3.1,9,100%,3
+Owen Phelan,History,3.8,17,100%,3.1
+Jasmine Rivera,Sociology,5,1,100%,2
+Rachel Cawkwell,English Language & Literature,4,1,100%,2
+G Keith Taylor,English,4.9,7,100%,2.6
+Ayesha Ghazi,Social Work,5,1,100%,3
+Joseph Groves,Latin,4,13,75%,2.5
+Marianetta Porter,Fine Arts,4.4,12,100%,3.3
+Smadar Karni,Mathematics,4.2,14,86%,2.9
+Alford Young,Sociology,5,1,100%,4
+Wijdan Alsayegh,Arabic,4.8,23,100%,2
+Margaret Wooldridge,Mechanical Engineering,4.8,17,100%,2.3
+Donald Siegel,Mechanical Engineering,4.1,9,100%,2.9
+Erin Krupka,Information Science,4,8,72%,3.1
+David Todd,Chemistry,4.2,5,80%,3
+Ungsan Kim,Asian Studies,5,1,100%,1
+Siqian Shen,Industrial Engineering,2.4,13,29%,2.9
+Charles Brown,Economics,2.6,23,25%,4.2
+Shyamala Nagaraj,Statistics,1.6,41,10%,3.7
+Susan Lepri,Engineering,4,2,100%,2.5
+Malcolm Tulip,Theater,4.3,6,50%,3.8
+Patricio Herbst,Education,1.4,4,0%,2.8
+Nancy Uffner,Theater,5,3,100%,3.3
+Kyongmi Park,Languages,3.8,6,100%,2.7
+Andrew Snowden,Mathematics,5,1,100%,4
+Barbra Meek,Anthropology,3,24,50%,1.9
+Noah Hall,Environment,5,2,100%,2.5
+Rhonda McCaffery,Engineering,1.6,12,10%,4.1
+Tony Xavier,Physics,5,1,100%,2
+Ellen Rowe,Music,1.8,37,15%,4.5
+Kathy Babiak,Kinesiology,3.4,7,100%,3.7
+Hessam Mahdavifar,Electrical Engineering,3.7,6,67%,3
+Fatemeh Arbabjolfaei,Electrical Engineering & Computer Science,4,1,100%,3
+Aozora Brockman,English Language & Literature,5,1,100%,4
+Barry Belmont,Biomedical,3.9,7,72%,3.6
+Nadim Bari,Engineering,4.7,15,100%,3.6
+Pengyu Le,Mathematics,5,1,100%,3
+Jia Deng,Computer Science,3.2,11,37%,3.6
+Clayton Shuman,Nursing,5,4,100%,3
+Joyce Penner,Earth Science,1.7,14,0%,2.8
+Roya Ensafi,Computer Science,5,1,100%,2
+Tim McAllister,Music,5,1,100%,5
+Bill Lucas,Music,5,8,100%,2.4
+Roi Livne,Sociology,5,6,100%,3.3
+Jesse Hoffnung-Garskof,History,4.1,17,100%,3.3
+Rebecca Scott,History,3.5,17,60%,3.3
+Dennis Wilson,Music,2.2,20,22%,3.2
+Kathy Kern,Kinesiology,2.9,7,20%,3.6
+Daniel Irvine,Mathematics,4.9,6,100%,3.7
+Walter Everett,Music,3.4,14,50%,2.9
+Alex Kime,Social Work,5,2,100%,3.5
+Abigail Stewart,Psychology,5,1,100%,3
+Thomas Fiore,Mathematics,1,1,0%,4
+William Schultz,Mechanical Engineering,1.7,11,20%,4
+Kristen Harrison,Communication Studies,5,4,100%,2.5
+Scott McCann,Psychology,3.3,4,100%,3.5
+Christi-Anne Castro,Music,3.6,28,19%,3
+Reetu Das,Engineering,2,3,34%,3.7
+Rick Niciejewski,Engineering,2.8,39,34%,2.2
+Erik Hildinger,Engineering,4.5,39,67%,2.4
+John Hayes,Computer Engineering,3,6,0%,3
+Deborah Gordon-Gurfinkel,Residential College,5,2,100%,1
+Steven Whiting,Music,4,1,100%,3
+David Halperin,English,3.4,23,67%,3.7
+Marta Puiggali,Mathematics,2.5,6,17%,3.7
+Erick White,Asian Studies,4,3,100%,3.7
+Chelsea Welsh,English,1,2,0%,1
+Alexandros Saplaouras,Mathematics,1,1,0%,3
+Geoff Eley,History,3.5,2,50%,3
+Francisco Aldarondo,Industrial Engineering,5,1,100%,2
+Lisa Klionsky,Business,4.5,2,100%,3.5
+Daniel Raimi,Public Policy,5,3,100%,2.7
+Linda Goodrich,Music Performance,4,3,0%,2.3
+Alex Bielajew,Nuclear Engineering,3.9,156,0%,2.5
+Anne McNeil,Chemistry,3.5,35,50%,3.3
+Sheela Kennedy,Public Health,2,1,0%,3
+Catherine Sanok,English,4,12,100%,2.8
+Caleb Tardio,English,5,2,100%,2
+Michele Papucci,Physics,5,2,100%,1.5
+Kevin Pipe,Mechanical Engineering,4.3,22,50%,3.4
+Samuel Epstein,Linguistics,4.1,59,79%,2.1
+Brad Smith,Art,3.3,10,40%,3.2
+Fawwaz Ulaby,Electrical Engineering,4.3,39,86%,2.9
+Yves Atchade,Mathematics,2,23,40%,4.3
+Amy Porter,Music,2.8,15,50%,3.1
+Stacy Coyle,English Language Literature,4.4,15,91%,3.5
+Parag Deotare,Electrical Engineering,4.8,6,100%,3
+Yanzhuang Wang,Molecular/Cellular/Dev Biology,3.9,10,75%,3.3
+Deirdre Bloome,Sociology,3.8,9,100%,3.4
+Brian Arbic,Oceanography,4.5,18,100%,1.7
+Nicole Koropatkin,Microbiology,5,1,100%,4
+Dory Fox,English,5,1,100%,2
+Aradhna Krishna,Marketing,2.6,9,0%,3.2
+Leung Tsang,Electrical Engineering,3.8,8,40%,3
+Julia Cole,Environmental Science,4.3,6,100%,1.8
+Michal Zydor,Mathematics,3.5,2,50%,3
+Elizabeth Hildinger,Engineering,4,23,60%,3.1
+Edmund Durfee,Electrical Engineering,3.3,17,34%,3.3
+Richard Hughes,Industrial Engineering,3.4,8,40%,2.8
+Jim Walsh,Business,3.9,6,100%,3.2
+Adam Eickmeyer,Public Health,5,1,100%,2
+Elizabeth Wierba,Psychology,4.1,32,0%,1.6
+Christine Modey,English,3.5,22,100%,4
+Leslie Stainton,Residential College,5,14,100%,2.7
+David Akin,Anthropology,4.5,12,67%,1.9
+James Penner-Hahn,Chemistry,3.8,11,100%,2.7
+Charles Woolley,Industrial Engineering,3.1,5,0%,3.2
+Kevin Fu,Computer Science,3.5,11,100%,3.1
+Ashwin Shahani,Materials Engineering,3,1,100%,4
+Xudong Fan,Biomedical,5,1,100%,2
+Hossam Metwally,Civil Engineering,5,1,100%,2
+Matt Friedman,Earth Science,5,8,100%,1.8
+James Brancho,Writing,4,2,50%,2
+Nicole Beattie,Fine Arts,4,3,67%,3
+Allison Riccardi,Spanish,3.9,17,75%,3.2
+Jeremy Bassis,Aerospace Studies,4.5,6,75%,2.8
+Ann Lin,Political Science,3.5,10,0%,3.7
+Jesse Yeh,Sociology,5,2,100%,3
+Amanda Ndaw,Spanish,3,1,0%,2
+Leslie Olsen,Engineering,4.3,30,100%,3.9
+Lisa Wexler,Social Work,5,1,100%,3
+Denise Saint Arnault,Nursing,3,1,100%,2
+Judith Policicchio,Nursing,3,1,100%,1
+Carlos Cesnik,Aerospace Studies,2.9,8,0%,3.9
+Fabian Pfeffer,Sociology,4.8,5,100%,1.8
+Jaime Hernandez,Spanish,5,4,100%,2.5
+Dana Muir,Business,5,1,100%,4
+Neil Dasgupta,Mechanical Engineering,4,1,100%,2
+John Bacon,American Studies,4.8,33,100%,2.4
+Cole Cruz,Chemistry,4.5,2,100%,4
+Lauren Rudewicz,English,4,1,100%,3
+Emily Atkinson,Linguistics,3.2,4,50%,2
+Monica Dus,Biology,3.2,39,52%,3.9
+Ryan Sandberg,Mathematics,5,1,100%,1
+Michael Hua,Nuclear Engineering,5,24,100%,3.2
+Alexander Garver,Mathematics,4,1,100%,3
+Dennis Claflin,Biomedical,5,2,100%,2.5
+Peter Tessier,Chemical Engineering,5,1,100%,4
+George Zhang,Biology,1.9,14,17%,4.5
+Candace Moore,Film,4,5,34%,2.8
+Beth Reed,Social Work,3,3,50%,4.3
+Catherine Hausman,Public Policy,2.8,3,0%,3.3
+Frederick Conrad,Psychology,5,2,100%,3.5
+Benny Green,Music,2,1,0%,4
+James Cook,History,4.2,17,72%,3.3
+Mark Rudelson,Mathematics,4,3,67%,4.3
+Martin Strauss,Mathematics,2.4,23,9%,3.5
+Samantha Keppler,Business,4.9,12,100%,3.2
+Daniel Genkin,Computer Science,4.5,2,100%,3
+Julie Babcock,English,4,32,100%,2.5
+Lara Du,Mathematics,3.5,10,86%,3.9
+Ben Mangrum,English Language & Literature,5,2,100%,2
+Ariella Shikanov,Biomedical,3.6,5,100%,3
+Mariela Rodriguez,Spanish,1,2,0%,3
+Yifeng Huang,Mathematics,1.7,4,0%,4.5
+Constanza Contreras Ruiz,English,1,1,0%,4
+Shuyang Cheng,Mathematics,2.1,11,28%,3.9
+Molly Beer,English,5,1,100%,3
+Seth Guikema,Industrial Engineering,2.5,5,34%,3.8
+Robert Whallon,Anthropology,3.2,6,100%,3
+Daniel Jacobson,Philosophy,4.3,15,78%,2.9
+Caitlin Lawson,Communication Studies,4.6,5,100%,3.2
+Scott Hwang,American LngCulture Institute,4.8,4,100%,1.8
+Allison Santoro Riccardi,Foreign Languages,4.5,3,100%,3
+Daniel Ellman,Sociology,5,2,100%,3
+Belquis Elhadi,English,5,5,100%,2.4
+Steven Terryn,Industrial Engineering,5,2,100%,3
+Jennifer Robertson,Anthropology,3.9,23,0%,2.7
+Michelle Sprouse,English,2.8,4,50%,3.7
+Pei-Cheng Ku,Electrical Engineering,2.1,11,34%,4.3
+Ruthanne Nichols,Biochemistry,4.3,12,100%,1.9
+Anne Vojtek,Biochemistry,4.5,8,100%,3
+Tom Kerppola,Biochemistry,1,1,0%,5
+Patrick Lenning,Mathematics,4.8,4,100%,4
+Michael Weinstein,English,2.5,2,50%,3
+Lauren Bergquist,Economics,3.6,7,86%,3
+Reginald Jackson,Asian Studies,4.2,7,72%,3.8
+Luke Edholm,Mathematics,5,6,100%,2.7
+Seokwoo Lee,Finance,2.3,6,17%,4
+Hailun Zheng,Mathematics,1.5,2,0%,3.5
+Paul Organ,Economics,4,1,100%,2
+Dorceta Taylor,African-American Studies,3.3,13,20%,2.6
+Veera Sundararaghavan,Aerospace Studies,4.5,19,60%,2.1
+Alfred Franzblau,Public Health,2.5,25,40%,3.5
+Ji Lie,Earth Science,2.5,5,25%,3.6
+Stephanie Sheffield,Engineering,3.7,3,100%,2.7
+Walter Cohen,English,4.4,15,100%,2.7
+Geoffrey Emberling,Near Eastern Studies,3.8,2,0%,1.5
+Pamela Gutierrez,Spanish,2,1,0%,4
+Bruce Conforth,American Studies,4.9,379,100%,3.1
+Lou Marinaro,Art,3.7,22,100%,4.1
+William Potter,English,2.8,6,50%,4
+Shannon Wetzler,Chemistry,4,2,50%,4
+Rebecca Quintana,Education,4,1,100%,2
+Christin Bibby,Mathematics,4.8,4,100%,4.3
+Nicholas Miller,Chemistry,3,1,100%,4
+Gillian Eaton,Theater,4.5,2,100%,3
+Thomas Willette,Art History,3,11,50%,3.6
+Joel Lingaur,Theater,3.3,8,63%,2.6
+Rankeya Datta,Mathematics,4,2,100%,3
+Leila Braun,English,4.5,2,100%,2
+Amy Wisner,Business,5,1,100%,3
+Amy Carroll,English Language & Literature,4.5,33,100%,4
+Elizabeth Hay,Art,3.3,14,56%,3.5
+Pamela Raymond,Biology,4.5,12,100%,3.1
+Danai Koutra,Computer Science,3.8,6,75%,3.5
+Bassam Sidiki,English Language & Literature,3.5,2,50%,3
+Stephanie Hicks,Sociology,4,2,50%,2.5
+Brad Cardinale,Environment,1,1,0%,4
+Magdalena Zaborowska,American Studies,3.4,13,100%,2.4
+Kwasi Ampene,African-American Studies,3.7,3,100%,1.7
+Ramona Uritescu-Lombard,French,3.7,6,100%,3
+Judy Wu,Chemistry,2,1,0%,5
+James Peterson,Mathematics,5,6,100%,3.8
+William Stith,Chemistry,4,1,100%,3
+Rebecca Hixon,English,5,1,100%,4
+James Cutler,Aerospace Studies,3.7,6,60%,3.2
+Jenna Rajchgot,Mathematics,4.3,3,100%,2.7
+Maria Cotera,American Studies,3.9,43,50%,2
+Tupur Chatterjee,Communication Studies,1,2,0%,5
+Nuria Calvet,Astronomy,3.6,10,50%,3
+Marisol Fila,Spanish,5,1,100%,2
+L. Rowell Huesmann,Communication Studies,2.6,19,0%,3.1
+Jason Isbell,Psychology,2.5,4,25%,2.3
+Wayne Baker,Management,2.4,7,50%,2.4
+Kelli Donahue,Sports Management,5,3,100%,3.3
+Adam Krieger,Biochemistry,1,1,0%,4
+Christine Ziegler,Biochemistry,2,1,0%,4
+Jeffrey Stein,Mechanical Engineering,3.5,16,75%,3.1
+Natalie Bakopoulos,English,4.9,49,75%,2.4
+Srinivasaraghavan Sriram,Marketing,4.9,5,100%,2.4
+Kyle Handley,Business Administration,3,1,100%,2
+Russell Brakefield,English,4.3,22,100%,2.5
+Steven Engel,English,4.9,16,93%,2.5
+Camelia Karimianpour,Mathematics,5,3,100%,4
+Hillary Baldwin-Steller,Social Work,4.7,3,100%,2.3
+Patrick Rooney,Mathematics,4.6,5,100%,3.6
+David Kieras,Computer Science,3.6,43,50%,4.6
+Martha Travers,Residential College,4.7,12,100%,1.3
+Charli Brissey,Dance,5,1,100%,1
+Simon Cho,Mathematics,2.5,4,25%,4
+Penny Von Eschen,History,1.9,36,0%,2.9
+Macklin Smith,English,2.8,25,100%,2.9
+Melanie Yergeau,English Language & Literature,4.9,8,100%,1.9
+Yongbin Ruan,Mathematics,2.6,36,45%,3.6
+Janean Holden,Nursing,1.3,5,0%,4.2
+Oscar Ybarra,Psychology,3.7,19,67%,2.1
+Carl Marrs,Public Health,4.3,3,100%,3.3
+Tilman Borgers,Economics,4,54,45%,3.5
+Joe Kraisler,Mathematics,5,7,100%,3.3
+Yihao Zheng,Mechanical Engineering,5,1,100%,3
+Katri Ervamaa,Residential College,4.2,7,67%,1.7
+Kevin Kubarych,Chemistry,4.1,15,60%,3.4
+Andrew Flint,Medicine,4.8,34,100%,1.4
+Elizabeth Sokol,German,5,1,100%,3
+Kelli Donahue,Kinesiology,4.2,37,100%,2.8
+James Cody Walker,English,4.8,20,100%,1.9
+Pamela Wong,Biochemistry,4.9,7,100%,2.4
+Greg Keoleain,Natural Resources,1,1,0%,3
+Mercedes Corredor,Philosophy,4,2,50%,3.5
+Charles Klemstine,Accounting,4.1,64,100%,3.8
+Bruce Tharp,Art,2,1,0%,4
+Matthew Liberti,English,5,1,100%,3
+Elissa Wagner,Nursing,1,6,0%,3.2
+Chris Nicholson,Philosophy,5,1,100%,2
+Rohit Nagpal,Mathematics,2.1,9,23%,4.3
+James Henderson,Statistics,2.8,5,40%,4.6
+Marin Kristen Clark,Geology,3.2,16,50%,3.3
+Zheng Wang,Women's Studies,2.9,4,0%,3.5
+Gaurav Desai,African-American Studies,4,1,100%,2
+Christiane Jablonowski,Engineering,4.5,2,100%,3.5
+Walter Lasecki,Computer Science,5,2,100%,3
+Juan Alegre,Spanish,5,3,100%,3
+Theresa Tinkle,English,4.8,20,100%,2.4
+Anne Berg,History,4,28,86%,3.4
+Oliver Sng,Psychology,4.7,6,100%,2.8
+Emelia Abbe,English,4.6,5,100%,3.2
+Susan Siegfried,Art History,3.6,11,67%,3.9
+Guilherme Silva,Mathematics,2.6,8,38%,3.5
+Elizabeth McAdams,English,3.8,8,100%,4
+Nojin Kwak,Communication,2.5,104,72%,3.1
+Stephen Garcia,Organizational Studies,4.3,10,67%,2.2
+Hun Seok Kim,Electrical Engineering,3.3,7,58%,3.9
+Jacob Lutter,Chemistry,3.5,2,0%,4.5
+H D Cameron,Classics,3.7,82,100%,2.8
+Kaila Boldt,Biology,5,2,100%,3.5
+Drew Winkler,Political Science,5,1,100%,4
+Yannick Viers,French,4.8,56,100%,1.9
+Asad Lodhia,Statistics,1.6,5,20%,3
+Robert Ziff,Chemical Engineering,3.4,6,34%,3.7
+Anna Fisher,American Studies,4.1,15,84%,3.1
+Alessia Salamina,Italian,3.8,9,100%,2.9
+Michael Hortsch,MolecularCellularDev Biology,4.1,6,75%,2.5
+Douglas Noll,Biomedical,3,2,100%,2.5
+Thomas Delapa,Film,3.7,3,67%,3.3
+Allison Steiner,Engineering,3.7,3,100%,3.7
+Zecheng Gan,Mathematics,5,3,100%,3.3
+Tomasz Baumiller,Geology,3.8,40,100%,2
+Brandon Ruotolo,Chemistry,3.3,8,100%,3.4
+Aasheesh Kolli,Computer Engineering,3.5,2,50%,3.5
+Patricia Wittkopp,Biology,3.7,50,83%,3.2
+Anne Buu,Statistics,2.9,9,100%,2.4
+Thomas Schmidt,Biology,4,6,80%,2.7
+Grace Miller,Spanish,3.5,2,50%,3
+Anne-Michelle Tessier,Linguistics,3.1,9,45%,3.3
+Zhengya Zhang,Electrical Engineering,4.8,8,100%,3
+Marlin Jenkins,English Language amp Literature,2.3,3,34%,3.3
+Jason De Leon,Anthropology,4,47,48%,1.9
+Marion Guck,Music,1.9,15,25%,3.5
+Christiane Gruber,Art History,4,10,34%,2.5
+Bradley Rodgers,Mathematics,4.3,7,100%,3.6
+Jack Jeffries,Mathematics,4.2,3,50%,3.7
+Mark Hunter,Biology,4.8,43,80%,2.8
+Emily Nicklett,Social Work,4.8,6,100%,4.2
+Benjamin Blankenship,Psychology,4.8,19,100%,1.8
+Abigail Celis,Languages,3.8,4,100%,2.8
+Katie Schultz,Social Work,3,1,100%,4
+John DiMeglio,Chemistry,4.4,8,88%,3
+Christian Vercler,University Courses,4.7,6,100%,2
+Jamie Phillips,Electrical Engineering,4.8,3,100%,2.3
+Ralph Williams,English,4,155,100%,2.8
+Kelly Bakulski,Epidemiology,5,1,100%,3
+Aliyah Khan,African-American Studies,5,2,100%,3
+Lee Roosevelt,Nursing,5,1,100%,3
+Jen Maigret,Architecture,5,1,100%,3
+Timothy Johnson,Women's Studies,4,8,100%,1.5
+Caroline Helton,Music,5,6,100%,3.2
+Catherine Barry,Art,4.8,4,100%,2.5
+Noah Nathan,Political Science,4.7,3,100%,3.3
+Carol Castantildeeda,Chemistry,3.3,3,67%,3
+Derrick Darby,Philosophy,5,3,100%,2.3
+Kathryn Eaton,Microbiology,5,1,100%,2
+Margo Wolowiec,Art,5,1,100%,2
+Jennifer Barber,Sociology,3.2,5,34%,1.6
+Elizabeth Harlow,English,3,2,0%,4
+Mark Nornes,Film,3.2,15,75%,2.7
+Hyunjoo Oh,Korean,5,1,100%,3
+James Omartian,Economics,5,1,100%,3
+Eduardo Corona,Mathematics,4.5,2,100%,3
+Adela Pinch,English,4.2,19,100%,3
+Konstantinos Tsouvalas,Mathematics,1.5,2,0%,4.5
+Yanbing Zhou,Chemistry,1,1,0%,5
+Susan Walton,Residential College,3.1,11,0%,2.6
+Ayyalusamy Ramamoorthy,Chemistry,4,10,100%,2
+Dylan Ellefson,Asian Studies,3,2,50%,1.5
+Christiane Wobus,Microbiology,2,2,0%,4
+Aaron Dworkin,Music,3,1,0%,4
+David Winter,Mathematics,2,25,25%,2.7
+Yahya Hafez,American Studies,5,1,100%,3
+Jwo Pan,Mechanical Engineering,2.5,10,60%,3
+Zachary Hamaker,Mathematics,2.6,5,40%,4.4
+Teresa Sanchez-Snell,University Courses,5,2,100%,2
+Elizabeth McNeil,German,5,1,100%,2
+Xiaobing Tang,Asian Studies,3.8,17,40%,3.1
+David Chung,Art,3.5,5,0%,2.6
+Sarah Ensor,English Language amp Literature,5,5,100%,3
+Stefan Szymanski,Sports Management,2,1,0%,2
+Matthew Johnson-Roberson,Engineering,4.8,7,100%,1.9
+Annette Ostling,Biology,2.6,15,50%,3.5
+June Howard,English,3.2,13,67%,3.5
+Mark Meyerhoff,Chemistry,3.3,10,75%,3.4
+Andrew Grogan-Kaylor,Social Work,4.5,2,100%,2.5
+Aaron Crumm,Entrepreneurship,5,1,100%,3
+Kathryn Van Zanen,English,4,2,50%,3.5
+Kevin Angstadt,Computer Science,5,1,100%,4
+Zachary Reese,Psychology,5,4,100%,2.8
+David Sher,Mathematics,3.9,9,34%,3.8
+Ahmet Emre,MolecularCellular Biology,4,1,100%,3
+Andrew Yagle,Electrical Engineering,4,40,67%,2.7
+Renee Anspach,Sociology,4,9,75%,2.7
+Erik Santos,Music,2.3,2,0%,1
+Shira Schwartz,English,2,1,0%,2
+Michael Rodemer,Fine Arts,4.4,7,100%,3
+Jianming Li,Biology,4.3,3,100%,2.7
+Ulysses Vance,Architecture,5,1,100%,4
+Richard Meisler,American Studies,4.7,22,100%,1.7
+Kevork Bardakjian,Near Eastern Studies,4.3,10,100%,1.6
+Julia Sonnevend,Communication Studies,4.5,2,100%,2
+Jean Krisch,Physics,4.8,16,100%,2.1
+Qurratulain Jamal,Asian Studies,5,1,100%,4
+Richard Mann,Psychology,4.8,20,100%,1.7
+Nicola Terrenato,Classics,4.2,16,100%,2.2
+Jason Corso,Computer Science,2.6,9,29%,3.9
+Ling Xu,Mathematics,4.7,9,100%,2.6
+Karen Zaya,Mathematics,2.2,10,20%,4.3
+Steven Mullaney,English,3,39,100%,3.7
+Rachael Schmedlen,Biomedical,2.1,37,20%,4.2
+Harrison Davis,Computer Science,4.5,18,95%,3.4
+Leyre Alegre Figuero,Spanish,4.7,9,100%,1.9
+Abigail Bigham,Anthropology,4.3,8,100%,2.8
+Harry Davis,Computer Science,5,7,100%,3.2
+Ashley Bisutti,Arabic,5,6,100%,2.3
+Zenaida Fulgencio,Foreign Languages,5,2,100%,3
+Steven Karp,Mathematics,4,2,50%,3
+Carina Graf,Spanish,4.4,34,100%,2.6
+Natalia Knoblock,English,1,1,0%,3
+Rudolph Ware,History,4.4,13,80%,2.8
+Junjie Zhu,Physics,4.1,7,67%,3.4
+Amy Young,Advertising,5,3,100%,3.3
+Brandon McNaughton,Entrepreneurship,5,1,100%,3
+Sandra Momper,Social Work,4.7,3,100%,2
+Patrick Melvin,Chemistry,5,12,100%,3.5
+Duncan Steel,Physics,4.3,6,100%,3.8
+Chad Hogan,Economics,2.5,217,46%,3.5
+Luis Bernal,Aerospace Studies,1.9,6,0%,3.5
+Jeff McMahon,Physics,4.4,10,100%,3.4
+Alexander Elkins,English,4.3,10,90%,3.2
+Amanda Lotz,Communication Studies,2.7,24,0%,3.7
+Mary Lind,Industrial Engineering,4.7,6,50%,2.3
+Alan Deardorff,Economics,2.9,90,30%,3.8
+David Martin,Comparative Literature,5,1,100%,4
+Ilan Rosenberg,Hebrew,4,17,100%,2.3
+Cindy Sowers,Residential College,4.3,15,100%,3.2
+Michael Bonner,History,3.2,11,50%,3.2
+Jianzhi Zhang,Ecology & Evolutionary Biology,2.5,8,40%,4
+Gary Decker,Theater,2.7,8,0%,2.8
+Ramon Satyendra,Music,4.8,5,100%,2.8
+Harold Waters,University Courses,4.9,5,100%,2.2
+Jodi Greig,Slavic Languages,1.7,3,0%,1.7
+Donald Kinder,Political Science,4.1,19,86%,3.7
+Mary Beljan,Nursing,1,4,0%,3.3
+Oveta Fuller,Microbiology,3,3,100%,3.7
+Brittany Maugeri,American Studies,5,2,100%,2
+Lu Li,Physics,4.5,2,50%,2.5
+Joy Pehlke,Health Education,5,2,100%,1
+Marion Perlmutter,Psychology,2.6,93,44%,2.1
+Sally Churchill,Environment,4.6,10,100%,3.1
+Heather Mayes,Chemical Engineering,2.9,10,50%,3
+Katherine Sender,Communication Studies,3.8,5,75%,2.8
+J. Florusbosch,Anthropology,1.3,6,17%,2.8
+Damian Beil,Business Administration,3.9,4,50%,3.5
+Will Hansen,Civil Engineering,4.3,10,67%,1.5
+Felix Zamora Gomez,Spanish,5,1,100%,2
+Alanna Epstein,Psychology,5,1,100%,4
+Ilya Smirnov,Mathematics,1.4,18,15%,4.1
+Andrew Kerner,Political Science,4.3,14,100%,3
+Samuel Jensen,English Language & Literature,5,2,50%,4.5
+Jill Becker,Psychology,2.6,12,25%,3
+Stephen Shipps,Music,4.1,4,100%,2.5
+Sarah Suhadolnik,Music,1.8,4,25%,2.7
+Micheal McCorquodale,Electrical Comp. Engineering,5,2,100%,5
+Muniba Saleem,Communication Studies,4.3,3,100%,3.3
+Christina Traister,Theater,5,1,100%,3
+Doug Kelbaugh,Architecture,3.3,9,34%,1.9
+Grace Zanotti,Comparative Literature,5,1,100%,2
+Patrick Grim,Philosophy,4.4,36,100%,2.4
+John Holler,Mathematics,5,2,100%,3
+Robert Herner,Entrepreneurship,1.5,2,0%,4
+Sara Ahbel-Rappe,Greek,3,1,0%,3
+Jonathan Metzl,Women's Studies,4.8,8,100%,1.5
+ED Sul,Accounting,4.8,6,100%,2.7
+Mary Ann Ritter,Statistics,3,1,0%,1
+Steve Dworkin,Linguistics,3.6,15,100%,2.2
+Mackillo Kira,Electrical Engineering,3,1,0%,5
+Robert Lutz,Mathematics,5,60,100%,3.5
+Nesha Haniff,African-American Studies,4,24,0%,2.8
+Ryan Kohl,Mathematics,4,1,100%,4
+Paul Kominsky,Engineering,2.5,37,0%,3
+Helen Baghdoyan,Psychology,3.1,4,100%,4.5
+Anthony Muscat,Engineering,5,1,100%,2
+Megan Bayagich,Communication Studies,4.9,8,100%,2.5
+Kristina Hakansson,Chemistry,4,3,100%,3.3
+Michael Cafarella,Computer Science,4.7,11,100%,3
+John King,Information Science,2.5,9,29%,2.8
+Thomas Kinnear,Business,4.6,7,100%,2.6
+Hyun-Soo Ahn,Business,4,12,100%,3.8
+Kathryn Irish,Social Work,5,1,100%,4
+Colleen Conway,Music,5,6,100%,3.5
+Itai Palmon,Biology,5,1,100%,3
+Ari Spellman,Biology,5,1,100%,3
+Teresa Bruggeman,Nursing,3.8,22,75%,4
+Christine Gordon,Business,4,1,100%,1
+Ali Chetwynd,English,2.9,9,50%,4.4
+Carol Menassa,Civil Engineering,3.1,19,32%,3
+Leigh Woods,Theatre & Dance,4.1,14,100%,2.7
+Daniel Leventhal,Biomedical,5,1,100%,4
+Karl Schwede,Mathematics,4,5,100%,4.6
+Christo Sevov,Chemistry,4.9,7,100%,2.9
+Robert Adams,Architecture,2,2,100%,5
+Stuart Batterman,Public Health,1,2,0%,5
+Sema Gunturkun,Mathematics,4.6,25,89%,3.5
+Mary Northrop,Engineering,4,2,100%,2
+Lorenzo Diaz-Cruz,Creative Writing,5,1,100%,1
+Trevor Legassick,Near Eastern Studies,3.8,8,50%,1
+Tyler Whitney,German,4.5,2,100%,2
+Ryan Khol,Mathematics,5,1,100%,4
+Karen Bird,Accounting,4.1,31,100%,3.5
+Vicki Dischler,German,4.8,30,100%,1.7
+Kaleena Quinn,Architecture,1,2,0%,5
+Scott Leiser,Physiology,2,1,0%,4
+Hendrikus Derksen,Mathematics,3.1,8,100%,2.9
+Harm Derksen,Mathematics,3.2,5,60%,3.4
+Paul Clyde,Business Economics,4.4,9,100%,3.7
+Raquel Gonzalez,Spanish,3.4,73,43%,4
+Kathryn Luchs,Art,2,1,0%,2
+Joan Greve,Biomedical,5,8,100%,2.8
+David Fernandez-Breton,Mathematics,4.6,5,100%,3.8
+Jennifer Pollard,Psychology,5,1,100%,3
+Dusty Grundmeier,Mathematics,4.3,10,100%,3.6
+Katherine Willingham,English,2.8,4,25%,3.2
+Aneel Karnani,Business Administration,4.7,5,100%,4
+Aaron Van Jordan,English,3.5,16,50%,2.3
+Jonathan Freedman,English,4.2,13,100%,1.8
+Ramaswami Mahalingam,Psychology,4.1,5,100%,2.6
+Donald Zak,Biology,4,12,100%,2.6
+David Gerdes,Physics,4.4,55,100%,3.4
+Gary Marple,Mathematics,2.6,8,38%,4.2
+Greg Hulbert,Mechanical Engineering,3.7,7,50%,3
+Elizabeth Goodenough,English,3,15,0%,3.1
+Paul Mohai,Environmental Science,3.7,10,75%,2.4
+Alexander Weinstein,Literature,4.3,3,100%,2
+"William ""Buzz"" Alexander",English,4.3,21,100%,2.4
+Matt Johnson-Roberson,Naval Architecture,4.5,12,100%,2.8
+Rohen Shah,Economics,5,1,100%,3
+Jason Flinn,Electrical Engineering,3.6,15,100%,3.3
+Gholamhassan Lahiji,Electrical Engineering,3.5,16,67%,3.4
+Linda Gosner,Classical Studies,5,1,100%,3
+Marwa Ayyash,Chemistry,5,3,100%,2.7
+Janet Shier,Residential College,4.2,14,100%,3.1
+Carl Simon,Public Policy,2.9,5,67%,3.8
+Naomi Andre,Music,4,13,50%,2
+Sarah Rovang,Architecture,1,4,0%,4.5
+Judy Dyer,English,4.8,7,100%,1.9
+Chandra Alston,Education,4,2,50%,3
+Gesine Veits,Chemistry,4.6,5,100%,3.2
+Caroline Perry,Philosophy,4,1,0%,3
+John Rubadeau,English,5,50,100%,3.3
+Carmen Pelton,Music,3.8,2,0%,4
+Ayman Reda,Economics,5,1,100%,3
+Liza Levina,Statistics,3.9,11,100%,3.5
+Miles Kimball,Economics,1.7,80,0%,4.2
+Kathryne Bevilacqua,English,4,9,75%,3.6
+Xiuli Chao,Industrial Engineering,3.4,7,34%,2.7
+Netta Berlin,Classics,4.7,18,100%,2.9
+Corina Kesler,Comparative Literature,4.8,16,100%,2.6
+Julian Rosen,Mathematics,4.4,5,80%,3.4
+Michaela Zint,Natural Resources,3.1,20,50%,2.4
+Garrett Ryan,Classical Studies,4,4,50%,2.3
+Gregory Ariail,English,4.7,4,100%,3.5
+Donald Sells,Classics,3.4,36,86%,3.2
+Rachel Neis,History,3.4,12,100%,3.1
+Kwayera Davis,Astronomy,2.2,9,0%,3.1
+Roman Hryciw,Engineering,4.1,7,100%,3.4
+Richmond Thomason,Philosophy,1.6,14,0%,3.7
+Luis Sfeir,Sociology,3.3,3,50%,1.7
+Celeste Brusati,Art History,3.5,9,0%,2.5
+Andrew Shuman,Medicine,5,4,100%,3
+Lija Hogan,Information Science,4.2,4,100%,2
+Matthew Young,Biochemistry,3.9,3,100%,3.3
+Fred Peters,Philosophy,4.4,30,100%,3.4
+Ralf Spatzier,Mathematics,4.7,9,100%,2.2
+Boaz Slomka,Mathematics,3.4,7,80%,3.6
+Sarah Thomason,Linguistics,5,3,100%,1.7
+Linda Gregerson,English,3.9,19,50%,3.5
+Eric Kumpf,Engineering,4.8,8,100%,2.7
+Adrienne Jacaruso,English,3.7,5,100%,4
+Raymond Trievel,Biochemistry,2.7,12,100%,3.7
+Dwight Lang,Sociology,3.7,6,67%,3
+Sarthak Shukla,Industrial Engineering,5,1,100%,2
+John Mitani,Anthropology,4.2,103,63%,2.6
+Sara McClelland,Women's Studies,4.5,11,100%,2.1
+Kristin Nelson,English,5,1,100%,2
+E.J. Westlake,Dramatic Arts,3.7,18,67%,2.8
+Julia Hansen,English Language & Literature,5,7,100%,3.1
+Andrej Lenert,Chemical Engineering,5,4,100%,4
+Marshall Vance,Accounting,5,2,100%,3.5
+Elaine Gazda,Classics,4,1,100%,3
+Leigh Korey,Comparative Literature,5,3,100%,3
+Mert Pilanci,Electrical Engineering,3.5,2,50%,3.5
+Clive D'Souza,Industrial Engineering,2.1,11,0%,4.2
+Tsz Yan Ng,Architecture,1.3,8,0%,4.2
+Pedro Gomez,Spanish,4.2,45,100%,2.5
+Martin Walsh,Theatre & Dance,2.5,6,0%,1.5
+Lisa Nakamura,American Lng/Culture Institute,3,4,50%,3.3
+Allen Liu,Mechanical Engineering,3.9,4,100%,3.5
+Katherine Burson,Marketing,5,2,100%,2.5
+Derek Palacio,English Language amp Literature,4.5,2,100%,2
+Michael Lewis,Mathematics,5,1,100%,4
+Gian-Gabriel Garcia,Industrial Engineering,5,3,100%,2.3
+Julie Gruber,German,5,22,100%,1.8
+Jordan Boothe,Chemistry,5,2,100%,4
+Andrea Brown,Music,5,7,100%,1
+Melanie Tanielian,History,4,3,100%,2
+Anthony Meyer,Near Eastern Studies,4.7,3,100%,1
+Trisha Dowling,Writing,4.8,4,100%,2
+Robert Swedberg,Music,5,3,100%,1.7
+Christina Leech,Nursing,5,1,100%,3
+Amy Stern,Social Work,5,1,100%,3
+Anne-Katrin Roesler,Economics,2.5,4,50%,4.5
+Esther Angulo,Spanish,5,5,100%,1.8
+Tyler Gardner,Astronomy,5,1,100%,3
+Tiffany Vu,Marketing,5,2,100%,1.5
+Raymond Silverman,Art History,4,1,100%,2
+Matthew Countryman,History,3.4,42,29%,2.6
+Rodney Johnson,Engineering,2.5,29,50%,2.6
+Shahnaz Broucek,Business Administration,4,6,67%,1.3
+Charles Doering,Mathematics,4.7,5,100%,3.2
+Andrew Martin,University Courses,4.7,3,100%,2.3
+Nicole McCleese,English,4,2,50%,3
+Lorenzo García-Amaya,Spanish,4.8,10,100%,1.7
+James Svensson,Social Work,2,1,0%,2
+Avery Demond,Civil Engineering,3,7,100%,3.9
+Livia Woods,English,2.5,2,0%,4
+Nicholas Richie,English,3.5,2,50%,4
+Efrat Bank,Mathematics,2.8,9,20%,3.4
+Liang Qi,Materials Engineering,3.5,2,50%,3
+Theresa Brueggeman,Nursing,3.6,26,50%,3.8
+Nora Corrigan,English,5,1,100%,2
+Margo Kolenda,English,3,1,0%,3
+Mahta Moghaddam,Electrical Engineering,3.4,5,100%,3.4
+Demosthenis Teneketzis,Electrical Engineering,4.8,4,100%,3.2
+Zhixian Zhu,Mathematics,5,3,100%,2
+Deniz Selman,Economics,4.8,3,100%,3
+Mina Rais-Zadeh,Electrical Engineering,3.7,10,67%,3.3
+Colin Corrigan,Writing,4,3,67%,2
+Andrea Cardinal,Art,3.7,3,67%,4.3
+Austin Haag,Yiddish,2.3,3,67%,4
+Kim Winick,Electrical Engineering,3.4,26,84%,4.3
+Amaya Castillejo,Spanish,3,1,0%,2
+Maria Cruz Da Silvia Castro,Geology,2.8,4,0%,1.3
+Cynthia Fenske,Nursing,4.8,3,100%,3
+Lolita Hernandez,Creative Writing,4.4,4,100%,2
+Jeff Smith,Economics,4.6,15,67%,3.3
+Tina Louise,Social Work,5,2,100%,3.5
+Shawna lee,Social Work,5,2,50%,4
+Louis Nerry,English,1,1,0%,5
+Brent Martin,Chemistry,3,14,100%,3.8
+Eryn Rosenthal,Dramatic Arts,2,1,0%,3
+Svitlana Rogovyk,Russian,4.7,13,50%,2.8
+Diana Hubbard,Mathematics,5,2,100%,3
+Kris Klein Hernandez,American Studies,5,1,100%,3
+Trevor Hyde,Mathematics,4.9,47,100%,2.8
+Maria Robles,Spanish,4.5,2,100%,2.5
+Omolola Eniola-Adefeso,Chemical Engineering,3.3,21,67%,3.7
+Rocio Titiunik,Political Science,2,5,0%,3.8
+Meilu HO,Music,2.5,3,50%,2
+Andrew Schaug,Mathematics,2.5,2,50%,3.5
+Scott Tyson,Political Science,1,1,0%,2
+Regina Morantz-Sanchez,History,3.3,26,100%,3.3
+John O'Shea,Anthropology,4.5,10,50%,1.7
+Rita Chin,History,4,30,80%,2.7
+Wenliang Zhang,Mathematics,3,4,0%,3.5
+David Adrian,Computer Science,3,2,50%,3
+Dondi Ellis,Mathematics,4.5,18,100%,2.2
+Shenika Hankerson,English,5,1,100%,3
+Samantha Daly,Mechanical Engineering,3.7,15,34%,3.9
+Andre Brock,Communication Studies,2.4,6,0%,2.5
+Myungjun Yu,Mathematics,3.5,4,50%,2.8
+David Jacob,Naval Science,5,1,100%,3
+Thomas Wenisch,Computer Engineering,4.4,16,80%,2.9
+Britta Ager,Classics,3.5,15,67%,3.2
+Anita Norich,Judaic Studies,4.6,5,100%,3
+Vedat Arpaci,Mechanical Engineering,4.2,3,100%,3.7
+Rohan Kadakia,Mathematics,3.7,12,70%,3.8
+Andrew Lukefahr,Computer Science,4.5,8,100%,3.4
+Christopher Harding,Music,4.5,5,100%,4.4
+Thomas Powell,Social Work,2.4,3,0%,3.3
+Mieko Yoshihama,Social Work,4,1,100%,3
+Paul Dunlap,Biology,4.1,38,100%,3
+Leonardo Colombo,Mathematics,3.9,19,72%,2.9
+Dris Soulaimani,Arabic,5,1,100%,2
+Matthew Moser-Miller,English,3,1,100%,4
+Logan Woods,Political Science,4.5,2,100%,2.5
+Volker Sick,Mechanical Engineering,4.1,7,100%,3.9
+Joaquim Martins,Aerospace Studies,4,1,100%,5
+John Laird,Computer Science,4.5,7,100%,1.9
+Niedja Fedrigo,Portuguese,3.6,16,100%,1.7
+Ramanarayan Vasudevan,Mechanical Engineering,4.5,10,75%,4.1
+Kyle Smola,Biology,5,2,100%,2.5
+Luis Miguel dos Santos,Spanish,2.5,2,50%,4.5
+Shorya Awtar,Mechanical Engineering,4.5,2,100%,4.5
+Shima Nassiri,Business,4,1,100%,3
+Kevin Compton,Electrical & Comp. Engineering,4.5,37,67%,2.6
+Tomoko Masuzawa,Comparative Literature,2.6,17,50%,3
+Jennifer Park,Mathematics,3.9,14,50%,3.3
+Panos Papalambros,Engineering,5,1,100%,4
+Leah Bricker,Education,5,1,100%,3
+Gary Krenz,Philosophy,4.7,10,100%,1.6
+Al Franzblau,Public Health,2,2,0%,4.5
+Igor Markov,Computer Science,3.8,11,100%,3.6
+Kim Diaz,Computer Science,4,2,100%,1.5
+Timothy Bruns,Biomedical,5,1,100%,1
+Laurie Morgan,Business Operations,4.2,26,100%,3.1
+Susan Radzilowski,Social Work,5,2,100%,2
+Mike Spencer,Social Work,5,1,100%,3
+Petar Momcilovic,Electrical Engineering,3.5,9,0%,4.6
+Harry Kashdan,Comparative Literature,5,1,100%,4
+Sean Meehan,Kinesiology,3.3,16,100%,3.8
+Kristen Redd,Spanish,2.3,8,17%,3.8
+Fei Wen,Chemical Engineering,4.1,8,80%,3.6
+Alexander Zaitzeff,Mathematics,3.5,4,50%,3.5
+Yavor Stoev,Mathematics,3.5,2,50%,3.5
+"Patrice ""Pam"" Beddor",Linguistics,4.4,7,100%,3.3
+Irving Salmeen,Public Policy,4,7,60%,2.7
+Jason Lam,Social Work,4,2,100%,2.5
+Angélica Serna Jeri,Spanish,5,2,100%,2.5
+David Neuhoff,Electrical Engineering,4,2,50%,3.5
+Amanda Cote,Communication Studies,4.2,10,80%,3.5
+Annalisa Manera,Nuclear Engineering,2,1,0%,4
+Reed Coots,Statistics,5,1,0%,3
+Carla Grayson,Psychology,3.3,128,36%,2.2
+Grace Hobbs,English,5,4,100%,2
+Bogdan Epureanu,Mechanical Engineering,4.5,58,100%,2.9
+Aaron Barber,Computer Science,5,1,100%,2
+Pinaki Mazumder,Electrical Engineering,2.2,33,0%,3.7
+Aaron Berofsky,Music,4.8,2,100%,2
+Robert Fuller,Biochemistry,2.4,20,25%,3.7
+Umang Varma,Mathematics,4.5,2,100%,3.5
+Robert Najarian,Theater,5,1,100%,3
+Francis Choi,English,5,1,100%,3
+Andrea Brock,Classics,3.9,4,100%,3.8
+Lauren Sirota,English,5,1,100%,3
+Josefina Banales,Psychology,5,1,100%,3
+Baekjin Kim,Statistics,4,1,100%,3
+Benjamin Ireland,French,5,18,100%,2
+Christopher Poulsen,Geology,4.3,27,100%,2.7
+Jayati Lal,Sociology,3.1,5,100%,3.6
+Joseph Viscomi,History,3,2,100%,3.5
+Enrique Santo Tomas Garcia,Spanish,3.5,18,100%,4.1
+Anastassios Perakis,Industrial Engineering,1.1,8,0%,3
+Susan Gelman,Psychology,4.7,3,100%,2.3
+Howard Levinson,Mathematics,4.6,13,93%,3.4
+Jyotirmoy Mazumder,Mechanical Engineering,1,11,0%,4.1
+Gabrielle Regan,Biology,4.5,2,100%,4
+Brad Taylor,Museum Studies,4.2,15,100%,1.9
+Thomas Bothner,Mathematics,1.7,13,16%,4.9
+Udo Becker,Earth Science,5,1,100%,3
+Kristin Kuster,Composition,3,1,100%,1
+Yasin Abdul-Muqit,English,5,4,100%,2.5
+Evan Radeen,English Language amp Literature,5,1,100%,2
+Cathy Reischl,Education,5,1,100%,4
+Frank Yates,Psychology,2.5,9,0%,3.4
+Peter Scott,Mathematics,5,5,67%,3
+Evelyn Alsultany,American Studies,4.7,27,100%,2.3
+Takumi Murayama,Mathematics,5,2,100%,3.5
+Barb Hiltz,Social Work,5,2,100%,3.5
+Brandi Hughes,History,4.8,13,100%,2.1
+Stefanus Jasin,Business,4.5,8,100%,3
+Kristin McGuire,History,4,3,100%,3.3
+Ethan Menchinger,Near Eastern Studies,5,1,100%,3
+Lydia Soo,Architecture,3.5,21,60%,3.4
+Kelly Hirina,Dance,5,1,100%,1
+Benjamin Kuipers,Computer Science,2.3,12,0%,3.3
+Allison Kemmerle,Classical Studies,5,2,100%,3
+Russell Goward,Mathematics,2.5,3,100%,4.3
+Trent Silbaugh,Chemical Engineering,5,1,100%,4
+Brian Czajka,Kinesiology,3.7,3,0%,3.7
+Peter McIsaac,German,5,2,100%,3.5
+Richard Robertson,Materials Engineering,3.6,6,0%,2
+Paul Reschke,Mathematics,3.2,8,100%,3.9
+Bradford Kammin,English,3.7,3,100%,1.7
+Dennis Bernstein,Aerospace Studies,2.7,42,100%,3.5
+Nancy Hunt,History,1.9,12,50%,3
+Richard Cureton,English,2.2,40,100%,3
+Fanchen He,Mathematics,2,1,0%,4
+Anna Mapp,Chemistry,3.4,49,80%,3.5
+Shannon Cole,Psychology,5,1,100%,2
+Jarrod Hayes,French,3.5,7,0%,3.3
+Robyn D'Avignon,History,4.9,5,100%,2.8
+Helen Fox,Residential College,3,18,100%,2.9
+Danielle Zurcher,Chemistry,3,4,50%,3
+Leslie Rogers,Art,5,1,100%,4
+Arthur Kuo,Mechanical Engineering,2.9,11,0%,4
+Tyran Steward,History,4.7,9,100%,2.2
+Manuela Angelucci,Economics,3.2,15,0%,3.1
+Deborah Ross,Classics,4.5,17,100%,3.5
+Robert Lazarsfeld,Mathematics,4.3,4,100%,2
+Jonathan McLaughlin,History,4,4,75%,2.5
+Michael Newman,Mathematics,5,6,100%,3.3
+Brian Zikmund-Fisher,Health Education,3,1,0%,4
+Adrianne Musick,Kinesiology,4.5,2,100%,3.5
+Alon Nishry,Mathematics,1.3,3,0%,4
+Alexa Unruh,Biology,1.3,3,0%,2.3
+Donna Stroup,Epidemiology,1,1,0%,5
+Carmen Tovar,Spanish,2,2,0%,4
+Arlene Saxonhouse,Political Science,2.3,86,67%,4
+Serena Salloum,Education,5,2,100%,3.5
+Varuni Bhatia,Asian Studies,3.5,17,17%,2.4
+Justin Edmondson,Aerospace Studies,3.9,8,50%,2.5
+Anthony Waas,Aerospace Studies,3.9,13,50%,3.5
+Omar Yaghi,Chemistry,2.1,29,100%,3.4
+Alex Potts,Art History,3.7,7,0%,3.6
+Brandon Carter,Mathematics,5,4,100%,3.5
+Paul Peng,Women's Studies,3,2,100%,4
+Rita Loch-Caruso,Environmental Science,4,9,100%,2.7
+Diego Rodriguez,Mathematics,1.9,14,24%,4.6
+Aswin Punathambekar,Communication Studies,4.5,9,100%,2
+Ida Abdalkhani,Entrepreneurship,5,7,100%,3
+Qiaozhu Mei,Information Science,3.5,2,0%,3
+Ceren Budak,Information Science,4,1,100%,4
+Maris Vinovskis,History,4.3,49,100%,2.5
+Rebecca Manery,English,2,9,13%,3.3
+Vincenzo Binetti,Italian,4.9,8,100%,2.6
+Andreas Blass,Mathematics,3.5,12,0%,2.8
+Alena Moon,Chemistry,2.5,2,50%,3
+Tyler Pinter,Chemistry,4,1,100%,1
+Elizabeth Ela,Sociology,5,1,100%,2
+Jose Barbosa,Economics,2,1,0%,3
+Mary Lou Dorf,Engineering,2.5,154,17%,3.4
+Stewart Coles,Communication Studies,1.5,2,50%,3
+George Formicola,Italian,5,5,100%,2.8
+Phillip Akutsu,American Studies,3.1,12,0%,3.6
+Moses Lee,Entrepreneurship,4.5,2,100%,2
+Sari Van Anders,Psychology,4.7,8,100%,2.3
+Raymond De Vries,Sociology,4.5,4,100%,3.2
+Philip Deloria,History,4.6,21,100%,3
+Adam Fure,Architecture,1,1,0%,1
+Sumedha Rathnayake,Mathematics,4.2,10,50%,3.2
+Robyn Burnham,Ecology & Evolutionary Biology,3.3,9,50%,3.5
+Sherrie Kossoudji,Economics,2.8,62,40%,3.5
+Beatrice Vritsiou,Mathematics,1.9,9,100%,4.4
+Eric Martens,Microbiology,5,1,100%,3
+Janet Dunn,Anthropology,2,1,0%,3
+Rachel Barnard,Chemistry,2,28,15%,3.7
+Dawn Tilbury,Mechanical Engineering,4,9,0%,3.3
+Kat Finch,English,2,5,20%,4
+Fernando Carreon,Mathematics,4.9,34,100%,2.9
+Baleja Saidi,English,2.2,4,0%,3.8
+Anna Kirkland,Women's Studies,3,40,67%,3.6
+Logan Scherer,English,4.3,3,100%,3.7
+Jinniao Qiu,Mathematics,4.1,5,0%,3
+Luming Duan,Physics,3.8,4,50%,3
+Hubert Rast,German,3.8,3,100%,2.3
+Wei Chen,Health Education,3,1,100%,2
+Patricia Bonfil,Spanish,4.5,12,100%,2.4
+Laura Herbert,Spanish,4.7,3,0%,2
+Wendy Gutierrez-Tashian,Spanish,4.5,2,100%,4
+Victor Rodriguez-Periera,Spanish,5,1,100%,3
+Samantha Nemkin,Geology,5,1,100%,2
+Leah Robinson,Kinesiology,1,1,0%,4
+Kyle Lady,Computer Science,4,1,100%,4
+Roman Vershynin,Mathematics,3.8,4,100%,3.2
+Benjamin Winger,Ecology Evolutionary Biology,4.5,2,100%,3.5
+Sarah Kitchen,Mathematics,3.6,15,67%,3.3
+Stuart Soroka,Communication Studies,3.9,6,0%,3.2
+Dena Goodman,Women's Studies,2,32,67%,3.8
+Jeffery Lagarias,Statistics,3.2,7,100%,3.9
+Thomas Trautmann,History,2.8,10,100%,2.3
+Maria Aarnio,Philosophy,4.8,3,100%,2.7
+Carl Cohen,Philosophy,3.3,23,100%,3.4
+Philip Hughes,Astronomy,4.2,6,100%,2.7
+Arun Agrawal,Natural Resources,2.1,4,0%,3.7
+Lauren Prastien,English,4,7,100%,3.4
+Daniel Ferris,Kinesiology,3.5,6,100%,3.3
+Sherri Smith,Art,4.5,5,100%,3.2
+Mark Saper,Biochemistry,2,14,0%,4.1
+Brendan Pawlowski,Mathematics,3.5,6,100%,3.5
+Anton Lukyanenko,Mathematics,4.2,4,100%,3.2
+Carmel O'Shannessy,Linguistics,3.9,17,100%,2.2
+Maria Esther Blanco,Spanish,4.5,8,100%,2.5
+Erin Cech,Sociology,5,4,100%,3
+Sandrine Daurat,Mathematics,5,1,100%,4
+Goker Aydin,Industrial Engineering,4,10,100%,2.8
+Mihir Bala,Dance,2.5,2,100%,3.5
+Valenta Kabo,Political Science,4,1,100%,3
+Reuven Lehavy,Accounting,1,1,0%,3
+Ruth Scodel,Classics,2.9,41,0%,3.1
+Santiago Colas,Comparative Literature,4,23,100%,1.7
+Nancy Benovich-Gilby,Information Science,3.7,3,100%,3.3
+Timothy Scott,Chemical Engineering,4.4,16,50%,4.3
+William Campbell,Music,4,4,0%,4.2
+Jim Beitler,English,4.3,6,100%,3.3
+Rima Hassouneh,American Studies,3.5,9,100%,3
+Robin Queen,Linguistics,4.4,28,100%,1.9
+Alexander Aguayo,English,3,1,0%,5
+Yuchen Zhang,Mathematics,3.1,10,34%,4
+Bill Vanderwill,Social Work,3.7,3,100%,2.3
+Kathy Seurynck,Nursing,4.5,5,0%,2
+Karen Markey,Information Science,4.3,2,100%,4
+Gabor Orosz,Mechanical Engineering,1.9,47,100%,4.7
+Kwoon Wong,Biology,4.5,9,100%,3.2
+Sophia Brueckner,Art,4,6,67%,3
+Sarah Mass,English,5,1,100%,3
+Patrick Meehan,Social Work,3,1,0%,2
+Shira Gelaki,Mathematics,2,2,50%,2.5
+Daniel Gilbert,Music,4.2,8,100%,2.7
+Logan Lewis,Economics,5,1,100%,3
+Matthew Brown,Business Administration,5,1,100%,3
+Joseph Horton,English,4.8,23,100%,2.9
+Abduallah Alshelahi,Industrial Engineering,5,1,100%,2
+Gabriel Horowitz,Spanish,3.4,5,0%,3
+Martha Schulte-Nafeh,Not Specified,2.5,18,0%,4
+Kristin Klein,Pharmacy,1,1,0%,4
+Rachel Best,Sociology,4.5,2,100%,3
+Joseph Damiani,Computer Science,5,7,100%,2.1
+Mark Banaszak Holl,Chemistry,2.8,14,0%,3.5
+May Farhat,Chemistry,3,14,100%,3.6
+Jason Young,Architecture,2.3,6,100%,3.5
+David Goluskin,Mathematics,4.6,20,100%,3
+Emily Shuman,University Courses,4.9,4,100%,1.3
+Dan Zitnik,Arabic,4.8,2,100%,2.5
+Diane Owen Hughes,History,1.9,10,0%,3.4
+Joseph Marker,Mathematics,4.1,7,100%,3.3
+Amrita Dhar,English,1.9,7,50%,4
+Gregory Muller,Mathematics,4.5,3,100%,3.3
+Robert Russell,Writing,4.8,2,100%,2
+Victoria Johnson,Sociology,4.2,8,0%,3.3
+Carol Ann Pitcairn,Chemistry,4.3,3,67%,3
+Daniel Forger,Mathematics,4,7,100%,2.9
+Lilia Cortina,Psychology,4.2,21,100%,2.3
+Eleonore Faber,Mathematics,3.4,9,67%,3.6
+Kiyoteru Tsutsui,Sociology,4,1,100%,3
+Hilary Levinson,English,4.9,4,100%,2.8
+Christopher McCormick,English,4,1,0%,4
+Pramod Reddy,Mechanical Engineering,4.7,7,100%,3.3
+Kathryn Heinze,Sports Management,4.3,2,100%,3
+Revolver Ocelot,Russian,5,1,100%,4
+Prabal Dutta,Computer Science,2.6,4,100%,2.5
+Melinda Miller,Economics,1.3,3,0%,4
+Sabrina Righi,Italian,4.3,3,100%,2.7
+Lindsay Champion Ahalt,English,5,2,100%,3
+Jack Craig,Art,5,1,100%,3
+Irina Aristarkhova,Art,5,1,100%,1
+John Granzow,Music Performance,5,1,100%,3
+Grant Mandarino,Art History,5,1,100%,3
+Jadwiga Sipowska,Chemistry,3.2,165,0%,3.5
+Edward Rothman,Mathematics,3.3,31,67%,2.2
+Ralph Story,Comprehensive Studies,4.2,12,100%,1.6
+Mark Mizruchi,Sociology,4,11,100%,2.9
+Santiago Schnell,Physiology,4.8,9,100%,2.7
+Boris Babic,Philosophy,5,1,100%,3
+Arvind Atreya,Mechanical Engineering,1.9,23,0%,4.3
+Yael Statman,Hebrew,4.3,3,0%,2
+Jerome Lynch,Civil Engineering,4.8,18,100%,3.2
+Ashwath Rabindranath,Mathematics,3.9,5,100%,4
+Lewis Morgenstern,Psychology,5,1,100%,2
+Nakhiah Goulbourne,Aerospace Studies,2.9,13,100%,3.4
+Merita Seferi,Biology,1,1,0%,4
+Zachary Hallock,Classical Studies,5,4,100%,2
+Michael Gordon,Entrepreneurship,1,1,100%,3
+James Devery,Chemistry,3.5,6,100%,3.7
+Katarina Borer,Kinesiology,2,13,0%,3.5
+Isacco Piccioni,Finance,2.6,5,0%,3.2
+Courtney Cogburn,Psychology,3.5,3,100%,4.3
+Rebecca Sodervick,Mathematics,5,2,100%,3.5
+Domenic DeSocio,German,5,1,100%,2
+Catherine Badgley,Ecology & Evolutionary Biology,3.7,9,100%,2.6
+Ana Fernandez,Art,2.5,3,50%,3.3
+Frances Wang,American LngCulture Institute,3.7,3,67%,3
+David Fitzpatrick,History,4.2,25,100%,3.7
+Gina Balibrera,English,3.1,4,0%,2.8
+Rudi Lindner,History,3,37,0%,3.3
+Yueh-Ju Lin,Mathematics,3.9,16,100%,2.9
+Debra Horner,Public Policy,5,1,100%,3
+Barry Rabe,Environmental Science,4.5,13,100%,2.4
+Paul Duffy,Anthropology,2.7,7,100%,4.3
+Michael Wellman,Engineering,3.2,24,100%,3.2
+Dragomir Radev,Electrical Engineering,3.9,4,100%,2.8
+Paul Courant,Public Policy,3.8,2,100%,2
+Albana Shehaj,Political Science,5,2,100%,4
+Ian Hawkins,Communication Studies,5,1,100%,2
+Kristen Roupenian,English,5,1,100%,3
+Mary Kelley,History,4.8,2,100%,2
+William Fink,Biology,4,22,100%,2.7
+Paul Barron,English,4.4,21,100%,2.9
+Neslihan Uler,Economics,2.8,15,100%,3.7
+John Speth,Anthropology,4.3,13,100%,1.9
+Henry Greenspan,Residential College,4.5,4,100%,2.2
+Meng Li,Accounting,2,1,0%,5
+Shuang Miao,Mathematics,3.9,5,0%,3.2
+Jonathan Demb,Biology,4.2,7,100%,3.1
+Nyambura Mpesha,African-American Studies,3,3,100%,2.7
+Nancy Thayer,Art,4.7,10,100%,3
+Victor Li,Civil Engineering,4,2,100%,2.5
+Nikolaos Katopodes,Civil Engineering,3.4,8,100%,2.6
+James Annand,Chemistry,5,2,100%,2.5
+Lincoln Faller,English,3.5,23,0%,2.9
+Milton Curry,Architecture,2,1,0%,5
+Gabrielle Hecht,History,4.2,12,100%,3.4
+Punya Satpathy,Mathematics,1.3,2,0%,4.5
+Jeremy Hoskins,Mathematics,5,1,100%,4
+Nikos Chronis,Mechanical Engineering,5,1,100%,3
+Nils-Hennes Stear,Philosophy,4.2,3,100%,3
+Alberto Garcia Mendoza,Spanish,4,10,100%,2.5
+Rachel Karpman,Mathematics,1.8,8,0%,3.9
+Paul Edwards,Information Science,2.8,9,0%,3.3
+Aaron Leanhardt,Physics,5,10,100%,3.3
+William (Bill) Lanen,Business Administration,5,3,100%,2.3
+Elisha Renne,Anthropology,3.6,24,100%,2
+Samuel Esarey,Chemistry,3,2,0%,4.5
+Alex Ketchum,Chemistry,4.3,8,50%,3.2
+Rohit Rana,Languages,4.8,3,100%,2
+Daniel Johnson,Literature,3,1,100%,3
+Lauren Johnson,Literature,3,1,100%,3
+Yuhang Wang,Information Science,1.6,3,0%,4.7
+Janet Gerson,Economics,3.8,151,100%,3.3
+Morton Brown,Mathematics,4,1,100%,4
+Jeff Degraff,Business,1,1,0%,4
+Judith Daubenmier,American Studies,3.1,10,0%,1.5
+Emma Garrett,Women's Studies,4,6,100%,2.5
+Rebecca Huffman,English,3,3,0%,4.3
+Christian Lastoskie,Civil Engineering,3,12,100%,3.3
+Zheng Huang,Mathematics,4.7,22,100%,2.1
+Maximillian Alvarez,Comparative Literature,4.8,3,100%,3
+Sofia Merajver,Epidemiology,3.8,2,0%,2.5
+Ellen Arruda,Mechanical Engineering,2.5,24,0%,3.9
+Sean Silver,English Language & Literature,4.1,30,100%,2.8
+James Tate,Architecture,4.5,4,100%,2.7
+Kyle Frisina,English,3.9,3,100%,4
+Selin Merdan,Industrial Engineering,1.5,3,0%,2.7
+Frank Maple,Social Work,3.9,6,100%,2
+Timothy Cordivae,Social Work,5,1,100%,4
+Yaoyun Shi,Computer Science,2,44,100%,4.7
+Trachette Jackson,Mathematics,3.9,5,100%,3.4
+Ali Hammoud,Chemistry,5,1,100%,3
+Hanae Jonas,English Language Literature,5,1,100%,2
+Haiqing Yin,Chinese,4.8,20,100%,2.1
+Jennifer Lindsay,Psychology,2.8,11,100%,3.5
+Matthew Hicks,Electrical Comp. Engineering,4.8,6,100%,2.7
+Jan-Henrik Andersen,Art,2.9,7,100%,4.3
+Brendon Beede,Health Administration,4,1,100%,4
+Ahlam Musa,Arabic,4.5,2,100%,3
+Karen Guerin,Movement Sciences,2.8,2,N/A,2.5
+Orie Shafer,Biology,3.9,17,N/A,3.2
+Shaun McRae,Economics,4.4,6,N/A,3
+Jason Martz,Mechanical Engineering,5,3,N/A,2.7
+Photios Ioannou,Civil Engineering,4.3,7,N/A,2.9
+Per Wickstrom,Management,4.1,9,N/A,2.1
+Jason Deleon,Anthropology,4.9,9,N/A,1.4
+James Breck,Environmental Science,3.9,4,N/A,2.3
+Chris Gerben,English,4.4,6,N/A,2.5
+Vijay Nair,Statistics,3.4,4,N/A,3.3
+Timothy Green,English,4.9,5,N/A,2
+Almantas Galvanauskas,Electrical Engineering,3.8,2,N/A,2
+Emily Shafron,Accounting,3.5,1,N/A,3
+James Diana,Natural Resources,4.1,36,N/A,2.7
+Robert Walker,Mathematics,2,1,N/A,2
+Hugh Aller,Astronomy,2.4,36,N/A,2.6
+Rodrigo Toromoreno,Spanish,2.8,3,N/A,4
+Francois Monard,Mathematics,4.5,1,N/A,3
+Tara Dosumu Diener,History,3.5,1,N/A,2
+Ozge Korkmaz,Anthropology,4.8,3,N/A,2.3
+Mary Renda,Spanish,5,2,N/A,2.5
+Alice Telesnitsky,Microbiology,3.5,1,N/A,4
+Volker Elling,Mathematics,2.7,11,N/A,2.9
+Nora Evans,Mathematics,5,2,N/A,2
+Thomas Venable,Statistics,2.5,153,N/A,2.9
+Christopher Monk,Psychology,4.6,21,N/A,1.5
+Bethany Moore,Microbiology,4.4,5,N/A,2.2
+Susan Thompson,Art,3.2,3,N/A,3
+Hugh Cohen,Film,3.8,40,N/A,2.7
+Arianne Abela,Music,5,3,N/A,1.3
+JP Sheehan,Aerospace Studies,3.3,2,N/A,2
+Christian Keller,Mathematics,3,1,N/A,1
+Susan Waltz,Public Policy,4.3,4,N/A,2.5
+Jiseung Kim,Linguistics,2,1,N/A,4
+William Keyserling,Industrial Engineering,4.8,3,N/A,3
+Karen Frazier,Spanish,5,2,N/A,1
+Etienne Charriere,French,3.5,1,N/A,2
+Matthew Plumlee,Industrial Engineering,4,1,N/A,2
+John Halloran,Materials Engineering,3.8,10,N/A,2.3
+Hannah Tuson,Chemistry,3.8,8,N/A,3.1
+Laura Gultekin,Nursing,5,1,N/A,5
+Stephanie Rowley,Psychology,3.5,27,N/A,2.2
+Charles Cain,Biomedical,2.8,18,N/A,2.6
+Damian Wassel,Philosophy,5,5,N/A,2.2
+Matthieu Dupas,French,4.8,2,N/A,2
+Ka Ip,Psychology,4.5,1,N/A,3
+Edward Goldman,Women's Studies,5,1,N/A,1
+Matt Stevenson,Mathematics,5,1,N/A,3
+Gerald Hills,Public Policy,5,1,N/A,1
+Manuel Gnann,Mathematics,1,1,N/A,5
+Jamie Rodriguez-Matos,Spanish,3.6,10,N/A,2.3
+Jean Hebrard,History,4.9,4,N/A,1.5
+Allyson Yankle,Political Science,1.3,3,N/A,4.3
+Eric Johnsen,Mechanical Engineering,3.9,7,N/A,3.1
+John Kuwada,Biology,3.2,23,N/A,3.8
+James Chaffers,Architecture,4.2,7,N/A,3.4
+Amira Halawah,Psychology,4.8,2,N/A,2
+Richard Tillinghast,English,3.1,8,N/A,3.3
+Martha S. Jones,African-American Studies,3.5,12,N/A,2.9
+Scott Weissman,Social Work,4.4,8,N/A,2.1
+Dan Fisher,Social Work,4.9,4,N/A,2.8
+Adeline Koh,Comparative Literature,3.5,3,N/A,2.3
+Natalie Colabianchi,Kinesiology,4.5,1,N/A,2
+Pierre Poudeu,Materials Engineering,1.9,4,N/A,2
+Joanna Mirecki-Millunchick,Materials Engineering,3.6,14,N/A,2.4
+Leslie Pincus,History,4.6,11,N/A,2.5
+L. Jay Guo,Electrical Engineering,2.4,14,N/A,3
+Julia Lippman,Communication Studies,5,5,N/A,2.4
+Leigh Saris,Anthropology,5,1,N/A,2
+Richard Canary,Mathematics,5,1,N/A,2
+Anna Gilbert,Mathematics,2.2,11,N/A,3.5
+David Meyer,Psychology,4.4,9,N/A,1.4
+Sharon Marquart,French,4.9,4,N/A,3.5
+Francesca Minonne,Italian,4.5,2,N/A,3
+David Smith,Mathematics,5,1,N/A,3
+David Maber,Accounting,5,1,N/A,1
+Matthew Masarik,Mathematics,1,1,N/A,5
+Mary Putman,Astronomy,3.9,9,N/A,1.8
+Shelie Miller,Environmental Science,4.3,12,N/A,1.5
+H. Scott Fogler,Chemical Engineering,2.4,6,N/A,3.7
+James Crowfoot,Environmental Science,4.4,17,N/A,2.2
+Gregory Saldana,Architecture,1.5,3,N/A,3
+Ray Van Dam,History,4,34,N/A,2.4
+Jonathan Ring,Political Science,3.8,3,N/A,3.7
+Jessica Hahn,Theater,2.1,5,N/A,4.8
+Amy Pistone,Classical Studies,5,1,N/A,2
+Joy Collman,Spanish,3.8,18,N/A,2.4
+Adam Stinchcombe,Mathematics,3.1,7,N/A,4.3
+Madhav Deshpande,Asian Studies,3,18,N/A,2.8
+Ryan Eustice,Naval Architecture,4.3,4,N/A,4.3
+Kevin Schreve,Mathematics,5,1,N/A,4
+Hugh Montgomery,Mathematics,1.9,32,N/A,3.8
+Susan Murphy,Statistics,3.9,10,N/A,3.3
+Michael Benson,Engineering,4.9,16,N/A,1.9
+David Renardy,Mathematics,4.6,8,N/A,2.5
+Daniel Ackerberg,Economics,4.6,5,N/A,2.2
+Thomas Schriber,Business,5,1,N/A,1
+Silvio Savarese,Electrical Engineering,3.3,2,N/A,3.5
+Timothy Rhoades,Industrial Engineering,4.5,1,N/A,4
+Stephen Rand,Electrical Engineering,2.8,16,N/A,2.9
+Xiaoyang Harry Li,Mathematics,2.6,4,N/A,3.5
+Sijue Wu,Mathematics,3.2,5,N/A,3
+Josh Berg,English,4.5,1,N/A,3
+Andrew Shryock,Anthropology,3.9,98,N/A,2.5
+Juan De Los Santos Plata,Spanish,3.8,49,N/A,2.5
+Jason McCormick,Civil Engineering,5,6,N/A,1.8
+Andrew Morgan,Computer Science,3.8,5,N/A,3.6
+Allan Stam,Political Science,3.6,34,N/A,3.4
+Zvi Gitelman,Political Science,4.5,25,N/A,4.4
+Alexandra Stern,English,3.4,5,N/A,3
+Ugo Troiano,Economics,2.5,2,N/A,3
+Jules Metcalf-Burton,Mathematics,1,1,N/A,5
+Sharon Pomerantz,English,3.9,34,N/A,3.7
+Laurence Goldstein,English,3,12,N/A,2.8
+Jennifer Yim,Not Specified,3.2,10,N/A,2.7
+Chad Burrow,Music,5,1,N/A,4
+Hoda Bandeh-Ahmadi,Anthropology,1.5,1,N/A,4
+Daniel Ramirez,Religion,3,1,N/A,2
+James Burnstein,Film,3.9,13,N/A,3.3
+Daniel Drucker,Philosophy,4.3,2,N/A,3
+Matthew Durham,Mathematics,1.3,2,N/A,4.5
+Emily Speakman,Industrial Engineering,5,1,N/A,2
+Michael Atzmon,Nuclear Engineering,2,1,N/A,3
+Arvind Venkataraman,Biology,5,2,N/A,1
+Josh Van Zak,Biomedical,5,7,N/A,2.9
+Chris Sullivan,Economics,4,4,N/A,3.5
+Reuben Miller,Social Work,4,2,N/A,2.5
+Markus Mobius,Information Science,2.5,1,N/A,4
+Shuichi Takayama,Biomedical,1,7,N/A,4.6
+Kai Rajala,Mathematics,2.7,3,N/A,3.7
+Ha Nul Jun,Asian Studies,5,1,N/A,2
+Biza Sompa,Dance,5,1,N/A,1
+Megan Berkobien,Comparative Literature,3.5,2,N/A,4
+Linchun Chen,Economics,1,1,N/A,4
+Santhadevi Jeyabalan,Biology,4,25,N/A,3.4
+Adam Mazel,English,3.6,8,N/A,4
+Emily Shearer,English,3.5,2,N/A,3
+Gopal Prasad,Mathematics,3.1,13,N/A,3.2
+Pedro Acosta,Mathematics,4.9,12,N/A,2.7
+Perry Silverschanz,Psychology,2.1,6,N/A,3
+Iain Boyd,Aerospace Studies,5,5,N/A,2.2
+Tad Schmaltz,Philosophy,4.5,4,N/A,3.5
+Dan Frazier,English,4.5,4,N/A,2.8
+Karl Gaudyn,Literature,3.4,4,N/A,1.8
+Cassandra Casey Otemuyiwa,English,4,1,N/A,2
+Jill Darling,Writing,4.5,1,N/A,2
+Richard Cazier,Accounting,3,1,N/A,3
+Dale Ulrich,Kinesiology,4.2,6,N/A,1.7
+Josh Garfinkel,English,5,1,N/A,2
+Dina Karageorgos,English,4.6,6,N/A,3.2
+Jason Geary,Music,3.9,7,N/A,2.9
+Ahmad Hider,Chemistry,5,4,N/A,1.5
+Ryan Kellogg,Economics,4.5,3,N/A,2.7
+Michael Curran,Kinesiology,2,1,N/A,5
+Kenneth Warner,Public Health,4.5,16,N/A,2.5
+Jeffrey Hutsler,Psychology,4.8,7,N/A,2.6
+Cordelia Zukerman,English,4.5,4,N/A,2.3
+Jennie Cain,German,4.9,4,N/A,2.8
+Andy White,Anthropology,4.3,2,N/A,2.5
+Thomas Moran,Architecture,3.5,1,N/A,3
+Seth Ellis,Art,4.6,9,N/A,3
+Aaron Goldstrohm,Biochemistry,4.1,7,N/A,3.3
+Doron Lamm,Hebrew,4.5,6,N/A,2.7
+Tina Ballon,English,4.8,5,N/A,1.6
+Ryan Hughes,Classical Studies,4,4,N/A,3.3
+Montatip Krishnamra,Languages,5,2,N/A,1
+Hannah Webster,English,4,1,N/A,1
+Maria Morillo,Spanish,3.3,20,N/A,3.6
+Rob Van Der Voo,Geology,3.4,17,N/A,2.5
+Jamie Jones,English,4.7,6,N/A,2.3
+Ali Ekhteyar,Foreign Languages,4.7,3,N/A,1.3
+Freda Herseth,Music,4.8,3,N/A,2.3
+Pamela Goodacre,English Language & Literature,4.3,3,N/A,1.7
+Marya Green-Mercado,Spanish,4.3,5,N/A,2.6
+Yilun Wu,Mathematics,3.8,3,N/A,3.3
+Bobbi Low,Natural Resources,3.2,13,N/A,3.3
+Juanita Bernal,Spanish,3,2,N/A,3.5
+Michelle McClellan,History,3.3,31,N/A,2.5
+Nicole Hultgren,Sports Management,3.8,15,N/A,2.7
+Bogdan Vioreanu,Mathematics,4.9,8,N/A,2.8
+Patricia Gurin,Psychology,4.5,11,N/A,1.9
+Jim Mourey,Marketing,5,3,N/A,2.7
+Andrew Kirshner,Music Performance,5,1,N/A,2
+J. Wayne Jones,Materials Engineering,3.4,9,N/A,3.8
+Ashley Schmeling,Psychology,5,1,N/A,3
+Patricia Olynyk,Fine Arts,3.5,4,N/A,3.8
+Elizabeth Moje,Education,3.9,14,N/A,2.9
+Kelly Maxwell,Psychology,4,6,N/A,1.7
+Jeffrey MacKie-Mason,Information Science,3.4,10,N/A,3.4
+Frank Kelderman,Not Specified,4.5,2,N/A,2.5
+John Kelly,Mathematics,4.5,1,N/A,3
+Kerstin Barndt,German,3.8,4,N/A,2.8
+Soo Rieh,Information Science,2.3,12,N/A,1.9
+Athena Kolbe,Political Science,4.7,11,N/A,4.3
+Federico Pous,Spanish,3.9,10,N/A,2.4
+Derek Posselt,Engineering,4.5,1,N/A,2
+Liliana Naydan,English,5,4,N/A,2.8
+Ramesh Dasudevan,Mechanical Engineering,4.5,1,N/A,3
+Christie Nordhielm,Business Administration,4.3,5,N/A,2.8
+Sabina Perrino,Italian,4.7,21,N/A,2.3
+Matías Beverinotti,Spanish,4.5,1,N/A,1
+Francis Blouin Jr,History,2.3,3,N/A,3
+Dong Wang,Mathematics,1.8,3,N/A,3.3
+Kai-Uwe Kuhn,Economics,1.8,64,N/A,4.2
+Jeffrey Lu,Electrical Engineering,5,1,N/A,4
+Eric Schwartz,Marketing,4.8,2,N/A,3
+Jesua Casida,Nursing,2.5,4,N/A,4.5
+Terri Soltis,Nursing,4.5,1,N/A,2
+Jin LI,Anthropology,5,2,N/A,1.5
+Jason Wright,American Studies,3.6,10,N/A,1.3
+Ethan Kross,Psychology,4.7,24,N/A,2.2
+Brendan Fay,Art History,4.4,16,N/A,2.3
+Prash Naidu,Anthropology,4.7,3,N/A,3.7
+Bob Bain,Education,2.8,2,N/A,3.5
+Manabu MacHida,Mathematics,3.2,8,N/A,3.8
+Ashwini Aroskar,Mathematics,4,15,N/A,2.9
+Harry D'Souza,Mathematics,3.7,47,N/A,3.7
+Katy Peplin,Film,5,1,N/A,1
+Mark Van Oyen,Industrial Engineering,1.2,3,N/A,3.3
+Katta Murty,Industrial Engineering,5,1,N/A,4
+Brad Bushman,Psychology,3.9,79,N/A,2.5
+Gene Laskowski,English,3.4,53,N/A,3.8
+Georg Essl,Computer Science,4.5,2,N/A,2.5
+Rudra Kafle,Biophysics,5,1,N/A,3
+Erika Almenara,Spanish,4.5,6,N/A,2.2
+Solange Munoz,Residential College,3.9,5,N/A,3.4
+Perry Kulper,Architecture,5,1,N/A,4
+Francis Chung,Mathematics,5,1,N/A,1
+Ming XU,Environmental Science,3.2,3,N/A,2.3
+Trevor Kilgore,History,4.1,7,N/A,3.1
+Ja'naysha Hamilton,Mathematics,4,1,N/A,4
+Adeeba Talukder,English,5,1,N/A,2
+Jeff Swindle,Sociology,1,2,N/A,5
+Michael Khoury,Mathematics,4.4,33,N/A,3
+Dennis Finseth,Not Specified,4.5,2,N/A,1.5
+Shannon Winston,Comparative Literature,5,1,N/A,2
+Meghan Breen,Chemistry,4.8,5,N/A,3.4
+Arthur Greene,Music,5,6,N/A,3.3
+Tapha LY,French,4.3,8,N/A,2.9
+Scott McLean,Kinesiology,4.4,10,N/A,2.8
+Helene Neu,French,3.8,18,N/A,4.1
+Jochen Schacht,Biochemistry,4.1,7,N/A,3.4
+Rory Attwood,English,4.5,1,N/A,1
+David Wright,Accounting,4.9,5,N/A,2.2
+Raj Arunachalam,Economics,4.3,8,N/A,3
+James Wight,Civil Engineering,4.4,7,N/A,3.6
+Jamie Philips,Electrical Engineering,4.1,18,N/A,2.4
+Esther Newton,American Studies,3.3,28,N/A,2.3
+Kenneth Mikolowski,Residential College,4.6,10,N/A,1.3
+Esther Wertz,Chemistry,2,5,N/A,3.6
+Lizz Huntley,Near Eastern Studies,5,2,N/A,2.5
+Ryan Reich,Mathematics,2.7,6,N/A,4
+James Forbes,Aerospace Studies,5,3,N/A,3
+Benjamin Graham,Classics,4.5,11,N/A,3.3
+Assaf Zimring,Economics,3.8,12,N/A,3.3
+Eileen Pollack,English,3.7,18,N/A,3.3
+Jeremy Fox,Economics,1.6,6,N/A,4
+Joel Smoller,Mathematics,1.7,20,N/A,3.7
+Lisa Jong,English,2.5,1,N/A,4
+Pablo Soberon Bravo,Mathematics,4.5,10,N/A,3
+Lutz Killian,Economics,2,6,N/A,3.7
+Robert Okopny,Sports Management,3.6,4,N/A,3
+Utku Suleymanoglu,Economics,3.4,8,N/A,3.8
+Trevor King,Art,4.8,2,N/A,2.5
+Aynur Bulut,Mathematics,2.2,26,N/A,3.2
+Henry Wright,Anthropology,4.3,7,N/A,2.6
+Gerardo Fernandez-Salgueiro,Linguistics,4.3,3,N/A,2.3
+D'Anne Witkowski,English,4.4,14,N/A,3.4
+Rebecca Scherm,English,4.5,13,N/A,3.5
+Beth Genne,Residential College,3.3,12,N/A,2.5
+Mary Beckman,English,4.3,4,N/A,2.8
+Noah Gardiner,African-American Studies,4,3,N/A,2
+GU Wang,Mathematics,4.8,2,N/A,2
+Warren Hecht,Residential College,3.9,14,N/A,1.5
+Maryline Hartman,French,4.2,10,N/A,2.9
+Alina Clej,French,1.7,31,N/A,2.2
+Patricia Simons,Art History,4.1,14,N/A,2.6
+Morgan Brown,Mathematics,2.9,7,N/A,3.6
+Alexandra Hoffman,English,4,4,N/A,2.5
+Kerianne Tupac,Theater,2.4,5,N/A,3
+Leslie Hollingsworth,Social Work,3.8,3,N/A,3
+Tina Botts,Philosophy,3.5,2,N/A,3.5
+Sarah Sutter,Residential College,5,2,N/A,1.5
+Juan Carlos Santos,Spanish,3.7,3,N/A,3
+James Hines,Public Policy,4.4,11,N/A,3
+Chris Berk,Anthropology,4,3,N/A,1.3
+Jacob Songsore,African-American Studies,2,4,N/A,3
+Lionel Beasley,English,1.8,2,N/A,3
+Pascal Massinon,History,4.5,2,N/A,2
+Katie MacDonald,Art,5,4,N/A,1.8
+Francesca Gandini,Mathematics,3.4,4,N/A,2.8
+Shifra Reif,Mathematics,3.4,19,N/A,2.8
+Jonathan Levine,Urban Planning,4,1,N/A,3
+Jasprit Singh,Electrical Engineering,1.4,21,N/A,4.8
+Kayse Maass,Industrial Engineering,4.3,4,N/A,2.3
+Alex Leaf,Mathematics,4.8,3,N/A,3
+Julia Bourg,Biophysics,5,2,N/A,3.5
+Eric Rabkin,English,3.2,60,N/A,3.5
+Kamal Mroue,Chemistry,4.4,7,N/A,2.1
+Dustin Ross,Mathematics,5,13,N/A,3.3
+Jeremy Gibson,Computer Science,4.3,3,N/A,3
+Carolyn Dean,Mathematics,1.8,41,N/A,3.3
+Luke Stevens,Engineering,5,2,N/A,3.5
+Yusufcan Masatlioglu,Economics,2.8,5,N/A,4.6
+Leseliey Welch,Women's Studies,3.8,3,N/A,1.7
+Angelica Benito,Mathematics,3.8,3,N/A,3
+Elizabeth Peckham,Psychology,3.8,3,N/A,3
+David Winter,Psychology,2.8,45,N/A,3.2
+Marcia Inhorn,Anthropology,4.4,6,N/A,2
+Marshal Shlafer,Pharmacology,4.3,20,N/A,3.3
+Deanna Birdyshaw,Education,2.8,4,N/A,2.8
+Barry Dunietz,Chemistry,2.5,40,N/A,3.5
+Feng Rong,Mathematics,1,1,N/A,5
+Robin Means Coleman,Communication Studies,3.2,8,N/A,2.8
+Paul Anderson,American Studies,3.2,16,N/A,4.3
+Benjamin Linowitz,Mathematics,4.6,7,N/A,2.3
+Serhiy Kozak,Finance,3,4,N/A,3
+Molly Parsons,English,4,4,N/A,2.3
+John Stembridge,Mathematics,4.5,15,N/A,2.3
+Anna Mester,Spanish,3.8,3,N/A,2.7
+Eric Michielssen,Electrical Engineering,2.9,7,N/A,3.6
+Taylor Haynes,Chemistry,3.8,3,N/A,4.3
+Alexandre Caze,Mathematics,4.5,4,N/A,3
+Robert Beck,Engineering,3.6,8,N/A,2.8
+Melvin Williams,Anthropology,2,14,N/A,2.1
+Jerry Blackstone,Music,4.8,12,N/A,3.2
+Scott Kurashige,History,2.2,7,N/A,2.4
+Hyejin Kim,Mathematics,3.5,2,N/A,4
+John Chamberlin,Public Policy,2.8,2,N/A,2.5
+Mohammad Tahsin Siddiqi,Asian Studies,2.6,17,N/A,3.8
+Ann Marie Thornburg,English,4.9,9,N/A,2.2
+Paolo Asso,Classics,4.3,31,N/A,1.8
+Jairam Menon,Biochemistry,3.7,9,N/A,3
+Allan Gibbard,Philosophy,2.5,6,N/A,3.3
+Sherie Randolph,African-American Studies,4.3,5,N/A,3.4
+Andrew Putnam,Engineering,4.2,5,N/A,2.6
+Damani Partridge,African-American Studies,2.6,6,N/A,2
+Carrie Hosman,Statistics,4.6,16,N/A,1.9
+Joshua Berke,Psychology,3.8,15,N/A,4.1
+Amy Dittmar,Finance,3.6,8,N/A,3.5
+Tammy Feldman,Business Economics,2.8,2,N/A,3.5
+Brad Hinesman,Mathematics,3.7,6,N/A,3.3
+Sharon MacCini,Public Policy,3.3,2,N/A,3
+Ian Shipman,Mathematics,3.1,15,N/A,3.5
+Karl Grosh,Mechanical Engineering,3.8,8,N/A,2.8
+Beatrice-Helen Vritsiou,Mathematics,1.7,5,N/A,3.2
+Michael Dabkowski,Mathematics,4.9,21,N/A,2.7
+Kenneth McElwain,Political Science,3.2,16,N/A,3.3
+Paul Berman,Physics,3.1,16,N/A,3.9
+Rachael Seidler,Psychology,4.6,7,N/A,2.3
+Carol Boyd,Women's Studies,3.1,5,N/A,2.8
+Petra Kuppers,Not Specified,3.8,5,N/A,3.6
+Tyler Foster,Mathematics,3.8,4,N/A,2.2
+Jing Cai,Economics,2.7,9,N/A,2.7
+Rosario Ceballo,Psychology,2.6,10,N/A,3.8
+Alexander Duncan,Mathematics,4.1,6,N/A,2.3
+Stefan Walter,Molecular/Cellular/Dev Biology,4.4,4,N/A,3.3
+Brian Whitener,Spanish,4.6,4,N/A,2
+Janet Van Valkenburg,German,4.6,12,N/A,2.8
+Levi Thompson,Chemical Engineering,4.4,7,N/A,3
+Joshua Olsen,English,4.7,22,N/A,1.6
+Amitabh Sinha,Operations Management,4.4,6,N/A,2.5
+Karen McConnell,English,4.8,4,N/A,2.8
+Piotr Michalowski,Near Eastern Studies,3.3,13,N/A,2.5
+YI SU,Mathematics,3.8,9,N/A,3.3
+Eric Hetland,Engineering,3.3,7,N/A,4.4
+Jennifer Tomscha,English,4.5,3,N/A,3.3
+Suho OH,Mathematics,3.4,17,N/A,3.5
+Chloe Armstrong,Philosophy,4.8,4,N/A,2.8
+Suphak Chawla,Comparative Literature,4.3,3,N/A,3
+Mario Antonio Alvarez,Social Work,4.5,10,N/A,2.2
+Sally Schmall,Social Work,3.6,9,N/A,3.6
+Ruth Anna Spooner,English,4.8,12,N/A,2.3
+Nathan Charlow,Philosophy,4,1,N/A,2
+Paddy Scannell,Communication Studies,3.9,17,N/A,2.1
+Fred Morrison,Psychology,4.8,3,N/A,2
+Mark Palmer,Kinesiology,1.3,3,N/A,5
+Jon Lockard,African Studies,2.7,3,N/A,2
+Ekhtiyar Ali,Asian Studies,4.6,6,N/A,1.5
+George Cooper,English,3.4,35,N/A,2.4
+Burke Hilsabeck,English,4.5,2,N/A,2
+Lauren Gutterman,Women's Studies,4.5,2,N/A,3
+Jennifer Harmon,Architecture,4.7,3,N/A,3
+Dmitriy Boyarchenko,Mathematics,4.8,13,N/A,3.7
+Scott Maxwell,Civil Engineering,3.7,5,N/A,2.6
+Arseni Saparov,History,3.5,2,N/A,2
+Michael MacDonald,History,3.1,11,N/A,2.9
+Julius Scott,History,2.4,6,N/A,2.8
+Michael Parsons,Engineering,3.7,3,N/A,4.7
+Bram van Leer,Aerospace Studies,3.8,4,N/A,2.5
+Sean McGee,Mathematics,2,2,N/A,3.5
+Stashu Kybartas,Film,3.5,10,N/A,3.4
+Martha Pollack,Information Science,4.8,3,N/A,2.3
+Joe Borja,Mathematics,4.5,1,N/A,4
+Christopher Skaeff,Political Science,1.5,1,N/A,5
+Edward Parmentier,Music,4.8,4,N/A,2.5
+Juan Souto,Mathematics,2.8,5,N/A,3
+Don Winsor,Computer Science,4.2,22,N/A,2.5
+Keith Galvin,Mathematics,5,6,N/A,1.8
+Megan Mahoney,Psychology,4.1,9,N/A,3.1
+Patrick Shirreff,Philosophy,5,3,N/A,2.7
+Catalina Ormsby,University Courses,4.8,3,N/A,1.7
+Margaret Somers,Sociology,4.3,4,N/A,2.8
+Ed West,Fine Arts,2.2,15,N/A,3.7
+Amy Moors,Psychology,5,5,N/A,2.6
+Mary Nachazel,Yiddish,5,1,N/A,1
+Charles Bright,History,4,10,N/A,2.7
+Kairos Marquardt,Spanish,5,4,N/A,3.5
+Anilash Panikulangara,Mechanical Engineering,5,2,N/A,2.5
+Nancy Songer,Education,4.6,8,N/A,3.5
+Mike Wiley,Ecology & Evolutionary Biology,5,2,N/A,2.5
+Christopher Barnes,English,5,1,N/A,5
+Maria Hadjipolycarpou,Classics,5,1,N/A,1
+Patrick O'Mahen,Political Science,3,6,N/A,3.8
+Stephan Lauermann,Economics,3.7,53,N/A,3.9
+Nancy Kerner,Chemistry,2.6,177,N/A,3.2
+Martha Bailey,Economics,2.8,2,N/A,3.5
+Aaron King,Ecology & Evolutionary Biology,2.2,17,N/A,4.5
+Katie Hu,Psychology,5,1,N/A,2
+Reighan Gillam,African Studies,4.5,1,N/A,1
+Staci Shultz,English,4.8,7,N/A,3.9
+Elizabeth Gramm,English,4.3,6,N/A,2.2
+Rizwan Ahmad,Linguistics,4.8,2,N/A,2.5
+Stephen Spiess,English,4.3,6,N/A,3.2
+Louis Nagel,Music,4.5,6,N/A,2.7
+John Schotland,Mathematics,3,3,N/A,4.7
+Sultan Sharrief,Film,4,1,N/A,3
+Juan Rivas,Electrical Engineering,3.8,6,N/A,4.7
+Mattia Beghelli,Italian,5,1,N/A,1
+John Laitner,Economics,4.5,6,N/A,2.3
+Kiran D'Souza,Mechanical Engineering,5,1,N/A,4
+Jennifer Glass,Psychology,2.4,13,N/A,3.5
+Tobin Siebers,English,2.8,3,N/A,3
+Anton Van Der Ven,Materials Engineering,3.6,4,N/A,3.8
+Kathryn Zurek,Physics,3.3,2,N/A,4
+Charles Sebens,Philosophy,4.8,3,N/A,3.3
+Robin Coleman,Communication Studies,2.1,19,N/A,3.8
+Charles Gueboguo,Comparative Literature,4.7,6,N/A,2.3
+Patrick Tonks,Languages,4.6,4,N/A,2.5
+R. Charles Dershimer,Education,4,4,N/A,3.3
+John Hagen,Psychology,4.8,2,N/A,1
+Rudi Bachmann,Economics,3.7,15,N/A,3.7
+Paul Sunstein,Philosophy,2.6,4,N/A,3.8
+John Foster,Nuclear Engineering,4.5,1,N/A,2
+Michael Fainter,Environmental Science,3.5,1,N/A,4
+Jamie Gillies,Public Policy,4.9,5,N/A,1.4
+Nick Block,German,4.1,4,N/A,2.8
+Gerald Peterson,Business,3.5,3,N/A,3.3
+Akiva Gottlieb,English,4.8,6,N/A,3.5
+Sara Adlerstein-Gonzales,Natural Resources,3.5,1,N/A,2
+Michael Mayer,Biomedical,4,11,N/A,2.4
+Kathleen Canning,History,4.8,9,N/A,2.8
+Rabia Belt,American Studies,4.7,3,N/A,3
+Susan Montgomery,Chemical Engineering,3.5,17,N/A,3.1
+Robert Axelrod,Public Policy,1.8,3,N/A,4.3
+Rebecca Thornton,Economics,4.3,14,N/A,3.4
+John Barker,Engineering,3.4,7,N/A,3.7
+David Tapia,Spanish,3.5,5,N/A,1.2
+Courtney Lesoon,Near Eastern Studies,5,1,N/A,2
+Shelly Flagel,Psychology,3.3,10,N/A,3.9
+Jeffrey Horowitz,Kinesiology,4.6,4,N/A,2
+Morris Hamilton,Economics,5,1,N/A,3
+Nancy Florida,Asian Studies,4.5,1,N/A,2
+Karl Liechty,Mathematics,4.3,13,N/A,2.8
+Alex Nett,Chemistry,5,2,N/A,1.5
+Louis Loeb,Philosophy,4.1,41,N/A,2.7
+Rossie Hutchinson,Communication Studies,3.7,19,N/A,3
+Jeffery Paige,Sociology,3.9,18,N/A,2.2
+Ningkun Wang,Chemistry,2,2,N/A,3.5
+John Nees,Electrical Engineering,3,1,N/A,2
+William Clark,Political Science,2.3,43,N/A,3.2
+Luyao Ma,Chemistry,4.8,2,N/A,1
+Mallory Van Dongen-Sohmer,Chemistry,3,1,N/A,2
+Rocco Samuele,English,5,5,N/A,2.4
+You Keun Oh,Mechanical Engineering,5,1,N/A,1
+Timothy Hedges,English,4.7,11,N/A,2.1
+Ricky Liu,Mathematics,5,1,N/A,2
+Bonnie Zielinski,Graphic Arts,2.8,3,N/A,3.7
+Masato Koreeda,Chemistry,4.3,88,N/A,3.2
+Priscilla Tucker,Biology,3.6,7,N/A,2.7
+Peter Van Keken,Earth Science,3.8,5,N/A,3.4
+Ilbin Lee,Industrial Engineering,1,1,N/A,5
+Manuel Modesto,Spanish,3.9,4,N/A,1.8
+Dean Yang,Economics,3.1,4,N/A,2.3
+David Engelke,Biochemistry,4.8,2,N/A,2.5
+Brian Carrick,Physics,5,1,N/A,1
+Anna Grzymala Busse,Political Science,3.5,9,N/A,3.2
+Matthew Backus,Economics,3.9,5,N/A,1.6
+Andrew Daley,Architecture,3.8,2,N/A,4
+Terese Olson,Civil Engineering,2,1,N/A,4
+Thomas Gladwin,Business,4.1,7,N/A,2.9
+Vassilios Lambropoulos,Classics,3.3,15,N/A,2
+Ranjanpreet Nagra,Languages,3.8,3,N/A,1
+Jason Owen-Smith,Sociology,4.3,16,N/A,2.4
+Blaise Boles,Biology,4.8,7,N/A,2.4
+Yamil Avivi,English,1.8,3,N/A,2.3
+James Bour,Chemistry,4.5,1,N/A,3
+Barry O'Connor,Biology,2.8,85,N/A,3.3
+Katheryn Luchs,Art,1.9,4,N/A,2
+Mira Seo,Classics,3,28,N/A,3.1
+Brenda Marshall,English,3.3,25,N/A,3.3
+Evelyn Lunasin,Mathematics,3.8,2,N/A,3
+Daniel Fiorilli,Mathematics,4.9,4,N/A,3
+Neal Robinson,Architecture,3.5,2,N/A,2
+Emily Goedde,English,5,7,N/A,2.6
+Lisa Low,Women's Studies,4.2,29,N/A,1.8
+Paul Webb,Environmental Science,3.2,42,N/A,2.8
+Norman Bishara,Business,2,1,N/A,3
+Greg Markus,Political Science,3.8,73,N/A,2.2
+Christopher Meade,English,2.8,3,N/A,3.3
+Laura Miles,English,4.5,2,N/A,1.5
+Anna Knutson,English,4.3,4,N/A,2
+Paul Love,Arabic,4.8,3,N/A,2.3
+Gordon Krauss,Mechanical Engineering,2.5,2,N/A,3
+Mary-Ann Mycek,Physics,4.3,5,N/A,2.6
+Michael Solomon,Chemical Engineering,4.3,6,N/A,3.5
+Tessa Brown,English,4.8,5,N/A,3.2
+Dharma Akmon,Information Science,5,1,N/A,1
+Kevin Carde,Mathematics,4.5,1,N/A,4
+Sandra Bartlett,Information Science,3.8,3,N/A,2.7
+Lones Smith,Economics,2.1,7,N/A,3.9
+Patrick Barry,English,5,16,N/A,2.9
+Lorelle Meadows,Engineering,4.4,15,N/A,2.3
+Rachel Tenhaaf,Spanish,4,2,N/A,2.5
+Joshua Hausman,Public Policy,4.5,1,N/A,1
+Sarita See,Ethnic Studies,4.2,11,N/A,3.3
+Patricia Klein,Mathematics,4.7,3,N/A,2
+John Rowland,English,2.1,8,N/A,4.3
+Carl Miller,Mathematics,3.7,8,N/A,2.9
+Barry Oconnor,Biology,3.1,17,N/A,3.4
+Seth Marvel,Mathematics,4,5,N/A,3.6
+Julie Ellison,American Studies,4.2,3,N/A,2.7
+Clare McAlister-Raeburn,Spanish,4.6,8,N/A,3.6
+Diana Siberio-Perez,Chemical Engineering,3.7,5,N/A,2.6
+Hyunsuk Kang,Mathematics,2.7,25,N/A,3.7
+Len Sander,Physics,2.6,7,N/A,2.9
+Janet Ray,Social Work,4,2,N/A,3
+Nicholas Delbanco,English,4,6,N/A,3.2
+Jason Mitchell,Not Specified,1.3,3,N/A,4.3
+Cilli Pogodda,German,4.5,1,N/A,3
+Bruce Oakley,Biology,4.1,9,N/A,1.1
+Josh Reno,Anthropology,4.5,3,N/A,1.3
+Jordan Schoenfeld,Accounting,4.5,1,N/A,2
+Elizabeth Cole,Women's Studies,3.7,18,N/A,3
+Mara Pastor,Spanish,4.3,3,N/A,2.7
+Bruce Watkins,Sports Management,4.2,5,N/A,2.6
+Lukas Geyer,Mathematics,4.3,3,N/A,3.7
+Chris Fraser,Mathematics,4.3,2,N/A,2
+Sam Heidelpreim,German,5,1,N/A,2
+Renee Scherer,Russian,4.4,7,N/A,2.9
+Ivan Mayerhofer,Philosophy,4.5,6,N/A,2.2
+Ira Lindsay,Philosophy,3.5,4,N/A,3.8
+Billy Finch,Classics,5,3,N/A,2.3
+Justin Thomas,Public Policy,4.8,2,N/A,3
+Paul Walker,Pharmacology,5,1,N/A,3
+Adelaide Smith,Italian,4.9,27,N/A,1.8
+Eran Pichersky,Biology,2,6,N/A,3.7
+Milka Eliav,Hebrew,4.7,17,N/A,2.4
+Trevor Clark,Mathematics,2.8,6,N/A,4.2
+Kerry Winkleseth,Physical Education,4.5,2,N/A,1.5
+Kweku Garbrah,Classics,3,2,N/A,4

@@ -1,5 +1,6 @@
 # Collage-specific files
 *.csv*
+!rmp.csv
 pyvenv.cfg
 test.tsx
 charlie/
