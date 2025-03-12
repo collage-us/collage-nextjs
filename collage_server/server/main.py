@@ -201,7 +201,7 @@ def signup():
             INSERT INTO user_subscriptions (user_id)
                 VALUES (%s)
         """
-        cursor.execute(subscription_query, (user_id))
+        cursor.execute(subscription_query, (user_id,))
 
         # update actions
         try:
