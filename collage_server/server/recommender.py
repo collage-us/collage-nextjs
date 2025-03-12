@@ -158,7 +158,7 @@ def search_with_filters():
     # Query to retrieve course details along with the count of users who saved each course
     query = f"""
         SELECT
-            c.course_id, c.course_code, c.credit_hours, c.course_name, c.class_topic, c.req_name, c.icon_url,
+            c.course_id, c.course_code, c.credit_hours, c.topic_description, c.course_name, c.class_topic, c.req_name, c.icon_url,
             c.total_rating, c.num_ratings, c.tag_1, c.tag_2, c.tag_3, c.tag_4, c.tag_5,
             COUNT(sc.user_id) AS save_count
         FROM courses c
@@ -173,6 +173,19 @@ def search_with_filters():
     with connection.cursor(dictionary=True) as cursor:
         cursor.execute(query)
         results = cursor.fetchall()
+        # get courses for the current user's major to tag the classes
+        # check number of saves on a course for availability
+        # career relevance can be if the school of a course matches that of the major
+        # check friends as well
+        user_info = request.user
+        user_id = user_info['db_user_id']
+        cursor.execute("SELECT major, college from users WHERE user_id=%s", (user_id,))
+        user_ed = cursor.fetchone()
+        user_major = user_ed['major']
+        user_school = user_ed['college']
+        cursor.execute("""SELECT mr.course_id FROM majors m, major_requirements mr
+                      WHERE m.major_id=mr.major_id and m.major_name LIKE '%{s}%'""".format(s=user_major))
+        major_reqs = set([x['course_id'] for x in cursor.fetchall()])
 
         if not results:
             return jsonify({"error": "No results found"}), 404  # Handle empty query results
@@ -183,6 +196,10 @@ def search_with_filters():
                 user_keywords = user_keywords.split(',')
 
         for item in results:
+            if item['course_id'] in major_reqs:
+                item['major'] = True
+            if user_school and item['topic_description'].lower() in user_school.lower():
+                item['career'] = True
             course_tags = [item[f'tag_{str(i)}'] for i in range(1, 6) if item[f'tag_{str(i)}']]
             item['tags'] = course_tags
 

@@ -254,6 +254,8 @@ def insert_major_reqs():
                             cursor.execute(insert_query, (majors[row['DEGREE']], courses[course.strip()]))
         connection.commit()
 
+
+
 #  or (int(course_number) >= 450 and int(course_number) < 500)
 # update_table()
 # print("TABLES DONE")
@@ -267,4 +269,10 @@ def insert_major_reqs():
 # update_strings()
 # check_classes()
 # upload_majors()
-insert_major_reqs()
+# insert_major_reqs()
+
+with connection.cursor(dictionary=True) as cursor:
+    sample_query = """SELECT m.school, mr.course_id FROM majors m, major_requirements mr
+                      WHERE m.major_id=mr.major_id and m.major_name LIKE '%Computer Science%'"""
+    cursor.execute(sample_query)
+    print(cursor.fetchall())
