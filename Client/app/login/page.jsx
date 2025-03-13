@@ -1,6 +1,7 @@
 'use client'
 import { auth, provider } from "@/components/firebase-client";
-import React, { useState } from "react";
+import { useAuth } from '@/components/auth-provider';
+import React, { useEffect, useState } from "react";
 import { useRouter } from 'next/navigation';
 import { Image, Title, Dialog, Text, TextInput, Button } from "@mantine/core";
 import "../(css)/login.css";
@@ -11,6 +12,14 @@ import axios from "axios";
 const Login = () => {
   const [invalidLogin, setInvalidLogin] = useState(false);
   const router = useRouter();
+  const { user, loading } = useAuth();
+
+  useEffect(() => {
+    if (!loading && user) {
+      router.replace('/platform');
+    }
+  }, [user, loading, router]);
+
   const handleLogin = async () => {
     try {
       const auth = getAuth()
