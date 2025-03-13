@@ -5,10 +5,10 @@ export function middleware(request) {
   console.log("Cookies:", request.cookies);
   if (request.nextUrl.pathname === '/') {
     const token = request.cookies.get("access_token_cookie");
-    if (token) {
-      console.log("Token found, redirecting to /platform");
-      return NextResponse.redirect(new URL('/platform', request.url));
-    }
+    // if (token) {
+    //   console.log("Token found, redirecting to /platform");
+    //   return NextResponse.redirect(new URL('/platform', request.url));
+    // }
   }
   return NextResponse.next();
 }

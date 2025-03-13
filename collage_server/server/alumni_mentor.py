@@ -4,16 +4,8 @@ from collage_server.server.main import firebase_jwt_required
 from collage_server.agent import Custom_Agent
 from collage_server.agent.prompt.mentor import form_system_prompt
 
-import os
 from firebase_admin import storage
-from dotenv import load_dotenv
 from flask import jsonify, request
-
-
-load_dotenv()
-
-API_KEY = os.getenv("GOOGLE_API")
-CSE_ID = os.getenv("CSE_ID")
 
 
 @collage.app.route('/api/ai-alumni-mentor', methods=['POST'])

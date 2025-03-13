@@ -1,8 +1,16 @@
 from bs4 import BeautifulSoup
 import requests
 import urllib.parse
+import os
+from dotenv import load_dotenv
 
 from collage_server.agent.utils.chat import basic_clean_query
+
+
+load_dotenv()
+
+API_KEY = os.getenv("GOOGLE_API")
+CSE_ID = os.getenv("CSE_ID")
 
 
 def search_web(query, n=5):
