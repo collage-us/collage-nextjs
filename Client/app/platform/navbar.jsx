@@ -98,7 +98,7 @@ export default function Navbar() {
   const handleSearch = async () => {
     if (user) {
       try {
-        const token = await user.getIdToken(); //token refetch
+        const token = await user.getIdToken(true); //token refetch
         const response = await axios.post(
           "/api/search",
           {

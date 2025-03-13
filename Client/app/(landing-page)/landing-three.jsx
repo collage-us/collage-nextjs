@@ -9,9 +9,9 @@ const LandingThree = () => {
 
         <p className="section-three-text">
           <span className="section-three-rainbow-text">Share </span> 
-          your schedule with friends to stay 
-          <span className="section-three-rainbow-text"> connected </span> and plan 
-          <span className="section-three-rainbow-text"> together</span> 
+          course reviews and career insights and get
+          <span className="section-three-rainbow-text"> guidance </span> from your school
+          <span className="section-three-rainbow-text"> community</span> 
         </p>
         <div className="ellipsis">
         </div>
@@ -34,9 +34,9 @@ const LandingThree = () => {
       <div className="section-three-feature">
 
         <p className="section-three-text">
-          Unlock your 
-          <span className="section-three-rainbow-text"> personalized </span> 
-          course catalog based on your academic and career goals
+          Instantly
+          <span className="section-three-rainbow-text"> discover </span> 
+          the classes you need to take and will actually get into
         </p>
 
         <img src="/images/landing-catalog-image.png" alt="" className="section-three-image"/>

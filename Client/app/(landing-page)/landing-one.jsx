@@ -7,7 +7,7 @@ const LandingOne = () => {
     <div className="section-one">
       <img src="/images/full-logo-black.png" alt="" className="section-one-logo"/>
       <h1 className="section-one-header">Build your college experience</h1>
-      <p className="section-one-description">Collage makes getting through education effortless. Access a personalized course catalog and AI academic advising. Follow your friends to share schedules.</p>
+      <p className="section-one-description">Collage makes getting through education effortless. Save time, effort, and energy when choosing classes, securing internships, and building your college network.</p>
       <p className="section-one-tagline">Made by college students, for college students</p>
       <div className="section-one-cta-buttons">
         <Link href="/login" className="section-one-start-button">Get Started</Link>
