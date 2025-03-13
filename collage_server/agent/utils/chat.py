@@ -2,6 +2,7 @@ import string
 
 
 def truncate_history(history, n):
+    """Truncates the previous chat history to the last n words."""
     history_text = "\n".join(
         [f"{msg['role']}: {msg['content']}" for msg in history])
     words = history_text.split()  # Split into words

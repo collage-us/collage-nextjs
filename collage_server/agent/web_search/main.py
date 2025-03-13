@@ -23,7 +23,7 @@ def fetch_web_search_results(query, n):
     """Performs a Google Custom Search and extracts the top n URLs."""
     encoded_query = urllib.parse.quote_plus(query)
     search_url = f"https://www.googleapis.com/customsearch/v1?key={API_KEY}&cx={CSE_ID}&q={encoded_query}"
-    print(f"Search URL: {search_url}")
+    # print(f"Search URL: {search_url}")
     results = []
     try:
         response = requests.get(search_url, timeout=5)
