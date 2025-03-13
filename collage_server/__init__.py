@@ -19,3 +19,4 @@ def create_app():
 import collage_server.server
 import collage_server.model
 import collage_server.firebase
+import collage_server.agent
