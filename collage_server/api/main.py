@@ -48,7 +48,7 @@ def firebase_jwt_required(f):
 
         id_token = auth_header.split('Bearer ')[1]
         try:
-            decoded_token = auth.verify_id_token(id_token)
+            decoded_token = auth.verify_id_token(id_token, check_revoked=True)
             request.user = decoded_token
             return f(*args, **kwargs)
         except auth.ExpiredIdTokenError:
