@@ -17,7 +17,7 @@ const LandingOne = () => {
       <div className="section-one-footer">
         <div className="footer-section">
           <img src="/icons/friend-icon.svg" alt=""/>
-          <p>Connect with friends</p>
+          <p>Connect with friends and alumni</p>
         </div>
         <div className="footer-section">
           <img src="/icons/ai-icon.svg" alt=""/>
