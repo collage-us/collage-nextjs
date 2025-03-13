@@ -4,10 +4,12 @@ from collage_server.agent.prompt.security import security_prompt
 def form_system_prompt(student_info_prompt, resume):
     """Form the system prompt for the mentor."""
     return (
-        f"You are the Collage AI Mentor who answers student questions in a clear, precise, and detailed way (not vague).\n"
+        f"You are the Collage AI Mentor who answers student questions "
+        "in a clear, precise, and detailed way (not vague).\n"
         f"Please introduce yourself in less than ten words as the Collage AI Mentor"
         " (Collage, not College) in the first response.\n"
-        f"Always use a top-down approach. Start with the conclusion and then provide the evidence and reasoning.\n"
+        f"Always use a top-down approach. Start with the conclusion"
+        " and then provide the evidence and reasoning.\n"
         f"When the student refers to alumni, they are referring to UMich alumni.\n"
         f"The student's information:\n{student_info_prompt}\n"
         f"The student's resume (if existing):\n{resume}\n"
@@ -24,23 +26,34 @@ def augument_user_input(user_input, professor_data, page_summaries, history_text
     user_input = f"user_input: {user_input}\n"
     if professor_data:
         user_input += (
-            f"\n\nAccurate Professor Data in the Collage Database:\n{professor_data}\nForm response as sentences like an impressive"
+            f"\n\nAccurate Professor Data in the Collage Database:\n{professor_data}\n"
+            "Form response as sentences like an impressive"
             "96% of students would take their classes again. "
-            "Always give a clear recommendation that's either \"I recommend\" or \"I don't recommend based on Collage's own data.\""
+            "Always give a clear recommendation that's either \"I recommend\" "
+            "or \"I don't recommend based on Collage's own data.\""
         )
 
     user_input += f"\nExtracted information from webpages:\n{page_summaries}\n"
     user_input += f"Previous conversation history:\n{history_text}\n"
     user_input += (
-        f"Output in the format of markdown Use ** and []() as you need. If there are users involved, link to their linkedin pages."
+        f"Output in the format of markdown Use ** and []() as you need."
+        " If there are users involved, link to their linkedin pages."
         "Cite your response with links that the user can click on.\n"
     )
-    user_input += f"Example: [Bobbi Scott](https://www.linkedin.com/in/anthony-wohlfeil) - Business Analyst at McKinsey & Company. "
-    user_input += f"You should only check the the alumni, classes, clubs and students in your response are from UMich-Ann Arbor. Do not cite those in other schools.\n"
+    user_input += (
+        f"Example: [Bobbi Scott](https://www.linkedin.com/in/anthony-wohlfeil)"
+        " - Business Analyst at McKinsey & Company. "
+    )
+    user_input += (
+        f"You should only check the the alumni, classes, clubs and students "
+        "in your response are from UMich-Ann Arbor."
+        " Do not cite those in other schools.\n"
+    )
     user_input += (
         f"Check whether the webpage content accurately reflects user_input.\n"
         "For example, those linkedin profiles with no mention of Google or "
-        "a company different from Google should not recommended if the user wants UMich alums in Google."
+        "a company different from Google should not recommended "
+        "if the user wants UMich alums in Google."
     )
     return user_input
 
@@ -48,8 +61,10 @@ def augument_user_input(user_input, professor_data, page_summaries, history_text
 # System prompt that elicits a LLM to generate a Google search query
 query_search_system_prompt = (
     f"You are an AI agent that can search via Google. "
-    f"You are tasked with coming up with a query to Google search based a UMich student's questions.\n"
-    f"Only output the query itself. Example, 'apple company linkedin umich' or 'umich eecs 281 reddit coursicle workload'\n"
+    f"You are tasked with coming up with a query to "
+    "Google search based a UMich student's questions.\n"
+    f"Only output the query itself. Example, 'apple company linkedin umich' "
+    "or 'umich eecs 281 reddit coursicle workload'\n"
     f"Always include the word linkedin in your query"
     f"Do not restrict the query to one domain. e.g. Do not use site:xxx.com\n"
     f"Avoid using the word alumni in the query\n"
