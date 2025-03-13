@@ -32,16 +32,18 @@ def ai_alum_mentor():
         blob.download_to_filename(temp_path)
         resume = extract_text_from_pdf(temp_path)
 
-    # Fetch user details
-    cursor = connection.cursor(dictionary=True)
-    cursor.execute("SELECT * FROM users WHERE email = %s", (user_email,))
-    user_id = cursor.fetchone()['user_id']
-
     with connection.cursor(dictionary=True) as cursor:
-        cursor.execute("SELECT * FROM users WHERE user_id = %s", (user_id,))
+        cursor.execute("SELECT * FROM users WHERE email = %s", (user_email,))
         student_info = cursor.fetchone()
+        student_info_prompt = str(student_info)
+        user_id = student_info['user_id']
 
-    student_info_prompt = str(student_info)
+        # Track the user's query to display on the activity page
+        cursor.execute(
+            "INSERT INTO ai_mentor_queries (user_id) VALUES (%s)",
+            (user_id,)
+        )
+        connection.commit()
 
     mentor = Custom_Agent(
         system_prompt=form_system_prompt(student_info_prompt, resume),
