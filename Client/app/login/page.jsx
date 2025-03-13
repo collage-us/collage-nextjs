@@ -34,6 +34,8 @@ const Login = () => {
         // If user has an account or not
         if (data.status === "unregistered") {
           router.push("/signup");
+        } else if (data.status === "renew") {
+          router.push("/signup?renew=true")
         } else if (data.status === "success") {
           router.push("/platform");
         }

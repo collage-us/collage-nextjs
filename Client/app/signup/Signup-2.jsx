@@ -37,7 +37,7 @@ export default function Signup2({college, setCollege, startYear, setStartYear, g
         <NumberInput value={startYear} onChange={setStartYear} label="Start year" size="lg" required
           styles={
             {
-              label: {fontSize: 17, textAlign: 'left', alignContent: 'left', color: '#5d5d5d'},
+              label: {fontSize: 16, textAlign: 'left', alignContent: 'left', color: '#5d5d5d'},
               input: {fontSize: 20}
             }
           }
@@ -49,7 +49,7 @@ export default function Signup2({college, setCollege, startYear, setStartYear, g
         <NumberInput value={gradYear} onChange={setGradYear} label="Expected End Year" size="lg" required
           styles={
             {
-              label: {fontSize: 17, textAlign: 'left', alignContent: 'left', color: '#5d5d5d'},
+              label: {fontSize: 16, textAlign: 'left', alignContent: 'left', color: '#5d5d5d'},
               input: {fontSize: 20}
             }
           }
