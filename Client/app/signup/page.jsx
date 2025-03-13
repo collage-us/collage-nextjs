@@ -1,5 +1,7 @@
 'use client'
 
+export const dynamic = 'force-dynamic';
+
 import React, { useEffect, useState, lazy } from "react";
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Title, ActionIcon, Dialog, Text } from "@mantine/core";
