@@ -230,7 +230,7 @@ CREATE TABLE saved_courses_past(
 );
 
 CREATE TABLE saved_courses_planned(
-  user_id INT NOT NULL,
+    user_id INT NOT NULL,
     course_id INT NOT NULL,
     PRIMARY KEY (user_id, course_id),
     KEY course_id (course_id),
@@ -244,7 +244,7 @@ CREATE TABLE majors (
     school VARCHAR(255) NOT NULL,
     major_description TEXT,
     major_requirements TEXT,
-    requirements_url VARCHAR(255) NOT NULL, 
+    requirements_url VARCHAR(255) NOT NULL,
 );
 
 CREATE TABLE major_requirements(
@@ -252,4 +252,11 @@ CREATE TABLE major_requirements(
     major_id INT NOT NULL,
     course_id INT NOT NULL,
     FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE
+);
+
+CREATE TABLE ai_mentor_queries (
+    query_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, -- Make id large enough to handle large number of queries
+    user_id INT NOT NULL,
+    time_stamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
