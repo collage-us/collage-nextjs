@@ -14,7 +14,7 @@ const Signup4 = ({ setResumeFile, setValid }) => {
   }, []);
 
   return (
-    <div className="dropzone">
+    <div className="signup-dropzone">
       <Text style={{fontWeight: "500", fontSize: "20px", marginBottom: "5px"}}>Upload resume (optional)</Text>
       <Dropzone
         label="Upload resume"

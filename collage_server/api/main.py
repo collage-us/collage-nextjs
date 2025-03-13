@@ -131,7 +131,7 @@ def login():
                     "db_user_id": new_id
                 }
                 auth.set_custom_user_claims(user_info['uid'], custom_claims)
-                print(user_info['db_user_id'])
+                # print(user_info['db_user_id'])
                 return response, 200
 
             user_id = result['user_id']
@@ -155,6 +155,21 @@ def login():
                     "email": user_info['email']
                 }
             )  # create jwt token
+
+            # If a user hasn't logged in in a while and hasn't updated their profile in a while redirect to sign up
+            if result is not None and result['full_name'] != "placeholder":
+                now = datetime.utcnow()
+                if (now - result['created_at'] > timedelta(days=60) and now - result['last_updated'] > timedelta(days=30)):
+                    response = jsonify({
+                        "status": "renew"
+                    })
+                    set_access_cookies(response, jwt_token)
+                    custom_claims = {
+                        "db_user_id": user_id
+                    }
+                    auth.set_custom_user_claims(user_info['uid'], custom_claims)
+                    return response, 200
+
             # change the response to whatever is needed for other frontend operations
             response = jsonify({
                 "status": "success",
@@ -197,25 +212,26 @@ def signup():
         connection.commit()
 
         #NEED TO TEST THIS
-        subscription_query = """
-            INSERT INTO user_subscriptions (user_id)
-                VALUES (%s)
-        """
-        cursor.execute(subscription_query, (user_id,))
+        if (data['renew'] == False):
+            subscription_query = """
+                INSERT INTO user_subscriptions (user_id)
+                    VALUES (%s)
+            """
+            cursor.execute(subscription_query, (user_id,))
 
-        # update actions
-        try:
-            with connection.cursor(dictionary=True) as cursor:
-                # insert new action
-                query = """
-                    INSERT INTO actions (user_id, action_type)
-                    VALUES (%s, 'join')
-                """
-                cursor.execute(query, (user_id,))
-                connection.commit()
+            # update actions
+            try:
+                with connection.cursor(dictionary=True) as cursor:
+                    # insert new action
+                    query = """
+                        INSERT INTO actions (user_id, action_type)
+                        VALUES (%s, 'join')
+                    """
+                    cursor.execute(query, (user_id,))
+                    connection.commit()
 
-        except Exception as e:
-            print(f"Error logging join action: {e}")
+            except Exception as e:
+                print(f"Error logging join action: {e}")
 
     response = jsonify({
         "status": "success",

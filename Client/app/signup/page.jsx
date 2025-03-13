@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, lazy } from "react";
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Title, ActionIcon, Dialog, Text } from "@mantine/core";
 import {
   IconCircleChevronRight,
@@ -33,6 +33,7 @@ const Signup7 = lazy(() => import("./Signup-7"));
 
 const Signup = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { user, loading } = useAuth();
   const [currPage, setCurrPage] = useState(0);
   const [firstName, setFirstName] = useState("");
@@ -49,6 +50,7 @@ const Signup = () => {
   const [transcriptFile, setTranscriptFile] = useState();
   const [errorDialog, setErrorDialog] = useState(false);
   const [validEntries, setValidEntries] = useState(false); //should be set to true when the states of the current page are valid
+  const [renewUser, setRenewUser] = useState(searchParams.get("renew") === "true");
   const [linkedin, setLinkedin] = useState("");
 
   // Prevent access of platform if not logged in
@@ -116,7 +118,8 @@ const Signup = () => {
           linkedin: linkedin,
           college: college,
           registrationDate: dayjs(registrationDate).format("YYYY-MM-DD"),
-          interests: interests
+          interests: interests,
+          renew: renewUser
         },
         {
           headers: {
@@ -188,6 +191,7 @@ const Signup = () => {
                   <p>Let's get started by learning more about you</p> :
                   <p>We need a few more things to best match you with courses, connections, and more.</p>
                 }
+                {renewUser && <p style={{fontSize: "14px", marginTop: "4px"}}><i>You haven't logged into Collage in a while! Let's update your information</i></p>}
 
               </div>
               <div className='wrapperContent'>
