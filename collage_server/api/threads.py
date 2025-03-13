@@ -10,7 +10,7 @@ from itsdangerous import URLSafeSerializer, BadData
 from datetime import datetime, timedelta, timezone
 from functools import wraps
 from collage_server.firebase import auth
-from collage_server.server.main import firebase_jwt_required
+from collage_server.api.main import firebase_jwt_required
 
 @collage.app.route('/api/show-tables/', methods=['GET'])
 @firebase_jwt_required
@@ -119,9 +119,9 @@ def get_threads_for_course(course_id):
     try:
         cursor.execute(
             """
-            SELECT thread_id, course_id, user_id, full_name, profile_img_url, content, created_at, updated_at 
-            FROM threads 
-            WHERE course_id = %s 
+            SELECT thread_id, course_id, user_id, full_name, profile_img_url, content, created_at, updated_at
+            FROM threads
+            WHERE course_id = %s
             ORDER BY created_at DESC
             """, (course_id,)
         )

@@ -1,6 +1,6 @@
 import collage_server as collage
-from collage_server.server.pdf_parser import extract_text_from_pdf
-from collage_server.server.main import firebase_jwt_required
+from collage_server.api.pdf_parser import extract_text_from_pdf
+from collage_server.api.main import firebase_jwt_required
 from collage_server.agent import Custom_Agent
 from collage_server.agent.prompt.mentor import form_system_prompt
 

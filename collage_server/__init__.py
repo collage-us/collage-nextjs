@@ -16,7 +16,7 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "your_secret_key")
 def create_app():
     return app
 
-import collage_server.server
+import collage_server.api
 import collage_server.model
 import collage_server.firebase
 import collage_server.agent

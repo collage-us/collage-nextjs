@@ -1,10 +1,6 @@
 from flask import request, jsonify
-import flask
 import collage_server as collage
-from flask_jwt_extended import jwt_required, get_jwt
-from collage_server.firebase import auth
-from collage_server.server.main import firebase_jwt_required
-from collage_server.server.network import get_following
+from collage_server.api.main import firebase_jwt_required
 
 @collage.app.route('/api/get-activities', methods=['GET'])
 @firebase_jwt_required
@@ -24,7 +20,7 @@ def get_activities():
             connection.commit()
 
             query = """
-                SELECT 
+                SELECT
                     u.user_id,
                     u.full_name,
                     u.email,
@@ -37,7 +33,7 @@ def get_activities():
                     a.action_key,
                     a.performed_at
                 FROM connections c
-                JOIN users u 
+                JOIN users u
                   ON u.user_id = c.followed_id
                 JOIN actions a
                   ON a.user_id = c.followed_id
@@ -64,7 +60,7 @@ def get_activities():
                     if premium_count >= 10:
                         tenth_premium_purchase = True
                         premium_count = 0
-                
+
                 if row['action_type'] == "join" and join_count < 5:
                     continue  #only show join count if it's larger than 10
 

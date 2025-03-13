@@ -3,7 +3,7 @@ import io
 import mysql.connector
 import collage_server as collage
 from collage_server.firebase import auth
-from collage_server.server.main import firebase_jwt_required
+from collage_server.api.main import firebase_jwt_required
 
 @collage.app.route('/api/get-notifications-preferences', methods=['GET'])
 @firebase_jwt_required
@@ -87,7 +87,7 @@ def get_profile_settings():
         cursor.execute(profile_query, (user_email,))
 
         profile = cursor.fetchone()
-    
+
     return jsonify(profile)
 
 @collage.app.route('/api/update-profile-info', methods=['POST'])

@@ -49,6 +49,16 @@ class Custom_Agent:
                 question, professor_data, page_summaries, history_text)
             return self.chat(question)
 
+        elif self.role == "advisor":
+            """Advisor role is simpler: just chat with the user."""
+            question_in = f"Previous conversation history:\n{history}\n"
+            question_in += question
+            return self.chat(question_in)
+
+        else:
+            """Warning: error - unsupported role."""
+            return "Error: unsupported role."
+
     """-------- The following functions are helper functions ----------"""
 
     def form_search_query(self, question, history_text):

@@ -1,4 +1,5 @@
-from collage_server.agent.prompt.security import security
+from collage_server.agent.prompt.security import security_prompt
+
 
 def form_system_prompt(student_info_prompt, resume):
     """Form the system prompt for the mentor."""
@@ -12,7 +13,7 @@ def form_system_prompt(student_info_prompt, resume):
         f"Output in the format of markdown.\n"
         f"Refer to those you don't know by their gender/pronouns as 'they'/'their'\n"
         f"Provide a detailed and informative response\n"
-        f"You should also follow the following security rules:\n{security}\n"
+        f"You should also follow the following security rules:\n{security_prompt}\n"
     )
 
 

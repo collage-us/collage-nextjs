@@ -2,12 +2,7 @@ import collage_server as collage
 from flask import jsonify, request
 import flask
 import mysql.connector
-from collage_server.server.agent import *
-from flask_jwt_extended import jwt_required, get_jwt
-from firebase_admin import storage
-from collage_server.server.pdf_parser import extract_text_from_pdf
-from collage_server.firebase import auth
-from collage_server.server.main import firebase_jwt_required
+from collage_server.api.main import firebase_jwt_required
 
 
 @collage.app.route('/api/course/<int:course_id>', methods=['GET'])
@@ -61,115 +56,6 @@ def get_friends():
     except mysql.connector.Error as err:
         print("Error:", err)
         return jsonify({'error': 'Database error'}), 500
-
-
-@collage.app.route('/api/ai-course-finder', methods=['POST'])
-@firebase_jwt_required
-def ai_course_finder():
-    user_info = request.user
-    uid = user_info['uid']
-    user_email = user_info['email']
-
-    user_input = request.json.get('query')
-    course_data = request.json.get('course', {})
-    active_tab = request.json.get('tab', 'Academic')
-    history = request.json.get('history', [])
-
-    course_name = course_data.get('name', 'the course')
-    course_description = course_data.get('description', '')
-    credits = course_data.get('credits', '')
-    department = course_data.get('department', '')
-    tags = ', '.join(course_data.get('tags', []))
-
-    connection = collage.model.get_db()
-    resume = ""
-    personalization_enabled = True
-    resume_path = f"users/{uid}/resume.pdf"
-    bucket = storage.bucket("collage-849c3.appspot.com")
-    blob = bucket.blob(resume_path)
-
-    if not blob.exists():
-        print("Warning: resume not found")
-    else:
-        temp_path = f"/tmp/{uid}_resume.pdf"
-        blob.download_to_filename(temp_path)
-        resume = extract_text_from_pdf(temp_path)
-
-    cursor = connection.cursor(dictionary=True)
-    cursor.execute("""
-        SELECT user_id
-        FROM users
-        WHERE email = %s
-    """, (user_email,))
-    user_data = cursor.fetchone()
-    user_id = user_data['user_id']
-
-    user_id_query = """
-        SELECT *
-        FROM user_subscriptions
-        WHERE user_id = %s
-    """
-    cursor.execute(user_id_query, (user_id,))
-    user_record = cursor.fetchone()
-    if user_record is not None:
-        plan_type = user_record['plan_type']
-        status = user_record['status']
-        subscribed = False
-        if plan_type == "premium" and status == "active":
-            subscribed = True
-    else:
-        subscribed = False
-
-    # Check free question usage for non-subscribed users
-    if not subscribed:
-        usage_query = """
-            SELECT COUNT(*) AS usage_count
-            FROM user_ai_usage
-            WHERE user_id = %s
-        """
-        cursor.execute(usage_query, (user_id,))
-        usage = cursor.fetchone()
-        if usage['usage_count'] >= 3:
-            personalization_enabled = False
-        else:
-            # Record new usage
-            insert_usage = """
-                INSERT INTO user_ai_usage (user_id)
-                VALUES (%s)
-            """
-            cursor.execute(insert_usage, (user_id,))
-            connection.commit()
-
-    # Construct appropriate prompt
-    with connection.cursor(dictionary=True) as cursor:
-        query = """
-            SELECT *
-            FROM users
-            WHERE user_id = %s
-        """
-        cursor.execute(query, (user_id,))
-        student_info = cursor.fetchone()
-
-    student_info_prompt = str(student_info) if personalization_enabled else ""
-
-    # Construct prompt based on personalization status
-    if personalization_enabled:
-        system_prompt = form_prompt_2(
-            student_info_prompt, course_name, course_description,
-            credits, department, tags, active_tab, resume
-        )
-    else:
-        system_prompt = form_prompt_normal(
-            course_name, course_description, credits,
-            department, tags, active_tab
-        )
-
-    # Add conversation history
-    history_text = "\n".join([f"{msg['role']}: {msg['content']}" for msg in history])
-    system_prompt += f"Previous conversation history:\n{history_text}\n"
-
-    response = collage_ai_agent(system_prompt, user_input)
-    return jsonify({'response': response})
 
 
 @collage.app.route('/api/ai-usage', methods=['GET'])
@@ -227,83 +113,6 @@ def get_ai_usage():
 
     except Exception as e:
         return jsonify({'error': str(e)}), 500
-
-
-@collage.app.route('/api/ai-summary', methods=['POST'])
-@firebase_jwt_required
-def ai_summary():
-    user_info = request.user
-    uid = user_info['uid']
-    user_email = user_info['email']
-
-    course_data = request.json.get('course', {})
-    course_name = course_data.get('name', '')
-    course_description = course_data.get('description', '')
-    course_code = course_data.get('courseCode', '')
-    credits = course_data.get('credits', '')
-    department = course_data.get('department', '')
-    percent_match = course_data.get('percentMatch', '')
-    course_id = course_data.get('courseId', '')
-    tags = ', '.join(course_data.get('tags', []))
-
-    connection = collage.model.get_db()
-    resume = ""
-    resume_path = f"users/{uid}/resume.pdf"
-    bucket = storage.bucket("collage-849c3.appspot.com")
-    blob = bucket.blob(resume_path)
-
-    if not blob.exists():
-        print("Warning: resume not found")
-    else:
-        temp_path = f"/tmp/{uid}_resume.pdf"
-        blob.download_to_filename(temp_path)
-        resume = extract_text_from_pdf(temp_path)
-
-    cursor = connection.cursor(dictionary=True)
-    user_id_query = """
-        SELECT user_id
-        FROM users
-        WHERE email = %s
-    """
-    cursor.execute(user_id_query, (user_email,))
-    user_id = cursor.fetchone()['user_id']
-
-    with connection.cursor(dictionary=True) as cursor:
-        query = """
-            SELECT *
-            FROM users
-            WHERE user_id = %s
-        """
-        cursor.execute(query, (user_id,))
-        student_info = cursor.fetchone()
-
-    with connection.cursor(dictionary=True) as cursor:
-        cursor.execute("""
-            SELECT COUNT(*) AS saved_count
-            FROM saved_courses
-            WHERE course_id = %s;
-        """, (course_id,))
-        saved_result = cursor.fetchone()
-        num_saved = saved_result['saved_count'] if saved_result else 0
-
-        # Query for the number of users who rated the class and the average rating
-        cursor.execute("""
-            SELECT COUNT(*) AS rating_count, AVG(rating) AS average_rating
-            FROM user_ratings
-            WHERE course_id = %s;
-        """, (course_id,))
-        rating_result = cursor.fetchone()
-        num_rated = rating_result['rating_count'] if rating_result else 0
-        avg_rating = rating_result['average_rating'] if rating_result else None
-
-    student_info_prompt = str(student_info)
-
-    system_prompt = form_ai_summary_prompt(
-        student_info_prompt, f"{course_code}, {course_name}", course_description, credits, department, tags, resume, percent_match, num_saved, num_rated, avg_rating
-    )
-
-    response = collage_ai_agent(system_prompt, "Write the summary for this class")
-    return jsonify({'response': response})
 
 
 # Route to save a course for a user
@@ -458,7 +267,8 @@ def is_course_saved(course_id):
                 WHERE user_id = %s AND course_id = %s
                 LIMIT 1
             """
-            params = (user_id, course_id, user_id, course_id, user_id, course_id)
+            params = (user_id, course_id, user_id,
+                      course_id, user_id, course_id)
             cursor.execute(query, params)
             course = cursor.fetchone()
             if course is None:
@@ -505,19 +315,19 @@ def delete_saved_course():
 
     connection = collage.model.get_db()
     if collection_name:
-      full_table_name = "saved_courses_" + collection_name.lower()
-      with connection.cursor(dictionary=True) as cursor:
-          query = f"""
+        full_table_name = "saved_courses_" + collection_name.lower()
+        with connection.cursor(dictionary=True) as cursor:
+            query = f"""
               DELETE FROM `{full_table_name}`
               WHERE user_id=%s AND course_id = %s
           """
-          cursor.execute(query, (user_id, course_id,))
-          connection.commit()
+            cursor.execute(query, (user_id, course_id,))
+            connection.commit()
 
-          return jsonify({'message': 'Course unsaved successfully'})
+            return jsonify({'message': 'Course unsaved successfully'})
     else:
-      with connection.cursor(dictionary=True) as cursor:
-          query = """
+        with connection.cursor(dictionary=True) as cursor:
+            query = """
               SELECT 'saved_courses_current' AS table_name
               FROM saved_courses_current
               WHERE user_id = %s AND course_id = %s
@@ -530,20 +340,20 @@ def delete_saved_course():
               FROM saved_courses_past
               WHERE user_id = %s AND course_id = %s
           """
-          params = (user_id, course_id, user_id, course_id, user_id, course_id)
-          cursor.execute(query, params)
-          results = cursor.fetchall()
-          if not results:
-              return jsonify({'message': 'Course not found in any saved categories.'}), 404
-          full_table_name = [row['table_name'] for row in results]
-          delete_query = f"""
+            params = (user_id, course_id, user_id,
+                      course_id, user_id, course_id)
+            cursor.execute(query, params)
+            results = cursor.fetchall()
+            if not results:
+                return jsonify({'message': 'Course not found in any saved categories.'}), 404
+            full_table_name = [row['table_name'] for row in results]
+            delete_query = f"""
               DELETE FROM `{full_table_name[0]}`
               WHERE user_id=%s AND course_id = %s
           """
-          cursor.execute(delete_query, (user_id, course_id,))
-          connection.commit()
-          return jsonify({'message': 'Course unsaved successfully'})
-
+            cursor.execute(delete_query, (user_id, course_id,))
+            connection.commit()
+            return jsonify({'message': 'Course unsaved successfully'})
 
 
 @collage.app.route('/api/top-six-followers', methods=['GET'])
@@ -609,10 +419,12 @@ def top_six_followers():
             mutual_followings_count = cursor.fetchone()["mutual_followings"]
 
             # Calculate ranking score
-            result["ranking_score"] = mutual_followers_count * 0.5 + mutual_followings_count * 0.5
+            result["ranking_score"] = mutual_followers_count * \
+                0.5 + mutual_followings_count * 0.5
 
     # Sort by ranking score
-    ranked_results = sorted(results, key=lambda x: x["ranking_score"], reverse=True)
+    ranked_results = sorted(
+        results, key=lambda x: x["ranking_score"], reverse=True)
 
     # Return the top 6 ranked users
     return jsonify(ranked_results[:6]), 200

@@ -7,7 +7,7 @@ import collage_server as collage
 from flask_jwt_extended import jwt_required, get_jwt
 from charset_normalizer import from_bytes
 from collage_server.firebase import auth
-from collage_server.server.main import firebase_jwt_required
+from collage_server.api.main import firebase_jwt_required
 
 # INPUT: .ics calendar file
 # WORK: parses file, saves unique classes and information into class_schedule table
@@ -26,7 +26,7 @@ from collage_server.server.main import firebase_jwt_required
 #     print(f"Received file: {file.filename}")
 #     if not file.filename.endswith('.ics'):
 #         return jsonify({"error": "Invalid file type. Please upload a .ics file."}), 400
-    
+
 #     try:
 #         raw_content = file.read()
 #         encoding = from_bytes(raw_content).best().encoding
@@ -49,7 +49,7 @@ from collage_server.server.main import firebase_jwt_required
 #             start_time = event.begin.datetime
 #             end_time = event.end.datetime if event.end else None
 #             location = event.location
-            
+
 #             # Handle multiple weekdays from the event's recurring rule or default to single day
 #             extra_content = str(event.extra)
 #             if 'RRULE:' in extra_content:
@@ -98,10 +98,10 @@ from collage_server.server.main import firebase_jwt_required
 #                         course_code = VALUES(course_code)
 #                     """
 #                     cursor.execute(insert_schedule_query, (
-#                         user_id, 
-#                         course_id, 
-#                         unique_class['start_time'], 
-#                         unique_class['end_time'], 
+#                         user_id,
+#                         course_id,
+#                         unique_class['start_time'],
+#                         unique_class['end_time'],
 #                         unique_class['location'],
 #                         course_type,
 #                         course_code
@@ -150,15 +150,15 @@ from collage_server.server.main import firebase_jwt_required
 
 #                 except Exception as e:
 #                     print(f"Error logging schedule upload action: {e}")
-            
+
 #             except Exception as e:
 #                 connection.rollback()
 #                 print(str(e))
 #                 return jsonify({"error": f"Database error: {str(e)}"}), 500
-        
+
 #         classes_list = list(unique_classes.values())
 #         return jsonify(classes_list)
-    
+
 #     except Exception as e:
 #         print(str(e))
 #         return jsonify({"error": str(e)}), 500
@@ -215,7 +215,7 @@ def upload_ics():
                 weekdays = byday_part[0].replace('BYDAY=', '').split(',') if byday_part else []
             else:
                 weekdays = [event.begin.datetime.strftime('%A')]
-            
+
             unique_key = (course_code, course_type)
             if unique_key not in unique_classes:
                 unique_classes[unique_key] = {
@@ -265,7 +265,7 @@ def upload_ics():
             """
             with connection.cursor(dictionary=True) as cursor:
                 cursor.executemany(insert_schedule_query, schedule_rows)
-                
+
                 # Retrieve the schedule_ids for the inserted/updated schedules
                 schedule_id_map = {}
                 for key in unique_keys:
@@ -277,7 +277,7 @@ def upload_ics():
                     result = cursor.fetchone()
                     if result:
                         schedule_id_map[key] = result['schedule_id']
-                
+
                 # Prepare bulk insert for schedule days
                 schedule_day_rows = []
                 for unique_key, unique_class in unique_classes.items():
@@ -317,7 +317,7 @@ def upload_ics():
 
         classes_list = list(unique_classes.values())
         return jsonify(classes_list)
-    
+
     except Exception as e:
         print(str(e))
         return jsonify({"error": str(e)}), 500
@@ -326,7 +326,7 @@ def get_course_id(course_code):
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
         query = """
-                SELECT course_id 
+                SELECT course_id
                 FROM courses
                 WHERE course_code = %s
         """
@@ -352,13 +352,13 @@ def get_schedule_courses():
         user_id = cursor.fetchone()['user_id']
 
         get_schedule_query = """
-            SELECT 
-                c.schedule_id AS schedule_id, 
-                c.course_id, 
+            SELECT
+                c.schedule_id AS schedule_id,
+                c.course_id,
                 CAST(c.start_time AS CHAR) AS start_time,
                 CAST(c.end_time AS CHAR) AS end_time,
-                c.location AS location, 
-                c.course_type AS course_type, 
+                c.location AS location,
+                c.course_type AS course_type,
                 c.course_code AS course_code,
                 GROUP_CONCAT(d.day_of_week ORDER BY FIELD(d.day_of_week, 'MO', 'TU', 'WE', 'TH', 'FR')) AS weekdays
             FROM class_schedules c
@@ -369,7 +369,7 @@ def get_schedule_courses():
         """
         cursor.execute(get_schedule_query, (user_id,))
         result = cursor.fetchall()
-    
+
     for row in result:
         row['deleted'] = False
         if 'weekdays' in row and row['weekdays']:
@@ -399,7 +399,7 @@ def add_course_schedule():
             VALUES (%s, %s, %s, %s, %s)
         """
         cursor.execute(insert_schedule_query, (user_id, course_id, start_time, end_time, location))
-        
+
         schedule_id = cursor.lastrowid
 
         insert_days_query = """
@@ -408,7 +408,7 @@ def add_course_schedule():
         """
         for day in weekdays:
             cursor.execute(insert_days_query, (schedule_id, day))
-        
+
     connection.commit()
 
 # Input: course id, start_time, end_time, location, weekdays
@@ -513,7 +513,7 @@ def delete_schedule():
             cursor.execute(delete_schedule_query, (user_id,))
         connection.commit()
         return jsonify({"message": "Course schedule deleted successfully"}), 200
-    
+
     except Exception as e:
         connection.rollback()
         return jsonify({"error": str(e)}), 500

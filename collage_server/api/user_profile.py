@@ -5,7 +5,7 @@ import io
 import mysql.connector
 import collage_server as collage
 from collage_server.firebase import auth
-from collage_server.server.main import firebase_jwt_required
+from collage_server.api.main import firebase_jwt_required
 from flask_jwt_extended import jwt_required, get_jwt
 
 # Route to get registration information

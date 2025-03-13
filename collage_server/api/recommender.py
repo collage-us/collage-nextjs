@@ -4,8 +4,8 @@ import collage_server as collage
 from flask_jwt_extended import jwt_required, get_jwt
 from firebase_admin import storage
 from sklearn.feature_extraction.text import TfidfVectorizer
-from collage_server.server.pdf_parser import extract_text_from_pdf
-from collage_server.server.main import firebase_jwt_required
+from collage_server.api.pdf_parser import extract_text_from_pdf
+from collage_server.api.main import firebase_jwt_required
 
 
 def extract_keywords_from_resume(file_path):

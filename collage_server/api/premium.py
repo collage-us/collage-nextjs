@@ -3,7 +3,7 @@ from flask import request, redirect, jsonify, Flask
 from dotenv import load_dotenv
 import collage_server as collage
 from collage_server.firebase import auth
-from collage_server.server.main import firebase_jwt_required
+from collage_server.api.main import firebase_jwt_required
 import stripe
 
 stripe.api_key=os.getenv("STRIPE_SECRET_KEY")
@@ -68,7 +68,7 @@ def webhook():
         return "Invalid payload", 400
     except stripe.error.SignatureVerificationError:
         return "Invalid signature", 400
-    
+
     if event and event['type'] == 'checkout.session.completed':
         session = event['data']['object']
         customer_email = session.get('customer_email')
@@ -114,7 +114,7 @@ def webhook():
                 """, (user_id,))
 
             connection.commit()
-    
+
     elif event and event['type'] in ['customer.subscription.deleted', 'customer.subscription.updated']:
         subscription = event['data']['object']
         cancelled = subscription.get('cancel_at_period_end')
@@ -140,7 +140,7 @@ def webhook():
                     new_status = 'canceled'
                 else:
                     new_status = 'active'
-                
+
                 update_query = """
                     UPDATE user_subscriptions
                     SET status = %s,

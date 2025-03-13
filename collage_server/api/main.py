@@ -61,7 +61,7 @@ def firebase_jwt_required(f):
 def home():
     return jsonify(working=True), 200
 
-import collage_server.server.threads
+import collage_server.api.threads
 
 
 

@@ -4,7 +4,7 @@ import flask
 import collage_server as collage
 from flask_jwt_extended import jwt_required, get_jwt
 from collage_server.firebase import auth
-from collage_server.server.main import firebase_jwt_required
+from collage_server.api.main import firebase_jwt_required
 
 # Return all followers for a given user.
 @collage.app.route('/api/connections', methods=['GET'])
@@ -89,7 +89,7 @@ def get_following():
         return jsonify(following), 200
     else:
         return jsonify({'message': 'Not following anyone'})
-    
+
 @collage.app.route('/api/following_ids', methods=['GET'])
 @firebase_jwt_required
 def get_following_ids_route():
@@ -102,10 +102,10 @@ def get_following_ids_route():
             SELECT u.user_id AS id
             FROM users u
             JOIN connections c ON u.user_id = c.followed_id
-            WHERE c.follower_id = %s AND c.relationship = 'following'               
+            WHERE c.follower_id = %s AND c.relationship = 'following'
         """, (user_id,))
         following_ids = [row['id'] for row in cursor.fetchall()]
-    
+
     return jsonify(following_ids), 200
 
 
