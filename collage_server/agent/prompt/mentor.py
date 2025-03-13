@@ -40,3 +40,22 @@ def augument_user_input(user_input, professor_data, page_summaries, history_text
         "a company different from Google should not recommended if the user wants UMich alums in Google."
     )
     return user_input
+
+
+# System prompt that elicits a LLM to generate a Google search query
+query_search_system_prompt = (
+    f"You are an AI agent that can search via Google. "
+    f"You are tasked with coming up with a query to Google search based a UMich student's questions.\n"
+    f"Only output the query itself. Example, 'apple company linkedin umich' or 'umich eecs 281 reddit coursicle workload'\n"
+    f"Always include the word linkedin in your query"
+    f"Do not restrict the query to one domain. e.g. Do not use site:xxx.com\n"
+    f"Avoid using the word alumni in the query\n"
+)
+
+
+def form_query_search_user_prompt(question, history_text):
+    """Regular prompt that elicits a LLM to generate a Google search query."""
+    return (
+        f"The student's question is: {question}\n"
+        f"The student's previous chat history: {history_text}\n"
+    )
