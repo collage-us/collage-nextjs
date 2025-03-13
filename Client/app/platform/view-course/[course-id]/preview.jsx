@@ -192,7 +192,7 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
             <div className="preview-card">
               <div className="title-grid">
                 <img
-                  src={courseData.icon_url}
+                  src={courseData.icon_url || "/icons/catalog-icon.svg"}
                   alt="classicon"
                   className="icon"
                 />
