@@ -4,7 +4,7 @@ export const schools = [
   "Ross School of Business",
   "School of Dentistry",
   "Marsal School of Education",
-  "School of Engineering",
+  "College of Engineering",
   "School of Environment and Sustainability",
   "School of Information",
   "School of Kinesiology",

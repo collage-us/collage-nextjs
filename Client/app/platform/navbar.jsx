@@ -2,7 +2,7 @@
 
 import React, { useState, lazy, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import useSWR from 'swr';          // <-- SWR import
 import { useAuth } from '@/components/auth-provider';
@@ -38,6 +38,7 @@ const PremiumFeaturePopup = lazy(() => import("./(premium-popup)/premium-popup")
 export default function Navbar() {
   const pathname = usePathname();
   const { user } = useAuth();
+  const router = useRouter();
 
   const searchParams = useSearchParams();
 
@@ -221,7 +222,7 @@ export default function Navbar() {
             // style={{width: "100%", display: "flex", flexDirection: "row", justifyContent: "center"}}
             className='sidebar'
           >
-            <Image src='/images/full-logo-white.png' className='collage-header'/>
+            <Image src='/images/full-logo-white.png' className='collage-header' onClick={() => {router.push('/platform')}}/>
           </Link>
         {/* </div> */}
 
