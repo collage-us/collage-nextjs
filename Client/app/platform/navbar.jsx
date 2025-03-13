@@ -1,4 +1,4 @@
-'use client';
+'use client'
 
 import React, { useState, lazy, useMemo, useEffect } from 'react';
 import Link from 'next/link';
