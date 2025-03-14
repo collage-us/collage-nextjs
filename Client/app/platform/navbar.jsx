@@ -92,7 +92,7 @@ export default function Navbar() {
   };
 
   const togglePremiumFilterPopup = (filter) => {
-    setShowPremiumPopup(true); 
+    setShowPremiumPopup(true);
   };
 
   const handleSearch = async () => {
@@ -119,7 +119,7 @@ export default function Navbar() {
       }
     }
   };
-  
+
 
   useEffect(() => {
     handleSearch();
@@ -175,12 +175,12 @@ export default function Navbar() {
       temp_data = temp_data.filter(item => item.major == true);
     }
     if(selectedPremiumFilters.includes('Minor Requirement')){
-      
+
     }
     console.log(selectedPremiumFilters)
     setFilteredCourses(temp_data);
 
-    
+
   }, [selectedCredits, selectedSubjects, selectedRequirement, selectedPremiumFilters])
 
 
@@ -212,14 +212,14 @@ export default function Navbar() {
 
   return (
     <div>
-      {showOnboardingPopup && 
+      {showOnboardingPopup &&
         <div className="onboarding-overlay">
           <OnboardingWrapper handleClose={handleClose}/>
         </div>
       }
       <div className={`main-grid ${showOnboardingPopup ? "disabled" : ""}`}>
         {/* <div className='sidebar'> */}
-          <Link href="/platform" 
+          <Link href="/platform"
             // style={{width: "100%", display: "flex", flexDirection: "row", justifyContent: "center"}}
             className='sidebar'
           >
@@ -373,8 +373,8 @@ export default function Navbar() {
                 Activity
               </Link>
               <Link
-                href='/platform/alumni-mentor'
-                className={`nav-link ${pathname.startsWith('/platform/alumni-mentor') ? 'active mentor' : ''}`}
+                href='/platform/mentor'
+                className={`nav-link ${pathname.startsWith('/platform/mentor') ? 'active mentor' : ''}`}
               >
                 Mentor
               </Link>
@@ -460,7 +460,7 @@ export default function Navbar() {
                   >
                     Light Workload
                   </button>
-                  
+
                   <FilterDropdown
                     title="Distribution Requirement"
                     options={distOptions} // TODO: Hardcoded values

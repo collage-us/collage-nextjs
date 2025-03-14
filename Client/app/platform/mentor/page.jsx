@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { TextInput, Image } from "@mantine/core";
+import "../(premium-popup)/premium-popup";
 import { IconSearch } from "@tabler/icons-react";
 import "./mentor.css";
 import { useAuth } from "@/components/auth-provider";
@@ -14,7 +15,7 @@ const renderMarkdown = (markdownText) => {
   return DOMPurify.sanitize(rawHtml); // Sanitize the HTML output
 };
 
-const ScheduleWrapper = ({ loggedIn, email }) => {
+const MentorWrapper = ({ loggedIn, email }) => {
   const [query, setQuery] = useState("");
   const [conversationHistory, setConversationHistory] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -223,4 +224,4 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   );
 };
 
-export default ScheduleWrapper;
+export default MentorWrapper;
