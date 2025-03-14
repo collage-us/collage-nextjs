@@ -184,7 +184,7 @@ const MentorWrapper = ({ loggedIn, email }) => {
             ))}
             {loading && (
               <div style={{ font: "Helvetica Neue" }}>
-                🔍 Searching the web, knowledge base, and database ...
+                <b>Collage AI 🤖:</b> <br /> 🔍 Searching the web, knowledge base, and database ...
               </div>
             )}
           </div>
