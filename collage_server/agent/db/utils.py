@@ -86,7 +86,8 @@ sql_tool = QueryEngineTool.from_defaults(
     query_engine=sql_query_engine,
     name="sql_tool",
     description=(
-        "Useful for translating a natural language query into a SQL query"
+        "Useful for translating a natural language query"
+        " into a SQL query into Collage database"
     ),
 )
 
