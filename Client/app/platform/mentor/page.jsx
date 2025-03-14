@@ -2,10 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import Cookies from "js-cookie";
-import styled from "styled-components";
-import PremiumPopup from "../(premium-popup)/premium-popup";
-import { Text, TextInput, Image } from "@mantine/core";
+import { TextInput, Image } from "@mantine/core";
+import "../(premium-popup)/premium-popup";
 import { IconSearch } from "@tabler/icons-react";
 import "./mentor.css";
 import { useAuth } from "@/components/auth-provider";
@@ -17,7 +15,7 @@ const renderMarkdown = (markdownText) => {
   return DOMPurify.sanitize(rawHtml); // Sanitize the HTML output
 };
 
-const ScheduleWrapper = ({ loggedIn, email }) => {
+const MentorWrapper = ({ loggedIn, email }) => {
   const [query, setQuery] = useState("");
   const [conversationHistory, setConversationHistory] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -146,9 +144,6 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
         </div>
       </div>
       <div className="mentor-chat-section">
-        {/* {!premiumUser &&
-          <PremiumPopup />
-        } */}
         <div className="mentor-header-container">
           <img
             src="/icons/black-mentor.svg"
@@ -229,4 +224,4 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   );
 };
 
-export default ScheduleWrapper;
+export default MentorWrapper;

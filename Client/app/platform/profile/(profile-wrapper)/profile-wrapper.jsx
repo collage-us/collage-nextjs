@@ -6,7 +6,7 @@ import PersonalInfo from "../(personal-box)/personal-info";
 import ActivityGlimpse from "../../(activity-glimpse)/activity-glimpse";
 import SavedCourses from "../../(saved-courses)/saved-courses";
 import ScheduleWrapper from "../../(schedule)/schedule-wrapper";
-import MentorWrapper from "../../alumni-mentor/page";
+import MentorWrapper from "../../mentor/page";
 import "./profile-wrapper.css";
 
 export default function ProfileWrapper({ loggedIn, email }) {
@@ -64,13 +64,6 @@ export default function ProfileWrapper({ loggedIn, email }) {
           <h1>Saved Courses</h1>
           <SavedCourses loggedIn={loggedIn} email={email}/>
         </Grid.Col>
-
-        {/* TODO: move this to a different place later */}
-        {/* This stays here temporarily for testing purposes */}
-        {/* <Grid.Col span={12}>
-          <h1>AI Alumni Mentor (Temporary)</h1>
-          <MentorWrapper loggedIn={loggedIn} email={email}/>
-        </Grid.Col> */}
       </Grid>
     </div>
   );
