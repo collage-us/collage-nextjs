@@ -95,19 +95,6 @@ sql_tool = QueryEngineTool.from_defaults(
 # Input Component
 ## This is the component that produces agent inputs to the rest of the components
 ## Can also put initialization logic here.
-# def agent_input_fn(state: Dict[str, Any]) -> str:
-#     """Agent input function.
-
-#     Returns:
-#         A Dictionary of output keys and values. If you are specifying
-#         src_key when defining links between this component and other
-#         components, make sure the src_key matches the specified output_key.
-#     """
-#     task = state["task"]
-#     if len(state["current_reasoning"]) == 0:
-#         reasoning_step = ObservationReasoningStep(observation=task.input)
-#         state["current_reasoning"].append(reasoning_step)
-#     return task.input
 def agent_input_fn(state: Dict[str, Any]) -> Dict:
     """Agent input function."""
     task = state["task"]
