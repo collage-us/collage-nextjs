@@ -5,10 +5,11 @@ from llama_index.agent.openai import OpenAIAgent
 from llama_index.llms.openai import OpenAI
 
 from collage_server.agent.web_search import search_web
-from collage_server.agent.utils.chat import truncate_history, basic_clean_query
+from collage_server.agent.utils.chat import truncate_history
 # import all mentor-related prompts/prompt templates
 from collage_server.agent.prompt.mentor import *
 from collage_server.agent.rmp_search import find_professors_in_query
+from collage_server.agent.db import *
 
 
 load_dotenv()
@@ -45,8 +46,10 @@ class Custom_Agent:
             professors_df = pd.read_csv(rmp_csv_data_path)
             professor_data = find_professors_in_query(query, professors_df)
 
+            db_summary = find_in_db(self.system_prompt, question)
+
             question = augument_user_input(
-                question, professor_data, page_summaries, history_text)
+                question, professor_data, page_summaries, history_text, db_summary)
             return self.chat(question)
 
         elif self.role == "advisor":
