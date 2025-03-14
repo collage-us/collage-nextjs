@@ -37,9 +37,12 @@ def augument_user_input(user_input, professor_data, page_summaries, history_text
     user_input += f"Results after searching in the database:\n{db_summary}\n"
     user_input += f"Previous conversation history:\n{history_text}\n"
     user_input += (
-        f"Output in the format of markdown Use ** and []() as you need."
-        " If there are users involved, link to their linkedin pages."
-        "Cite your response with links that the user can click on.\n"
+        f"Output in the format of markdown Use ** and []() as you need. "
+        "Cite your response with links that the user can click on. "
+        "If there are users involved and you have their linkedin urls "
+        "found in webpages, link to their linkedin pages. "
+        " But never hallucinate or make up linkedin urls. "
+        "If there are no urls linked to the name, just use their name."
     )
     user_input += (
         f"Example: [Bobbi Scott](https://www.linkedin.com/in/anthony-wohlfeil)"
