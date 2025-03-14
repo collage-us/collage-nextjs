@@ -52,11 +52,9 @@ table_names = [
     "courses",
     "threads",
     "manual_tags",
-    "user_ratings",
     "user_ratings_new",
     "connections",
     "profileViewers",
-    "saved_courses",
     "filters",
     "class_schedules",
     "class_schedule_days",
@@ -130,11 +128,16 @@ then that will be reflected in the current conversation history (see below).
 If the conversation history is None, use the user input. If its not None,
 generate a new SQL query that avoids the problems of the previous SQL query.
 
+Pay attention to the \"connections\" table, This connections table represents
+a follower-following relationship between users. Each row indicates that a user
+(follower_id) follows another user (followed_id).
+
 Input: {input}
 Convo history (failed attempts):
 {convo_history}
 
 New input: """
+
 retry_prompt = PromptTemplate(retry_prompt_str)
 
 
@@ -169,7 +172,8 @@ parse_react_output = StatefulFnComponent(fn=parse_react_output_fn)
 
 
 validate_prompt_str = """\
-Given the user query, validate whether the inferred SQL query and response from executing the query is correct and answers the query.
+Given the user query, validate whether the inferred SQL query and
+response from executing the query is correct and answers the query.
 
 Answer with YES or NO.
 
@@ -178,9 +182,10 @@ Inferred SQL query: {sql_query}
 SQL Response: {sql_response}
 
 Result: """
+
 validate_prompt = PromptTemplate(validate_prompt_str)
 
-MAX_ITER = 3
+MAX_ITER = 5 # TODO: adjust this
 
 
 def agent_output_fn(
@@ -202,7 +207,7 @@ def agent_output_fn(
             "sql_response": str(output),
         }
     )
-    qp = QP(chain=[validate_prompt_partial, OpenAI(model="gpt-4o-mini")])
+    qp = QP(chain=[validate_prompt_partial, OpenAI(model="gpt-4o")])
     validate_output = qp.run(input=task.input)
 
     state["count"] += 1

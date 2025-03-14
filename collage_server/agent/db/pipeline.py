@@ -14,7 +14,7 @@ def find_in_db(system_prompt, query):
     #         "agent_input": agent_input_component,
     #         "react_prompt": react_prompt_component,
     #         "llm": OpenAI(
-    #             model="gpt-4o-mini",
+    #             model="gpt-4o",
     #             system_prompt=system_prompt
     #         ),
     #         "react_output_parser": parse_react_output,
@@ -45,7 +45,7 @@ def find_in_db(system_prompt, query):
             "input": agent_input_component,
             "retry_prompt": retry_prompt,
             "llm": OpenAI(
-                model="gpt-4o-mini",
+                model="gpt-4o",
                 system_prompt=system_prompt
             ),
             "sql_query_engine": sql_query_engine,
@@ -62,7 +62,8 @@ def find_in_db(system_prompt, query):
         dest_key="convo_history",
         input_fn=lambda x: x["convo_history"],
     )
-    qp.add_chain(["retry_prompt", "llm", "sql_query_engine", "output_component"])
+    qp.add_chain(
+        ["retry_prompt", "llm", "sql_query_engine", "output_component"])
 
     agent = FnAgentWorker(
         fn=run_agent_fn,

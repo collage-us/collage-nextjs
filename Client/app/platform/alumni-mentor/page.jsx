@@ -28,10 +28,10 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
   const placeholderQuestions = [
     "Show me alumni who work at McKinsey as a Business Analyst.",
     "What careers did alumni who were EECS 485 IA go into?",
+    "What current, past and planned classes has Max Feldman, CEO of Collage, saved?",
     "Are there any alumni in the game industry who were not Computer Science majors?",
     "Should I consider taking Professor Chris Proulx's classes?",
     "What clubs should I join as a Pre-Law Transfer Student?",
-    "Who is Max Feldman, CEO of Collage?",
   ];
 
   const image_paths = [
