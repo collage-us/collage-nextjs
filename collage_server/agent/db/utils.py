@@ -132,6 +132,9 @@ Pay attention to the \"connections\" table, This connections table represents
 a follower-following relationship between users. Each row indicates that a user
 (follower_id) follows another user (followed_id).
 
+Also note that any mention of Collage should not be in the database query
+because it is not the \"college\" column in users table. It is a company name.
+
 Input: {input}
 Convo history (failed attempts):
 {convo_history}
@@ -185,7 +188,7 @@ Result: """
 
 validate_prompt = PromptTemplate(validate_prompt_str)
 
-MAX_ITER = 5 # TODO: adjust this
+MAX_ITER = 3 # TODO: adjust this
 
 
 def agent_output_fn(
