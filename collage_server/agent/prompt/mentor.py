@@ -21,7 +21,7 @@ def form_system_prompt(student_info_prompt, resume):
     )
 
 
-def augument_user_input(user_input, professor_data, page_summaries, history_text):
+def augument_user_input(user_input, professor_data, page_summaries, history_text, db_summary):
     """Augument the user input with additional information."""
     user_input = f"user_input: {user_input}\n"
     if professor_data:
@@ -34,6 +34,7 @@ def augument_user_input(user_input, professor_data, page_summaries, history_text
         )
 
     user_input += f"\nExtracted information from webpages:\n{page_summaries}\n"
+    user_input += f"Results after searching in the database:\n{db_summary}\n"
     user_input += f"Previous conversation history:\n{history_text}\n"
     user_input += (
         f"Output in the format of markdown Use ** and []() as you need."

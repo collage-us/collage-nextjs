@@ -189,7 +189,7 @@ const ScheduleWrapper = ({ loggedIn, email }) => {
             ))}
             {loading && (
               <div style={{ font: "Helvetica Neue" }}>
-                🔍 Searching the Web and Database ...
+                🔍 Searching the web, knowledge base, and database ...
               </div>
             )}
           </div>
