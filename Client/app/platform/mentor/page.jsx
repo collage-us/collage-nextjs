@@ -154,10 +154,11 @@ const MentorWrapper = ({ loggedIn, email }) => {
 
         <div className="mentor-subheader-container">
           Understand the secrets to success in college and beyond with our AI
-          Mentor! We've built our AI on the career journeys of thousands of
-          alumni and students across diverse industries. Discover the strategies
-          they used to succeed in their education and career, and use those
-          insights to pave your own path to success.
+          Mentor! We've trained our AI to be knowledgeable about your school's
+          unique alumni network, student body, degree requirements, professor
+          reviews, and more! Discover the strategies students and alumni used to
+          succeed in their education and career, and use those insights to make
+          the most of your college experience.
         </div>
 
         <div className="alumni-mentor-chat-box-outer">
@@ -184,7 +185,8 @@ const MentorWrapper = ({ loggedIn, email }) => {
             ))}
             {loading && (
               <div style={{ font: "Helvetica Neue" }}>
-                <b>Collage AI 🤖:</b> <br /> 🔍 Searching the web, knowledge base, and database ...
+                <b>Collage AI 🤖:</b> <br /> 🔍 Searching the web, knowledge
+                base, and database ...
               </div>
             )}
           </div>
