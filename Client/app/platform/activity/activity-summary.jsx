@@ -46,7 +46,8 @@ export default function ActivitySummary() {
 
   return (
     <div className="weekly-activity-box">
-      <h3>This week {formatDate(startOfWeek)} - {formatDate(endOfWeek)}</h3>
+      {/* <h3>This week {formatDate(startOfWeek)} - {formatDate(endOfWeek)}</h3> */}
+      <h3>Collage Activity Summary</h3>
       <div className="weekly-stats">
         <div className="weekly-stat">
           <img src="/icons/activity-saved-icon.svg" alt=""/>
@@ -58,7 +59,7 @@ export default function ActivitySummary() {
         </div>
         <div className="weekly-stat">
           <img src="/icons/activity-premium-purchase-icon.svg" alt=""/>
-          <p>{activity.premium_purchase_users} student{activity.premium_purchase_users !== 1 && 's'} started using <b>Premium</b></p>
+          <p>{activity.ai_mentor_queries} question{activity.ai_mentor_queries !== 1 && 's'} asked to our <b>AI Alumni Mentor</b></p>
         </div>
       </div>
     </div>

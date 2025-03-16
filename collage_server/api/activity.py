@@ -98,22 +98,40 @@ def get_weekly_activity():
     try:
         connection = collage.model.get_db()
         with connection.cursor(dictionary=True) as cursor:
-            query = """
+            # query = """
+            #     SELECT
+            #         COUNT(DISTINCT CASE WHEN action_type = 'course_save' THEN user_id END) AS saved_users,
+            #         COUNT(DISTINCT CASE WHEN action_type = 'schedule_upload' THEN user_id END) AS schedule_upload_users,
+            #         COUNT(DISTINCT CASE WHEN action_type = 'premium_purchase' THEN user_id END) AS premium_purchase_users
+            #     FROM actions
+            #     WHERE performed_at >= DATE_SUB(CURDATE(), INTERVAL DAYOFWEEK(CURDATE()) - 1 DAY)
+            #         AND performed_at < DATE_ADD(
+            #             DATE_SUB(CURDATE(), INTERVAL DAYOFWEEK(CURDATE()) - 1 DAY),
+            #             INTERVAL 7 DAY
+            #         );
+            # """
+            query = query = """
                 SELECT
                     COUNT(DISTINCT CASE WHEN action_type = 'course_save' THEN user_id END) AS saved_users,
-                    COUNT(DISTINCT CASE WHEN action_type = 'schedule_upload' THEN user_id END) AS schedule_upload_users,
-                    COUNT(DISTINCT CASE WHEN action_type = 'premium_purchase' THEN user_id END) AS premium_purchase_users
-                FROM actions
-                WHERE performed_at >= DATE_SUB(CURDATE(), INTERVAL DAYOFWEEK(CURDATE()) - 1 DAY)
-                    AND performed_at < DATE_ADD(
-                        DATE_SUB(CURDATE(), INTERVAL DAYOFWEEK(CURDATE()) - 1 DAY),
-                        INTERVAL 7 DAY
-                    );
+                    COUNT(DISTINCT CASE WHEN action_type = 'schedule_upload' THEN user_id END) AS schedule_upload_users
+                FROM actions;
             """
             cursor.execute(query)
             stats = cursor.fetchall()[0]
 
-            return jsonify(stats), 200
+            ai_usage_query = """
+                SELECT COUNT(*) AS ai_mentor_queries FROM ai_mentor_queries;
+            """
+            cursor.execute(ai_usage_query)
+            ai_output = cursor.fetchall()[0]
+
+            output = {
+                "saved_users": stats['saved_users'],
+                "schedule_upload_users": stats['schedule_upload_users'],
+                "ai_mentor_queries": ai_output['ai_mentor_queries']
+            }
+
+            return jsonify(output), 200
 
     except mysql.connector.Error as err:
         print("Error:", err)
