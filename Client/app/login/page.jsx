@@ -14,11 +14,11 @@ const Login = () => {
   const router = useRouter();
   const { user, loading } = useAuth();
 
-  useEffect(() => {
-    if (!loading && user) {
-      router.replace('/platform');
-    }
-  }, [user, loading, router]);
+  // useEffect(() => {
+  //   if (!loading && user) {
+  //     router.replace('/platform');
+  //   }
+  // }, [user, loading, router]);
 
   const handleLogin = async () => {
     try {

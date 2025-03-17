@@ -31,6 +31,7 @@ const Signup4 = lazy(() => import("./Signup-4"));
 const Signup5 = lazy(() => import("./Signup-5"));
 const Signup6 = lazy(() => import("./Signup-6"));
 const Signup7 = lazy(() => import("./Signup-7"));
+const Signup8 = lazy(() => import("./Signup-8"));
 
 
 const Signup = () => {
@@ -154,7 +155,7 @@ const Signup = () => {
     });
   };
   const handlePage = (e) => {
-    if (currPage != 6) {
+    if (currPage != 7) {
       handleNext(e);
     } else {
       handleSubmit(e);
@@ -265,29 +266,52 @@ const Signup = () => {
           </div>
         :
           <div className="signup-interests-page">
-            <div className="wrapperTitle">
-              <Title order={1}>Select your Interests</Title>
-              <p>Let us know what you're interested in pursuing following graduation.</p>
-            </div>
-            <Signup7 
-              interests={interests}
-              setInterests={setInterests}
-              setValid={setValidEntries}
-            />
-            <button
-              tabIndex={0}
-              onClick={handleSubmit}
-              className='bottomButton'
-              style={{
-                background: "#424B5C",
-                color: "#EFF4FF",
-                border: "1.5px solid #EFF4FF",
-                padding: "0.8rem 2rem"
-              }}
-            >
-              Start Collage!
-              {/* {buttonTexts[currPage]} */}
-            </button>
+            {currPage === 6 ? 
+              <div className="wrapperTitle">
+                <Title order={1}>Select your Interests</Title>
+                <p>Let us know what you're interested in pursuing following graduation.</p>
+              </div>
+              :
+              <div className="wrapperTitle">
+                <Title order={1}>Rate your Recent Courses</Title>
+                <p>Help out other students by sharing your experiences with these three courses.</p>
+              </div>
+            }
+            {currPage === 6 ?
+              <Signup7 
+                interests={interests}
+                setInterests={setInterests}
+                setValid={setValidEntries}
+              />
+              :
+              <Signup8 />
+            }
+            {currPage === 6 ?
+              <button
+                tabIndex={0}
+                onClick={handlePage}
+                className='bottomButton'
+              >
+                Next Step
+                <IconCircleArrowRight />
+                {/* {buttonTexts[currPage]} */}
+              </button>
+              :
+              <button
+                tabIndex={0}
+                onClick={handleSubmit}
+                className='bottomButton'
+                style={{
+                  background: "#424B5C",
+                  color: "#EFF4FF",
+                  border: "1.5px solid #EFF4FF",
+                  padding: "0.8rem 2rem"
+                }}
+              >
+                Start Collage!
+                {/* {buttonTexts[currPage]} */}
+              </button>
+            }
           </div>
       }
     </div>

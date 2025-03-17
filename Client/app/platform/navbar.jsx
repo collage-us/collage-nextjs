@@ -25,6 +25,7 @@ import {
   IconChevronUp,
   IconAdjustmentsHorizontal,
   IconSettings,
+  IconX
 } from '@tabler/icons-react';
 import '@mantine/core/styles/Button.css';
 import './navbar.css';
@@ -339,9 +340,16 @@ export default function Navbar() {
                   value={search}
                   onChange={(e) => setSearch(e.currentTarget.value)}
                   leftSection={<IconSearch style={{ width: rem(16), height: rem(16) }} />}
+
+                  // rightSection={<button style={{background: "none", border: "none", padding: "0", cursor: "pointer", display: "flex", alignItems: "center"}} onClick={(e) => {setSearch(''); handleSearch();}}>
+                  //     <IconX/>
+                  //   </button>
+                  // }
+
                   radius='xl'
                   placeholder='Search for a course, professor, subject, etc.'
                 />
+                
               </>
             )}
             <Group

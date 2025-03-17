@@ -110,6 +110,38 @@
   justify-items: center;
 }
 
+.signup-course-button {
+  display: flex;
+  align-items: center;
+  width: 40vw;
+  /* min-width: 40vw; */
+  padding: 10px 15px;
+  gap: 10px;
+
+  background: #fff;
+  border: 1px solid #A7A7A7;
+  border-radius: 15px;
+}
+
+.signup-course-button-icon {
+  flex-shrink: 0;
+}
+
+.signup-course-button-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.signup-course-button-code {
+  font-size: 18px;
+}
+
+.signup-course-button-rating {
+  flex-shrink: 0;
+}
+
 /* ---------- MOBILE (RESPONSIVE) CSS ---------- */
 /* Adjust breakpoints as needed (e.g. 768px or 600px) */
 @media (max-width: 768px) {

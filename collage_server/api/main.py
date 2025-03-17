@@ -366,7 +366,8 @@ def update_rating_new():
         # 1) Check if user has already rated in user_ratings_new
         check_query = """
             SELECT * FROM user_ratings_new
-             WHERE user_email = %s AND course_id = %s
+            WHERE user_email = %s AND course_id = %s
+            LIMIT 1
         """
         cursor.execute(check_query, (email, course_id))
         existing = cursor.fetchone()
@@ -469,7 +470,17 @@ def update_rating_new():
     connection.commit()
     return jsonify(success=True), 200
 
-
+@collage.app.route('/api/signup-courses', methods=['GET'])
+@firebase_jwt_required
+def get_signup_courses():
+    connection = collage.model.get_db()
+    with connection.cursor(dictionary=True) as cursor:
+        cursor.execute("""
+            SELECT icon_url, course_id, course_code, course_name
+            FROM courses
+        """)
+        course_list = cursor.fetchall()
+    return jsonify(course_list), 200
 
 @collage.app.route('/api/courses', methods=['GET']) # done
 @firebase_jwt_required
