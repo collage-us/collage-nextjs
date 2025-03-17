@@ -35,6 +35,7 @@ def augument_user_input(user_input, professor_data, page_summaries, history_text
 
     user_input += f"\nExtracted information from webpages:\n{page_summaries}\n"
     user_input += f"Results after searching in the database:\n{db_summary}\n"
+    user_input += "If results in the database shows no data, base your response on the webpage content.\n"
     user_input += f"Previous conversation history:\n{history_text}\n"
     user_input += (
         f"Output in the format of markdown Use ** and []() as you need. "
