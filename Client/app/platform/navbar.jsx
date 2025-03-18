@@ -178,7 +178,6 @@ export default function Navbar() {
     if(selectedPremiumFilters.includes('Minor Requirement')){
 
     }
-    console.log(selectedPremiumFilters)
     setFilteredCourses(temp_data);
 
 
@@ -207,7 +206,6 @@ export default function Navbar() {
       handleSearch();
       // Optionally do something here—SWR will already re-fetch whenever
       // `search` changes, so you might not need an explicit call.
-      // console.log('Enter pressed, searching...');
     }
   }
 

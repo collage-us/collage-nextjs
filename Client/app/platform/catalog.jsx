@@ -9,7 +9,6 @@ const Catalog = ({ currData }) => {
   // Pagination state
   const [displayedCourses, setDisplayedCourses] = useState([]);
   const [hasMore, setHasMore] = useState(true);
-  console.log(currData);
 
   useEffect(() => {
     // Initially load the first 28 courses

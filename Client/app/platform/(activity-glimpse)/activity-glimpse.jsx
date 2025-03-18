@@ -62,7 +62,6 @@ export default function ActivityGlimpse() {
   }, [])
 
   const handleExploreMore = () => {
-    // console.log("Need to implement redirect here")
   };
 
   return (

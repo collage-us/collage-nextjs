@@ -24,14 +24,14 @@ import { useAuth } from '@/components/auth-provider';
 import { getAuth, getIdToken, signInWithPopup } from "firebase/auth";
 import dayjs from 'dayjs';
 
-const Signup1 = lazy(() => import("./Signup-1"));
-const Signup2 = lazy(() => import("./Signup-2"));
-const Signup3 = lazy(() => import("./Signup-3"));
-const Signup4 = lazy(() => import("./Signup-4"));
-const Signup5 = lazy(() => import("./Signup-5"));
-const Signup6 = lazy(() => import("./Signup-6"));
-const Signup7 = lazy(() => import("./Signup-7"));
-const Signup8 = lazy(() => import("./Signup-8"));
+import Signup1 from "./Signup-1";
+import Signup2 from "./Signup-2";
+import Signup3 from "./Signup-3";
+import Signup4 from "./Signup-4";
+import Signup5 from "./Signup-5";
+import Signup6 from "./Signup-6";
+import Signup7 from "./Signup-7";
+import Signup8 from "./Signup-8";
 
 
 const Signup = () => {

@@ -73,7 +73,7 @@ def login():
     id_token = auth_header.split('Bearer ')[1]
     user_info = auth.verify_id_token(id_token)
     user_email = user_info['email'].lower()
-    print(user_info)
+    # print(user_info)
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -112,7 +112,7 @@ def login():
                 ))
                 new_id = cursor.lastrowid
                 connection.commit()
-                print(new_id)
+                # print(new_id)
                 # Create user's jwt_token
                 jwt_token = create_access_token(
                     identity=user_info['email'],
@@ -196,7 +196,7 @@ def signup():
     """
     user_info = request.user
     user_id = user_info['db_user_id']
-    print(user_id)
+    # print(user_id)
     data = flask.request.get_json()
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -558,7 +558,7 @@ def get_user_stats():
     """
     cursor.execute(enrollment_date_query, (user_id,))
     enrollment_date = cursor.fetchone()
-    print(enrollment_date)
+    # print(enrollment_date)
     # enrollment_date = datetime.date(2020,1,1) if enrollment_date is None else enrollment_date['enrollment_date']
 
     connection.close()
@@ -660,7 +660,7 @@ def delete():
                    ('leohchoi@utexas.edu',))
     conn.commit()
     conn.close()
-    print('jaden deleted')
+    # print('jaden deleted')
     return jsonify({"flag": "success"})
 
 
