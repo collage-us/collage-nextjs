@@ -29,7 +29,7 @@ const MentorWrapper = ({ loggedIn, email }) => {
     "Are there any alumni in the game industry?",
     "Should I consider taking Professor Chris Proulx's classes?",
     "What clubs should I join as a Pre-Law Transfer Student?",
-    "How many credits has Charlie Zhang completed?",
+    "Who am I?",
   ];
 
   const image_paths = [
