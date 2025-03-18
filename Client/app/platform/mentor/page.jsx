@@ -26,10 +26,10 @@ const MentorWrapper = ({ loggedIn, email }) => {
   const placeholderQuestions = [
     "Show me alumni who work at McKinsey as a Business Analyst.",
     "What careers did alumni who were EECS 485 IA go into?",
-    "Are there any alumni in the game industry who were not Computer Science majors?",
+    "Are there any alumni in the game industry?",
     "Should I consider taking Professor Chris Proulx's classes?",
     "What clubs should I join as a Pre-Law Transfer Student?",
-    "How many credits has Charlie Zhang completed?",
+    "Who am I?",
   ];
 
   const image_paths = [
