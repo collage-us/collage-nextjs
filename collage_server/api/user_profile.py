@@ -148,28 +148,38 @@ def activity_glimpse():
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
+        # schedule_query = """
+        #     SELECT users.user_id, users.full_name, users.profile_img_url, users.schedule_ics_url
+        #     FROM users
+        #     JOIN connections
+        #     ON users.user_id = connections.followed_id
+        #     WHERE users.schedule_ics_url IS NOT NULL
+        #     AND connections.relationship = 'following'
+        #     AND connections.follower_id = %s;
+        # """
         schedule_query = """
             SELECT users.user_id, users.full_name, users.profile_img_url, users.schedule_ics_url
             FROM users
-            JOIN connections
-            ON users.user_id = connections.followed_id
             WHERE users.schedule_ics_url IS NOT NULL
-            AND connections.relationship = 'following'
-            AND connections.follower_id = %s;
         """
-        cursor.execute(schedule_query, (user_id,))
+        cursor.execute(schedule_query)
         schedule_users = cursor.fetchall()
 
+        # resume_query = """
+        #     SELECT users.user_id, users.full_name, users.profile_img_url, users.resume_url
+        #     FROM users
+        #     JOIN connections
+        #     ON users.user_id = connections.followed_id
+        #     WHERE users.resume_url IS NOT NULL
+        #     AND connections.relationship = 'following'
+        #     AND connections.follower_id = %s;
+        # """
         resume_query = """
             SELECT users.user_id, users.full_name, users.profile_img_url, users.resume_url
             FROM users
-            JOIN connections
-            ON users.user_id = connections.followed_id
             WHERE users.resume_url IS NOT NULL
-            AND connections.relationship = 'following'
-            AND connections.follower_id = %s;
         """
-        cursor.execute(resume_query, (user_id,))
+        cursor.execute(resume_query)
         resume_users = cursor.fetchall()
     connection.commit()
 
