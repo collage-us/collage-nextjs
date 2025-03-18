@@ -65,8 +65,8 @@ export default function CameraPopover({
             <Dropzone.Accept>
               <IconUpload
                 style={{
-                  width: "100%",
-                  height: "100%",
+                  width: rem(30),
+                  height: rem(30),
                   color: "var(--mantine-color-blue-6)",
                 }}
                 stroke={1.5}
@@ -75,8 +75,8 @@ export default function CameraPopover({
             <Dropzone.Reject>
               <IconX
                 style={{
-                  width: "100%",
-                  height: "100%",
+                  width: rem(30),
+                  height: rem(30),
                   color: "var(--mantine-color-red-6)",
                 }}
                 stroke={1.5}
