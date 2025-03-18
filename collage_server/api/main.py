@@ -73,6 +73,7 @@ def login():
     id_token = auth_header.split('Bearer ')[1]
     user_info = auth.verify_id_token(id_token)
     user_email = user_info['email'].lower()
+    print(user_info)
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -106,7 +107,7 @@ def login():
                     VALUES (%s, %s, %s, %s)
                 """
                 cursor.execute(insert_new_query, (
-                    user_info['email'], user_info['picture'], "placeholder",
+                    user_info['email'], user_info['picture'], user_info['name'],
                     1 if is_demo_user else 0
                 ))
                 new_id = cursor.lastrowid
