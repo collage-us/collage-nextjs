@@ -181,7 +181,7 @@ def activity_glimpse():
             WHERE users.resume_url IS NOT NULL
             AND users.user_id != %s;
         """
-        cursor.execute(resume_query)
+        cursor.execute(resume_query, (user_id,))
         resume_users = cursor.fetchall()
     connection.commit()
 
