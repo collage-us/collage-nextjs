@@ -161,8 +161,9 @@ def activity_glimpse():
             SELECT users.user_id, users.full_name, users.profile_img_url, users.schedule_ics_url
             FROM users
             WHERE users.schedule_ics_url IS NOT NULL
+            AND users.user_id != %s;
         """
-        cursor.execute(schedule_query)
+        cursor.execute(schedule_query, (user_id,))
         schedule_users = cursor.fetchall()
 
         # resume_query = """
@@ -178,6 +179,7 @@ def activity_glimpse():
             SELECT users.user_id, users.full_name, users.profile_img_url, users.resume_url
             FROM users
             WHERE users.resume_url IS NOT NULL
+            AND users.user_id != %s;
         """
         cursor.execute(resume_query)
         resume_users = cursor.fetchall()

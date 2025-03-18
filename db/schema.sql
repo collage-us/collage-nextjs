@@ -179,6 +179,7 @@ CREATE TABLE actions (
     user_id INT NOT NULL,
     action_type ENUM('course_save', 'schedule_upload', 'premium_purchase', 'comment', 'join') NOT NULL,
     action_key INT,
+    course_name VARCHAR(255),
     performed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
