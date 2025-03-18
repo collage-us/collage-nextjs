@@ -59,7 +59,8 @@ function Threads({ courseId, fetchPreview }) {
         "/api/post-thread", 
         {
           course_id: courseId,
-          content: newThread
+          content: newThread,
+          course_name: courseData.course_code
         },
         {
           headers: {

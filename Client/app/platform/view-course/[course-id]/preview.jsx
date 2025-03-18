@@ -65,7 +65,7 @@ const Preview = ({ courseId, refetch, percentMatch, fetchPreview }) => {
       axios
         .post(
           "/api/save-course",
-          { course_id: courseId, collection },
+          { course_id: courseId, collection, course_name: courseData.course_code },
           {
             headers: {
               "Content-Type": "application/json",

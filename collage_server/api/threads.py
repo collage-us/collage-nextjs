@@ -39,6 +39,7 @@ def post_thread():
     user_id = user_info.get("db_user_id")
     content = request_data.get("content")
     course_id = request_data.get("course_id")
+    course_name = request_data.get("course_name")
 
     # do the checks in frontend for content so that they can't abuse submit an empty string
     if not course_id or not user_id or not content:
@@ -92,10 +93,10 @@ def post_thread():
 
                 # insert new action
                 query = """
-                    INSERT INTO actions (user_id, action_type, action_key)
-                    VALUES (%s, 'comment', %s)
+                    INSERT INTO actions (user_id, action_type, action_key, course_name)
+                    VALUES (%s, 'comment', %s, %s)
                 """
-                cursor.execute(query, (user_id, course_id))
+                cursor.execute(query, (user_id, course_id, course_name))
                 conn.commit()
 
         except Exception as e:

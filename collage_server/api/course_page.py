@@ -125,6 +125,7 @@ def save_course():
     course_id = request.json.get('course_id')
     collection = request.json.get('collection')
     table_name = "saved_courses_" + collection.lower()
+    course_name = request.json.get('course_name')
 
     try:
         connection = collage.model.get_db()
@@ -162,10 +163,10 @@ def save_course():
 
                     # insert new action
                     query = """
-                        INSERT INTO actions (user_id, action_type, action_key)
-                        VALUES (%s, 'course_save', %s)
+                        INSERT INTO actions (user_id, action_type, action_key, course_name)
+                        VALUES (%s, 'course_save', %s, %s)
                     """
-                    cursor.execute(query, (user_id, course_id))
+                    cursor.execute(query, (user_id, course_id, course_name))
                     connection.commit()
             except Exception as e:
                 print(f"Error logging course save action: {e}")

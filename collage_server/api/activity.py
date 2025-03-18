@@ -31,7 +31,8 @@ def get_activities():
                     a.action_id,
                     a.action_type,
                     a.action_key,
-                    a.performed_at
+                    a.performed_at,
+                    a.course_name
                 FROM connections c
                 JOIN users u
                   ON u.user_id = c.followed_id
@@ -44,7 +45,8 @@ def get_activities():
             cursor.execute(query, (user_id,))
             rows = cursor.fetchall()
 
-            join_count = sum(1 for row in rows if row['action_type'] == 'join')
+            # join_count = sum(1 for row in rows if row['action_type'] == 'join')
+            join_count = 0
 
             actions_list = []
 
@@ -55,19 +57,23 @@ def get_activities():
                 if row['action_id'] is None:
                     continue
 
+                if row['action_type'] == "join":
+                    join_count += 1
+
                 if row['action_type'] == "premium_purchase":
                     premium_count += 1
                     if premium_count >= 10:
                         tenth_premium_purchase = True
                         premium_count = 0
 
-                if row['action_type'] == "join" and join_count < 5:
+                if row['action_type'] == "join" and join_count < 5 and join_count % 5 == 0:
                     continue  #only show join count if it's larger than 10
-
+                
                 action_dict = {
                     "action_id": row['action_id'],
                     "action_type": row['action_type'],
                     "action_key": row['action_key'],
+                    "course_name": row['course_name'],
                     "performed_at": row['performed_at'],
                     "user_id": row['user_id'],
                     "full_name": row['full_name'],
@@ -84,8 +90,8 @@ def get_activities():
 
             return jsonify(actions_list), 200
 
-    except mysql.connector.Error as err:
-        print("Error:", err)
+    except:
+        # print("Error:", err)
         return jsonify({'error': 'Database error'}), 500
 
 

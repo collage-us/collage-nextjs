@@ -35,7 +35,7 @@ export default function SaveNotification({action, timeAgo}) {
       "major": action.major,
       "gradYear": action.graduation_year % 100,
     });
-    fetchCourseName();
+    // fetchCourseName();
   }, [action]);
 
   return (
@@ -43,7 +43,7 @@ export default function SaveNotification({action, timeAgo}) {
       <div className="save-top-row">
         <div className="save-text">
           <IconBookmarkFilled />
-          <p>{action.full_name} <b>saved</b> {courseName}</p>
+          <p>{action.full_name} <b>saved</b> {action.course_name}</p>
         </div>
         <p className="time-ago">{timeAgo}</p>
       </div>
