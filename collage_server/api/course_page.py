@@ -167,6 +167,7 @@ def save_course():
                         VALUES (%s, 'course_save', %s, %s)
                     """
                     cursor.execute(query, (user_id, course_id, course_name))
+                    cursor.execute("""UPDATE courses SET num_saves=num_saves+1 WHERE course_id=%s""", (course_id,))
                     connection.commit()
             except Exception as e:
                 print(f"Error logging course save action: {e}")
@@ -323,6 +324,7 @@ def delete_saved_course():
               WHERE user_id=%s AND course_id = %s
           """
             cursor.execute(query, (user_id, course_id,))
+            cursor.execute("""UPDATE courses SET num_saves=GREATEST(0, num_saves-1) WHERE course_id=%s""", (course_id,))
             connection.commit()
 
             return jsonify({'message': 'Course unsaved successfully'})
@@ -353,6 +355,7 @@ def delete_saved_course():
               WHERE user_id=%s AND course_id = %s
           """
             cursor.execute(delete_query, (user_id, course_id,))
+            cursor.execute("""UPDATE courses SET num_saves=GREATEST(0, num_saves-1) WHERE course_id=%s""", (course_id,))
             connection.commit()
             return jsonify({'message': 'Course unsaved successfully'})
 

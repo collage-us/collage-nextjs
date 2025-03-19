@@ -169,13 +169,13 @@ export default function Navbar() {
       temp_data = temp_data.filter(item => selectedRequirement.includes(item.req_name))
     }
     if(selectedPremiumFilters.includes('Career Relevance')){
-
+      temp_data = temp_data.filter(item => item.career == true)
     }
     if(selectedPremiumFilters.includes('Likely to be Available')){
-
+      temp_data = temp_data.filter(item => item.num_saves < 5)
     }
     if(selectedPremiumFilters.includes('Best with Friends')){
-
+      temp_data = temp_data.filter(item => item.friends == true)
     }
     if(selectedPremiumFilters.includes('Major Requirement')){
       temp_data = temp_data.filter(item => item.major == true);
