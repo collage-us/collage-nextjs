@@ -53,6 +53,7 @@ CREATE TABLE courses (
     total_rating FLOAT DEFAULT 0.0,
     num_ratings INT DEFAULT 0,
     open_status VARCHAR(255),
+    num_saves INT DEFAULT 0,
     tag_1 VARCHAR(255) NOT NULL,
     tag_2 VARCHAR(255) NOT NULL,
     tag_3 VARCHAR(255) NOT NULL,

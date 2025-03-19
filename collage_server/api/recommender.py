@@ -159,10 +159,8 @@ def search_with_filters():
     query = f"""
         SELECT
             c.course_id, c.course_code, c.credit_hours, c.topic_description, c.course_name, c.class_topic, c.req_name, c.icon_url,
-            c.total_rating, c.num_ratings, c.tag_1, c.tag_2, c.tag_3, c.tag_4, c.tag_5,
-            COUNT(sc.user_id) AS save_count
+            c.total_rating, c.num_ratings, c.tag_1, c.tag_2, c.tag_3, c.tag_4, c.tag_5, c.num_saves
         FROM courses c
-        LEFT JOIN saved_courses sc ON c.course_id = sc.course_id
         {where_clause}
         GROUP BY c.course_id
     """
@@ -194,15 +192,25 @@ def search_with_filters():
                 major_query = major_query + " OR "
             major_query = major_query + "m.major_name LIKE '%" + major.strip() + "%'"
         major_query = major_query + ")"
-        print(major_query)
 
         cursor.execute(major_query)
         found_classes = cursor.fetchall()
-        print(found_classes)
         major_reqs = set([x['course_id'] for x in found_classes])
-        print(major_reqs)
         if not results:
             return jsonify({"error": "No results found"}), 404  # Handle empty query results
+
+        cursor.execute("SELECT followed_id from connections WHERE follower_id=%s AND relationship='following'", (user_id,))
+        common_courses = set({})
+        followed_users = cursor.fetchall()
+        for user in followed_users:
+            cursor.execute("SELECT course_id from saved_courses_current WHERE user_id=%s", (user['followed_id'],))
+            courses = cursor.fetchall()
+            for course in courses:
+                common_courses.add(course['course_id'])
+            cursor.execute("SELECT course_id from saved_courses_planned WHERE user_id=%s", (user['followed_id'],))
+            courses = cursor.fetchall()
+            for course in courses:
+                common_courses.add(course['course_id'])
 
         with connection.cursor(dictionary=True) as cursor:
             user_keywords = update_user_keywords(request.user)
@@ -212,8 +220,10 @@ def search_with_filters():
         for item in results:
             if item['course_id'] in major_reqs:
                 item['major'] = True
-            if user_school and item['topic_description'].lower() in user_school.lower():
+            if user_school and (item['topic_description'].lower() in user_school.lower() or user_school.lower() in item['topic_description'].lower()):
                 item['career'] = True
+            if item['course_id'] in common_courses:
+                item['friends'] = True
             course_tags = [item[f'tag_{str(i)}'] for i in range(1, 6) if item[f'tag_{str(i)}']]
             item['tags'] = course_tags
 
@@ -222,8 +232,8 @@ def search_with_filters():
                 item['rating'] = item['total_rating'] / item['num_ratings']
 
             semantic_score = calculate_similarity(user_keywords, course_tags)
-            max_saves = max([r['save_count'] for r in results]) if results else 1
-            save_score = item['save_count'] / max_saves if max_saves > 0 else 0
+            max_saves = max([r['num_saves'] for r in results]) if results else 1
+            save_score = item['num_saves'] / max_saves if max_saves > 0 else 0
 
             semantic_weight = 0.5
             rating_weight = 0.3
