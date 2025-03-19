@@ -8,14 +8,17 @@ import PremiumPurchaseNotification from "./premium-purchase-notif";
 import CommentNotification from "./comment-notif";
 import JoinNotification from "./join-notif";
 import WeeklyActivity from "./activity-summary";
+import LoadingIcon from "../../(loading-icon)/loading";
 import axios from "axios";
 import "./activity.css";
 
 export default function ActivityPage() {
   const [actions, setActions] = useState([])
+  const [loading, setLoading] = useState(false);
   const { user } = useAuth();
 
   useEffect(() => {
+    setLoading(true);
     axios
       .get('/api/get-activities', {
         headers: {
@@ -24,9 +27,10 @@ export default function ActivityPage() {
         },
       })
       .then((response) => {
+        setLoading(false);
         setActions(response.data);
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {setLoading(false); console.error(err);});
   }, []);
 
   const getTimeAgo = (timestampString) => {
@@ -57,47 +61,51 @@ export default function ActivityPage() {
         <WeeklyActivity/>
       </div>
 
-      <div className="activity-notifications-box">
-        {actions.length > 0 ? (
-          actions.map((action) => {
-            if (action.action_type === 'course_save') {
-              return (
-                <div key={action.action_id}>
-                  <SaveNotification action={action} timeAgo={getTimeAgo(action.performed_at)}/>
-                </div>
-              );
-            } else if (action.action_type === 'schedule_upload') {
-              return (
-                <div key={action.action_id}>
-                  <ScheduleNotification action={action} timeAgo={getTimeAgo(action.performed_at)} />
-                </div>
-              );
-            } else if (action.action_type === 'premium_purchase') {
-              return (
-                <div key={action.action_id}>
-                  <PremiumPurchaseNotification action={action} timeAgo={getTimeAgo(action.performed_at)} />
-                </div>
-              );
-            } else if (action.action_type === 'comment') {
-              return (
-                <div key={action.action_id}>
-                  <CommentNotification action={action} timeAgo={getTimeAgo(action.performed_at)} />
-                </div>
-              );
-            } else if (action.action_type === 'join') {
-              return (
-                <div key={action.action_id}>
-                  <JoinNotification action={action} timeAgo={getTimeAgo(action.performed_at)} />
-                </div>
-              );
-            }
-            return null;
-            
-          })
-        ) : (
-          <p>No activity found.</p>
-        )}
-      </div>
+      {loading ? 
+        <LoadingIcon />
+        :
+        <div className="activity-notifications-box">
+          {actions.length > 0 ? (
+            actions.map((action) => {
+              if (action.action_type === 'course_save') {
+                return (
+                  <div key={action.action_id}>
+                    <SaveNotification action={action} timeAgo={getTimeAgo(action.performed_at)}/>
+                  </div>
+                );
+              } else if (action.action_type === 'schedule_upload') {
+                return (
+                  <div key={action.action_id}>
+                    <ScheduleNotification action={action} timeAgo={getTimeAgo(action.performed_at)} />
+                  </div>
+                );
+              } else if (action.action_type === 'premium_purchase') {
+                return (
+                  <div key={action.action_id}>
+                    <PremiumPurchaseNotification action={action} timeAgo={getTimeAgo(action.performed_at)} />
+                  </div>
+                );
+              } else if (action.action_type === 'comment') {
+                return (
+                  <div key={action.action_id}>
+                    <CommentNotification action={action} timeAgo={getTimeAgo(action.performed_at)} />
+                  </div>
+                );
+              } else if (action.action_type === 'join') {
+                return (
+                  <div key={action.action_id}>
+                    <JoinNotification action={action} timeAgo={getTimeAgo(action.performed_at)} />
+                  </div>
+                );
+              }
+              return null;
+              
+            })
+          ) : (
+            <p>No activity found.</p>
+          )}
+        </div>
+      }
     </div>
   );
 };
