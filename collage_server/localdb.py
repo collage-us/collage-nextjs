@@ -271,8 +271,28 @@ def insert_major_reqs():
 # upload_majors()
 # insert_major_reqs()
 
+# with connection.cursor(dictionary=True) as cursor:
+#     sample_query = """SELECT m.school, mr.course_id FROM majors m, major_requirements mr
+#                       WHERE m.major_id=mr.major_id and m.major_name LIKE '%Computer Science%'"""
+#     cursor.execute(sample_query)
+#     print(cursor.fetchall())
+
 with connection.cursor(dictionary=True) as cursor:
-    sample_query = """SELECT m.school, mr.course_id FROM majors m, major_requirements mr
-                      WHERE m.major_id=mr.major_id and m.major_name LIKE '%Computer Science%'"""
-    cursor.execute(sample_query)
+    # sample_query = """SELECT course_id FROM courses"""
+    # cursor.execute(sample_query)
+    # for entry in cursor.fetchall():
+    #     count = 0
+    #     cursor.execute("""SELECT COUNT(*) FROM saved_courses_past WHERE course_id=%s""", (entry['course_id'],))
+    #     count += cursor.fetchone()['COUNT(*)']
+    #     cursor.execute("""SELECT COUNT(*) FROM saved_courses_current WHERE course_id=%s""", (entry['course_id'],))
+    #     count += cursor.fetchone()['COUNT(*)']
+    #     cursor.execute("""SELECT COUNT(*) FROM saved_courses_planned WHERE course_id=%s""", (entry['course_id'],))
+    #     count += cursor.fetchone()['COUNT(*)']
+    #     if count > 0:
+    #         cursor.execute("""UPDATE courses SET num_saves=%s WHERE course_id=%s""", (count, entry['course_id'],))
+    #     print(str(entry['course_id']) + ': ' + str(count))
+    cursor.execute("""SELECT num_saves FROM courses WHERE course_id=%s""", (6190,))
+    print(cursor.fetchall())
+    cursor.execute("""UPDATE courses SET num_saves=num_saves+1 WHERE course_id=%s""", (6190,))
+    cursor.execute("""SELECT num_saves FROM courses WHERE course_id=%s""", (6190,))
     print(cursor.fetchall())
