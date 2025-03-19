@@ -32,6 +32,7 @@ import Signup5 from "./Signup-5";
 import Signup6 from "./Signup-6";
 import Signup7 from "./Signup-7";
 import Signup8 from "./Signup-8";
+import LoadingIcon from "../(loading-icon)/loading";
 
 
 const Signup = () => {
@@ -55,6 +56,7 @@ const Signup = () => {
   const [validEntries, setValidEntries] = useState(false); //should be set to true when the states of the current page are valid
   const [renewUser, setRenewUser] = useState(searchParams.get("renew") === "true");
   const [linkedin, setLinkedin] = useState("");
+  const [startLoading, setStartLoading] = useState(false);
 
   // Prevent access of platform if not logged in
   useEffect(() => {
@@ -108,6 +110,7 @@ const Signup = () => {
       const all_majors = remove_dups_majors.join(", ");
       const remove_dups_minors = showMinor ? [...new Set(minorsSelected)] : [] ;
       const all_minors = remove_dups_minors.join(", ");
+      setStartLoading(true);
       const response = await axios.post(
         "/api/signup",
         {
@@ -132,8 +135,10 @@ const Signup = () => {
           },
         }
       );
+      setStartLoading(false);
       router.replace("/platform?new=true");
     } catch (error) {
+      setStartLoading(false);
       console.error(
         "Error during signup:",
         error.response?.data || error.message
@@ -163,6 +168,10 @@ const Signup = () => {
   }
 
   return (
+    <>
+    {startLoading ? 
+      <LoadingIcon />
+      :
     <div className='signup-wrapper'>
       <Dialog
         opened={errorDialog}
@@ -315,6 +324,8 @@ const Signup = () => {
           </div>
       }
     </div>
+    }
+    </>
   );
 };
 
