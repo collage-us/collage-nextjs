@@ -124,18 +124,28 @@ const Calendar = ({ events, setEvents, editMode, save, cancel }) => {
         <div className="calendar-main-grid">
           {events && Object.values(events).map((classInfo, index) => {
             const { course_code, course_type, weekdays, start_time, end_time, location } = classInfo;
+            console.log(weekdays);
 
             const eventColor = backgroundColors[index % backgroundColors.length];
             const lineColor = subColors[index % subColors.length];
-            const diff = timeDiff(start_time, end_time);
 
-            return weekdays.map((day) => (
+            const missingTime = (start_time === "00:00:00" || end_time === "00:00:00");
+            const gridRowValue = missingTime 
+              ? "1 / 2" 
+              : `${timeToRow(start_time)} / ${timeToRow(end_time)}`;
+            const timeLabel = missingTime 
+              ? "TBA" 
+              : `${convertTo12Hour(start_time)} - ${convertTo12Hour(end_time)}`;
+
+            const diff = missingTime ? 60 : timeDiff(start_time, end_time);
+
+            return weekdays && weekdays.map((day) => (
               <div
                 key={`${course_code}-${day}`}
                 className={`calendar-class-box ${classInfo.deleted ? 'grayed-out' : ''}`}
                 style={{
                   gridColumn: weekdayMap[day],
-                  gridRow: `${timeToRow(start_time)} / ${timeToRow(end_time)}`,
+                  gridRow: gridRowValue,
                   backgroundColor: classInfo.deleted ? '#d3d3d3' : eventColor,
                   borderColor: classInfo.deleted ? '#a9a9a9' : lineColor,
                   color: classInfo.deleted ? '#808080' : lineColor,
@@ -168,7 +178,7 @@ const Calendar = ({ events, setEvents, editMode, save, cancel }) => {
                       fontSize: diff <= 60 ? "clamp(0.1em, 0.5vw, 0.7em)" : "clamp(0.1em, 0.7vw, 0.9em)"
                     }}
                   >
-                    {convertTo12Hour(start_time)} - {convertTo12Hour(end_time)}
+                    {timeLabel}
                   </div>
                 </div>
 
