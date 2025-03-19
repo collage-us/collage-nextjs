@@ -35,6 +35,7 @@ import OnboardingWrapper from "./(onboarding)/onboarding-wrapper";
 const SortDropdown = lazy(() => import("./sort-dropdown"));
 const FilterDropdown = lazy(() => import("./filter-dropdown"));
 const PremiumFeaturePopup = lazy(() => import("./(premium-popup)/premium-popup"));
+import LoadingIcon from "../(loading-icon)/loading";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -62,6 +63,7 @@ export default function Navbar() {
   const creditOptions = ["1", "2", "3", "4", "5+"]
   const distOptions = ['Bachelor of Science', 'Creative Expression (CE)', 'Experiential', 'First Year Writing (FYWR)', 'Humanities (HU)', 'Independent Study', 'Interdisciplinary (ID)', 'Language', 'Math &amp; Symbolic Analysis (MSA)', 'Natural Sciences (NS)', 'Quantitative Reasoning 1 (QR/1)', 'Quantitative Reasoning 2 (QR/2)', 'Race &amp; Ethnicity (R&amp;E)', 'Social Sciences (SS)']
   const [showOnboardingPopup, setShowOnboardingPopup] = useState(searchParams.get("new") === "true");
+  const [loading, setLoading] = useState(false);
 
   const premiumFilters = [
     "Career Relevance",
@@ -99,6 +101,7 @@ export default function Navbar() {
   const handleSearch = async () => {
     if (user) {
       try {
+        setLoading(true);
         const token = await user.getIdToken(); //token refetch
         const response = await axios.post(
           "/api/search",
@@ -113,9 +116,11 @@ export default function Navbar() {
             },
           }
         );
+        setLoading(false);
         setCurrData(response.data.results);
         setFilteredCourses(response.data.results);
       } catch (error) {
+        setLoading(false);
         console.error("Error fetching search results:", error);
       }
     }
@@ -490,7 +495,8 @@ export default function Navbar() {
                 </div>
               </div>
           </div>
-          <Catalog currData={filteredCourses} />
+          <Catalog currData={filteredCourses} loading={loading}/>
+          {/* <LoadingIcon /> */}
         </>}
       </div>
     </div>

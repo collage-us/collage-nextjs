@@ -4,8 +4,9 @@ import React, { useState, lazy, useEffect } from "react";
 import { Title } from "@mantine/core";
 const CourseTag = lazy(() => import("./course-tag"));
 import Sidebar from "./sidebar";
+import LoadingIcon from "../(loading-icon)/loading";
 
-const Catalog = ({ currData }) => {
+const Catalog = ({ currData, loading }) => {
   // Pagination state
   const [displayedCourses, setDisplayedCourses] = useState([]);
   const [hasMore, setHasMore] = useState(true);
@@ -49,16 +50,20 @@ const Catalog = ({ currData }) => {
         <Sidebar />
       </div>
       <div className='right-col' style={{marginTop: 14 + 'rem'}}>
-        <div className='wrapper-grid'>
-            {currData?.length < 1 && <Title>No Results Found</Title>}
-            {displayedCourses?.map((data) => (
-            <CourseTag
-                id={data.course_id}
-                key={data.course_id}
-                data={data}
-            />
-            ))}
-        </div>
+        {loading ? 
+          <LoadingIcon />
+          :
+          <div className='wrapper-grid'>
+              {currData?.length < 1 && <Title>No Results Found</Title>}
+              {displayedCourses?.map((data) => (
+              <CourseTag
+                  id={data.course_id}
+                  key={data.course_id}
+                  data={data}
+              />
+              ))}
+          </div>
+        }
       </div>
     </>
   );

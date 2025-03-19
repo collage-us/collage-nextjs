@@ -2,14 +2,16 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh; /* Full screen */
+    height: 50vh;
     background-color: white; /* Change as needed */
 }
 
 .loading-logo {
-    width: 100px; /* Adjust as needed */
+    width: 50px; /* Adjust as needed */
     height: auto;
+    border-radius: 5px;
     animation: spin 1.5s linear infinite;
+
 }
 
 @keyframes spin {
