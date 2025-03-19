@@ -19,6 +19,7 @@ const MentorWrapper = ({ loggedIn, email }) => {
   const [query, setQuery] = useState("");
   const [conversationHistory, setConversationHistory] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [dots, setDots] = useState("");
   const [premiumUser, setPremiumUser] = useState(false);
 
   const { user } = useAuth();
@@ -66,6 +67,16 @@ const MentorWrapper = ({ loggedIn, email }) => {
       })
       .catch((err) => console.error(err));
   }, []);
+
+  useEffect(() => {
+    if (!loading) return;
+
+    const interval = setInterval(() => {
+      setDots((prev) => (prev.length < 3 ? prev + "." : ""));
+    }, 400); // update every 500ms
+
+    return () => clearInterval(interval);
+  }, [loading]);
 
   const handlePlaceholderClick = (question) => {
     setQuery(question);
@@ -185,8 +196,8 @@ const MentorWrapper = ({ loggedIn, email }) => {
             ))}
             {loading && (
               <div style={{ font: "Helvetica Neue" }}>
-                <b>Collage AI 🤖:</b> <br /> 🔍 Searching the web, knowledge
-                base, and database ...
+                <b>Collage AI 🤖:</b> <br /> 🔍 <i>Searching the web, knowledge
+                base, and database {dots}</i>
               </div>
             )}
           </div>
