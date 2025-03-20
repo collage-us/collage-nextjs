@@ -41,7 +41,7 @@ export default function CourseButton({icon_url, course_id, course_code, course_n
       if (!saved) {
         await axios.post(
           "/api/save-course",
-          { course_id: course_id, collection: "Past" },
+          { course_id: course_id, collection: "Past", course_name: course_code },
           {
             headers: {
               "Content-Type": "application/json",

@@ -135,8 +135,8 @@ const Signup = () => {
           },
         }
       );
-      setStartLoading(false);
       await user.getIdToken(true);
+      setStartLoading(false);
       router.replace("/platform?new=true");
     } catch (error) {
       setStartLoading(false);

@@ -19,6 +19,29 @@ def get_activities():
             cursor.execute(delete_query)
             connection.commit()
 
+            # query = """
+            #     SELECT
+            #         u.user_id,
+            #         u.full_name,
+            #         u.email,
+            #         u.major,
+            #         u.start_year,
+            #         u.graduation_year,
+            #         u.profile_img_url,
+            #         a.action_id,
+            #         a.action_type,
+            #         a.action_key,
+            #         a.performed_at,
+            #         a.course_name
+            #     FROM connections c
+            #     JOIN users u
+            #       ON u.user_id = c.followed_id
+            #     JOIN actions a
+            #       ON a.user_id = c.followed_id
+            #     WHERE c.follower_id = %s
+            #       AND c.relationship = 'following'
+            #     ORDER BY a.performed_at DESC;
+            # """
             query = """
                 SELECT
                     u.user_id,
@@ -33,13 +56,10 @@ def get_activities():
                     a.action_key,
                     a.performed_at,
                     a.course_name
-                FROM connections c
-                JOIN users u
-                  ON u.user_id = c.followed_id
+                FROM users u
                 JOIN actions a
-                  ON a.user_id = c.followed_id
-                WHERE c.follower_id = %s
-                  AND c.relationship = 'following'
+                  ON a.user_id = u.user_id
+                WHERE a.user_id != %s
                 ORDER BY a.performed_at DESC;
             """
             cursor.execute(query, (user_id,))
