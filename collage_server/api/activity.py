@@ -79,15 +79,14 @@ def get_activities():
 
                 if row['action_type'] == "join":
                     join_count += 1
+                    if join_count % 5 != 0:
+                        continue
 
                 if row['action_type'] == "premium_purchase":
                     premium_count += 1
                     if premium_count >= 10:
                         tenth_premium_purchase = True
                         premium_count = 0
-
-                if row['action_type'] == "join" and join_count < 5 and join_count % 5 == 0:
-                    continue  #only show join count if it's larger than 10
                 
                 action_dict = {
                     "action_id": row['action_id'],
