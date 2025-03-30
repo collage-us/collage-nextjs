@@ -1,14 +1,12 @@
 import os
-import pandas as pd
 from dotenv import load_dotenv
-from llama_index.agent.openai import OpenAIAgent
 from llama_index.llms.openai import OpenAI
+from llama_index.core.agent import ReActChatFormatter
 
-from collage_server.agent.web_search import search_web, google_search
-from collage_server.agent.utils.chat import truncate_history
+from collage_server.agent.web_search import google_search
 # import all mentor-related prompts/prompt templates
 from collage_server.agent.prompt.mentor import *
-from collage_server.agent.rmp_search import find_professors_in_query, rmp_search
+from collage_server.agent.rmp_search import rmp_search
 from collage_server.agent.db import *
 
 
@@ -22,23 +20,35 @@ all_tools = [sql_tool, google_search, rmp_search]
 
 def react_prompt_fn(state: Dict[str, Any], input: str, tools: List[BaseTool]):
     """Formats the agent prompt for reasoning across multiple tools."""
-    from llama_index.core.agent import ReActChatFormatter
     task = state["task"]
     chat_formatter = ReActChatFormatter()
-    cur_prompt = chat_formatter.format(tools, chat_history=task.memory.get(
-    ), current_reasoning=state["current_reasoning"])
+    cur_prompt = chat_formatter.format(
+        tools,
+        chat_history=task.memory.get(),
+        current_reasoning=state["current_reasoning"]
+    )
     return cur_prompt
+
+react_prompt_component = StatefulFnComponent(
+    fn=react_prompt_fn, partial_dict={"tools": all_tools}
+)
 
 
 def run_tool_fn(state: Dict[str, Any], reasoning_step: ActionReasoningStep):
-    """Runs the appropriate tool based on reasoning."""
+    """Run tool and process tool output."""
     task = state["task"]
     tool_runner_component = ToolRunnerComponent(
-        all_tools, callback_manager=task.callback_manager)
+        all_tools, callback_manager=task.callback_manager
+    )
+    print("Reasoning step:", reasoning_step)
     tool_output = tool_runner_component.run_component(
-        tool_name=reasoning_step.action, tool_input=reasoning_step.action_input)
+        tool_name=reasoning_step.action,
+        tool_input=reasoning_step.action_input,
+    )
     observation_step = ObservationReasoningStep(observation=str(tool_output))
     state["current_reasoning"].append(observation_step)
+    # TODO: get output
+    # Return tuple of current output and False for is_done
     return observation_step.get_content(), False
 
 run_tool = StatefulFnComponent(fn=run_tool_fn)
