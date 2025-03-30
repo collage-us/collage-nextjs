@@ -86,8 +86,9 @@ sql_tool = QueryEngineTool.from_defaults(
     query_engine=sql_query_engine,
     name="sql_tool",
     description=(
-        "Useful for translating a natural language query"
-        " into a SQL query into Collage database"
+        "Use this tool to query the database. "
+        "Only use this if the user asks for the number of credits, "
+        "the number of followers, or a course rating."
     ),
 )
 
@@ -176,7 +177,7 @@ Result: """
 
 validate_prompt = PromptTemplate(validate_prompt_str)
 
-MAX_ITER = 3 # TODO: adjust this
+MAX_ITER = 1 # TODO: adjust this
 
 
 def agent_output_fn(
