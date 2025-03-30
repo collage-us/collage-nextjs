@@ -46,7 +46,9 @@ class Custom_Agent:
             professors_df = pd.read_csv(rmp_csv_data_path)
             professor_data = find_professors_in_query(query, professors_df)
 
-            db_summary = find_in_db(self.system_prompt, question)
+            # Disable db search for now because this is too slow
+            db_summary = ""
+            # db_summary = find_in_db(self.system_prompt, question)
 
             question = augument_user_input(
                 question, professor_data, page_summaries, history_text, db_summary)
