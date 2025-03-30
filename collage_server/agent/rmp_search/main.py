@@ -1,22 +1,30 @@
 import pandas as pd
 
-from llama_index.core.tools import BaseTool
+from llama_index.core.tools import BaseTool, ToolMetadata, ToolOutput
 
 class RMPTool(BaseTool):
     def __init__(self, csv_path):
-        super().__init__(
-            name="csv_tool",
-            description="Searches for relevant data from a CSV file."
-        )
-        rmp_csv_data_path = "./collage_server/data/rmp.csv"
-        self.df = pd.read_csv(rmp_csv_data_path)
+        self.df = pd.read_csv(csv_path)
 
-    def _run(self, query: str):
-        """Search in the CSV file based on user input."""
-        return find_professors_in_query(query, self.df)
+    @property
+    def metadata(self) -> ToolMetadata:
+        return ToolMetadata(
+            name="csv_tool",
+            description=(
+                "Searches for relevant data from a CSV file which contains "
+                "name of the faculty name, department, rating (out of 5), "
+                "num of ratings, percentage of students who would like to take the class again, "
+                "level_of_difficulty (out of 5)"
+            )
+        )
+
+    def __call__(self, query: str, **kwargs) -> ToolOutput:
+        results = find_professors_in_query(query, self.df)
+        return ToolOutput(content=str(results))
 
 # Instantiate the RMP tool
 rmp_search = RMPTool("./collage_server/data/rmp.csv")
+
 
 def find_professors_in_query(query, professors_df):
     """Finds professors with names that match substrings in the query.

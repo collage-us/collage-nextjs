@@ -3,7 +3,7 @@ import requests
 import urllib.parse
 import os
 from dotenv import load_dotenv
-from llama_index.core.tools import BaseTool
+from llama_index.core.tools import BaseTool, ToolMetadata, ToolOutput
 
 from collage_server.agent.utils.chat import basic_clean_query
 
@@ -16,18 +16,23 @@ CSE_ID = os.getenv("CSE_ID")
 
 # LlamaIndex tool
 class GoogleSearchTool(BaseTool):
-    def __init__(self):
-        super().__init__(
+    @property
+    def metadata(self) -> ToolMetadata:
+        return ToolMetadata(
             name="web_search",
-            description="Searches the web using an external search engine and returns relevant results."
+            description=(
+                "Searches the web using an external search engine and returns relevant results."
+                "This tool is best used to find up-to-date information, e.g. LinkedIn and classes."
+            )
         )
 
-    def _run(self, query: str):
-        """Run web search using SerpAPI or another search API."""
-        return search_web(query)
+    def __call__(self, query: str, **kwargs) -> ToolOutput:
+        results = search_web(query)
+        return ToolOutput(content=str(results))
 
 # Instantiate the web search tool
 google_search = GoogleSearchTool()
+
 
 def search_web(query, n=5):
     """Searches the web and returns summarized content from

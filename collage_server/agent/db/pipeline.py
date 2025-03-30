@@ -46,12 +46,12 @@ def find_in_db(system_prompt, query):
 def run_agent_fn(state: Dict[str, Any]) -> Tuple[Dict[str, Any], bool]:
     """Run agent function."""
     task, qp = state["__task__"], state["query_pipeline"]
-    # if first run, then set query pipeline state to initial variables
+    # If first run, then set query pipeline state to initial variables
     if state["is_first"]:
         qp.set_state({"task": task, "convo_history": [], "count": 0})
         state["is_first"] = False
 
-    # run the pipeline, get response
+    # Run the pipeline, get response
     response_str, is_done = qp.run()
     if is_done:
         state["__output__"] = response_str

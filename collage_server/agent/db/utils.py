@@ -44,6 +44,8 @@ url = (
     "@collage-db-do-user-17380674-0.j.db.ondigitalocean.com:25060/defaultdb"
 )
 
+MAX_ITER = 3 # TODO: adjust this
+
 # All table names in the MySQL database
 table_names = [
     "users",
@@ -86,8 +88,7 @@ sql_tool = QueryEngineTool.from_defaults(
     query_engine=sql_query_engine,
     name="sql_tool",
     description=(
-        "Useful for translating a natural language query"
-        " into a SQL query into Collage database"
+        "Useful for finding information in the Collage database."
     ),
 )
 
@@ -132,10 +133,10 @@ New input: """
 retry_prompt = PromptTemplate(retry_prompt_str)
 
 
-## define prompt function
 def react_prompt_fn(
     state: Dict[str, Any], input: str, tools: List[BaseTool]
 ) -> List[ChatMessage]:
+    """ReAct prompt function."""
     task = state["task"]
     # Add input to reasoning
     chat_formatter = ReActChatFormatter()
@@ -176,8 +177,6 @@ Result: """
 
 validate_prompt = PromptTemplate(validate_prompt_str)
 
-MAX_ITER = 3 # TODO: adjust this
-
 
 def agent_output_fn(
     state: Dict[str, Any], output: Response
@@ -191,7 +190,7 @@ def agent_output_fn(
     )
     state["convo_history"].append(f"Assistant (response): {str(output)}")
 
-    # run a mini chain to get response
+    # Run a mini chain to get response
     validate_prompt_partial = validate_prompt.as_query_component(
         partial={
             "sql_query": output.metadata["sql_query"],
@@ -227,8 +226,7 @@ def run_tool_fn(state: Dict[str, Any], reasoning_step: ActionReasoningStep):
     observation_step = ObservationReasoningStep(observation=str(tool_output))
     state["current_reasoning"].append(observation_step)
     # TODO: get output
-
-    # return tuple of current output and False for is_done
+    # Return tuple of current output and False for is_done
     return observation_step.get_content(), False
 
 

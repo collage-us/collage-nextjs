@@ -41,8 +41,26 @@ def run_tool_fn(state: Dict[str, Any], reasoning_step: ActionReasoningStep):
     state["current_reasoning"].append(observation_step)
     return observation_step.get_content(), False
 
-
 run_tool = StatefulFnComponent(fn=run_tool_fn)
+
+
+def run_agent_fn(state: Dict[str, Any]) -> Tuple[Dict[str, Any], bool]:
+    task, qp = state["__task__"], state["query_pipeline"]
+
+    # First run: initialize convo
+    if state.get("is_first", True):
+        qp.set_state({
+            "task": task,
+            "convo_history": [],
+            "current_reasoning": [],
+        })
+        state["is_first"] = False
+
+    # Run full reasoning loop
+    response, is_done = qp.run()
+    if is_done:
+        state["__output__"] = response
+    return state, is_done
 
 
 class LlamaIndex_Agent:
@@ -50,63 +68,39 @@ class LlamaIndex_Agent:
     This agent can utilize various tools and data sources via LlamaIndex.
     """
 
-    def __init__(self, system_prompt, role="mentor", model="gpt-4o-mini"):
-        self.role = role
-        self.llm = OpenAI(model=model)
-        self.system_prompt = system_prompt
+    def __init__(self, system_prompt, model="gpt-4o-mini"):
+        # Construct the ReAct reasoning loop
+        react_pipeline = QP(
+            modules={
+                "input": agent_input_component,
+                "react_prompt": react_prompt_component,
+                "llm": OpenAI(
+                    model=model,
+                    system_prompt=system_prompt,
+                ),
+                "parse": parse_react_output,
+                "run_tool": run_tool,
+                "process_response": process_response,
+            },
+            verbose=True,
+        )
+        # Reasoning loop
+        react_pipeline.add_chain(["input", "react_prompt", "llm", "parse"])
+        # Branch: if done → process_response, else → run_tool → loop back to prompt
+        react_pipeline.add_link("parse", "process_response", condition_fn=lambda x: x["done"])
+        react_pipeline.add_link("parse", "run_tool", condition_fn=lambda x: not x["done"])
+        react_pipeline.add_link("run_tool", "react_prompt")
+
+        self.agent = FnAgentWorker(
+            fn=run_agent_fn,
+            initial_state={"query_pipeline": react_pipeline, "is_first": True},
+        ).as_agent()
 
     def generate_response(self, question, history):
         """Generate a response."""
-        if self.role == "mentor":
-            """Two steps: first come up with a Google Search query,
-            then search the web and provide a response."""
-            history_text = truncate_history(history, 200)
-
-            # Step 1: Generate a Google search query
-            query = self.form_search_query(question, history_text)
-
-            # Step 2: Perform web search and fetch content
-            page_summaries = search_web(query)
-
-            # Add professor data to user input
-            rmp_csv_data_path = "./collage_server/data/rmp.csv"
-            professors_df = pd.read_csv(rmp_csv_data_path)
-            professor_data = find_professors_in_query(query, professors_df)
-
-            db_summary = find_in_db(self.system_prompt, question)
-
-            question = augument_user_input(
-                question, professor_data, page_summaries, history_text, db_summary)
-            return self.chat(question)
-
-        elif self.role == "advisor":
-            """Advisor role is simpler: just chat with the user."""
-            question_in = f"Previous conversation history:\n{history}\n"
-            question_in += question
-            return self.chat(question_in)
-
-        else:
-            """Warning: error - unsupported role."""
-            return "Error: unsupported role."
-
-    """-------- The following functions are helper functions ----------"""
-
-    def form_search_query(self, question, history_text):
-        """Generate a Google search query."""
-        agent = OpenAIAgent.from_tools(
-            llm=self.llm,
-            verbose=True,
-            system_prompt=query_search_system_prompt,
-        )
-        query = str(agent.chat(
-            form_query_search_user_prompt(question, history_text)))
-        return query
-
-    def chat(self, question):
-        """Wrapper of the OpenAI chat function."""
-        agent = OpenAIAgent.from_tools(
-            llm=self.llm,
-            verbose=True,
-            system_prompt=self.system_prompt,
-        )
-        return str(agent.chat(question))
+        query = """
+            Chat history: {history}\n
+            User: {question}
+        """
+        response = self.agent.chat(query)
+        return str(response)

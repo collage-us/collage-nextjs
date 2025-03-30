@@ -2,6 +2,7 @@ import collage_server as collage
 from collage_server.api.pdf_parser import extract_text_from_pdf
 from collage_server.api.main import firebase_jwt_required
 from collage_server.agent import Custom_Agent
+from collage_server.agent import LlamaIndex_Agent
 from collage_server.agent.prompt.mentor import form_system_prompt
 
 from firebase_admin import storage
@@ -46,9 +47,12 @@ def ai_alum_mentor():
             )
             connection.commit()
 
-        mentor = Custom_Agent(
-            system_prompt=form_system_prompt(student_info_prompt, resume),
-            role="mentor"
+        # mentor = Custom_Agent(
+        #     system_prompt=form_system_prompt(student_info_prompt, resume),
+        #     role="mentor"
+        # )
+        mentor = LlamaIndex_Agent(
+            system_prompt=form_system_prompt(student_info_prompt, resume)
         )
         response = mentor.generate_response(user_input, history)
         return jsonify({'response': response})
