@@ -46,11 +46,13 @@ def ai_alum_mentor():
             )
             connection.commit()
 
+        sys_prompt = form_system_prompt(student_info_prompt)
+        print(f"System prompt: {sys_prompt}")
         mentor = Custom_Agent(
-            system_prompt=form_system_prompt(student_info_prompt, resume),
+            system_prompt=sys_prompt,
             role="mentor"
         )
-        response = mentor.generate_response(user_input, history)
+        response = mentor.generate_response(user_input, history, resume)
         return jsonify({'response': response})
 
     except Exception as e:

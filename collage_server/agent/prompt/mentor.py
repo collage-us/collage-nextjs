@@ -1,7 +1,7 @@
 from collage_server.agent.prompt.security import security_prompt
 
 
-def form_system_prompt(student_info_prompt, resume):
+def form_system_prompt(student_info_prompt):
     """Form the system prompt for the mentor."""
     return (
         f"You are the Collage AI Mentor who answers student questions "
@@ -12,7 +12,6 @@ def form_system_prompt(student_info_prompt, resume):
         " and then provide the evidence and reasoning.\n"
         f"When the student refers to alumni, they are referring to UMich alumni.\n"
         f"The student's information:\n{student_info_prompt}\n"
-        f"The student's resume (if existing):\n{resume}\n"
         f"Rules:\n"
         f"Output in the format of markdown.\n"
         f"Refer to those you don't know by their gender/pronouns as 'they'/'their'\n"
@@ -21,9 +20,28 @@ def form_system_prompt(student_info_prompt, resume):
     )
 
 
-def augument_user_input(user_input, professor_data, page_summaries, history_text, db_summary):
+def augument_user_input(user_input, professor_data,
+                        page_summaries, history_text, db_summary, resume):
     """Augument the user input with additional information."""
     user_input = f"user_input: {user_input}\n"
+    in_context_demonstration = (
+        "Before the answer to the user query, you must start your response "
+        "with an introduction of yourself that include "
+        "personalized intro, then description of the student's background, "
+        "then suggested examples of questions to ask about classes and connections "
+        "For example, "
+        "Hi Max! I'm your AI Mentor, here to answer all your questions "
+        "about classes, clubs, and careers and connect you with peers "
+        "and alumni who can help you achieve your goals. Given your PPE "
+        "major and interests in entrepreneurship and business, I recommend "
+        "asking me about the best philosophy professors teaching classes "
+        "next semester or to search for any alumni who were accepted into "
+        "YCombinator that you can connect with. I'm happy to help!"
+        "To answer your question, [rest of the response]... "
+        "Use user's resume information (if available) in your respons, "
+        "use concrete examples in user's resume, "
+        "e.g. cite the company and the project name.\n"
+    )
     if professor_data:
         user_input += (
             f"\n\nAccurate Professor Data in the Collage Database:\n{professor_data}\n"
@@ -60,6 +78,12 @@ def augument_user_input(user_input, professor_data, page_summaries, history_text
         "a company different from Google should not recommended "
         "if the user wants UMich alums in Google."
     )
+    if history_text.count("user: ") == 1:
+        user_input += in_context_demonstration
+    if resume != "":
+        user_input += (
+            f"The student resume (cite specific terms in this): {resume}\n"
+        )
     return user_input
 
 
