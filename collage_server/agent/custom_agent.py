@@ -28,12 +28,12 @@ class Custom_Agent:
         self.llm = OpenAI(model=model)
         self.system_prompt = system_prompt
 
-    def generate_response(self, question, history):
+    def generate_response(self, question, history, resume=""):
         """Generate a response."""
         if self.role == "mentor":
             """Two steps: first come up with a Google Search query,
             then search the web and provide a response."""
-            history_text = truncate_history(history, 200)
+            history_text = truncate_history(history, 10000)
 
             # Step 1: Generate a Google search query
             query = self.form_search_query(question, history_text)
@@ -51,7 +51,8 @@ class Custom_Agent:
             # db_summary = find_in_db(self.system_prompt, question)
 
             question = augument_user_input(
-                question, professor_data, page_summaries, history_text, db_summary)
+                question, professor_data, page_summaries,
+                history_text, db_summary, resume)
             return self.chat(question)
 
         elif self.role == "advisor":
