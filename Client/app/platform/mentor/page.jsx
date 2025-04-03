@@ -120,12 +120,13 @@ const MentorWrapper = ({ loggedIn, email }) => {
 
   return (
     <div>
+      { !premiumUser && 
       <div className="premium-warning-banner">
         <h1 className="limited-premium-text-h1">
-          Here's a sneak peek into a premium feature!
+          Sorry, this is a premium feature!
         </h1>
         <p className="limited-premium-text-p">
-          Limited time free Collage Premium feature, try it while you can!
+          Unlock AI Alumni Mentor and more with Collage Premium
         </p>
         <br />
         <div className="premium-popup-subtext">
@@ -154,6 +155,8 @@ const MentorWrapper = ({ loggedIn, email }) => {
           </p>
         </div>
       </div>
+      }
+      { premiumUser && 
       <div className="mentor-chat-section">
         <div className="mentor-header-container">
           <img
@@ -233,6 +236,7 @@ const MentorWrapper = ({ loggedIn, email }) => {
           ))}
         </div>
       </div>
+      }
     </div>
   );
 };

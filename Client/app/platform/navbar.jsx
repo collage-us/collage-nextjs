@@ -64,6 +64,7 @@ export default function Navbar() {
   const distOptions = ['Bachelor of Science', 'Creative Expression (CE)', 'Experiential', 'First Year Writing (FYWR)', 'Humanities (HU)', 'Independent Study', 'Interdisciplinary (ID)', 'Language', 'Math &amp; Symbolic Analysis (MSA)', 'Natural Sciences (NS)', 'Quantitative Reasoning 1 (QR/1)', 'Quantitative Reasoning 2 (QR/2)', 'Race &amp; Ethnicity (R&amp;E)', 'Social Sciences (SS)']
   const [showOnboardingPopup, setShowOnboardingPopup] = useState(searchParams.get("new") === "true");
   const [loading, setLoading] = useState(false);
+  const [premiumUser, setPremiumUser] = useState('expired');
 
   const premiumFilters = [
     "Career Relevance",
@@ -130,6 +131,21 @@ export default function Navbar() {
   useEffect(() => {
     handleSearch();
   }, [filters, user]);
+
+  useEffect(() => {
+    axios
+      .get('/api/check-premium-user', {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.accessToken}`,
+        },
+      })
+      .then((response) => {
+        setPremiumUser(response.data.premium);
+        console.log(response.data.premium);
+      })
+      .catch((err) => console.error(err));
+  }, []);
 
   const checkValidCredit = (item, credits) => {
     var ret_value = true;
@@ -443,7 +459,7 @@ export default function Navbar() {
 
         {/* Renders the search results (already fetched & cached via SWR) */}
         {pathname === '/platform' && <>
-          {showPremiumPopup && <PremiumFeaturePopup onClose={() => setShowPremiumPopup(false)} />}
+          {/* {showPremiumPopup && <PremiumFeaturePopup onClose={() => setShowPremiumPopup(false)} />} */}
             <div className='right-col explore-header'>
               <div style={{ marginLeft: "30px" }}>
                 <Title order={1}>Explore Courses</Title>
@@ -481,18 +497,32 @@ export default function Navbar() {
 
                   <SortDropdown setSortOption={setSortOption} />
                 </div>
-
-                <div className="explore-premium-filters">
-                  {premiumFilters.map((filter) => (
-                    <button
-                      key={filter}
-                      className={`explore-premium-button ${selectedPremiumFilters.includes(filter) ? "selected" : ""}`}
-                      onClick={() => togglePremiumFilter(filter)}
-                    >
-                      {filter}
-                    </button>
-                  ))}
-                </div>
+                {
+                  premiumUser === 'active' &&
+                  <div className="explore-premium-filters">
+                    {premiumFilters.map((filter) => (
+                      <button
+                        key={filter}
+                        className={`explore-premium-button ${selectedPremiumFilters.includes(filter) ? "selected" : ""}`}
+                        onClick={() => togglePremiumFilter(filter)}
+                      >
+                        {filter}
+                      </button>
+                    ))}
+                  </div>
+                  // :
+                  // <div className="explore-premium-filters">
+                  //   {premiumFilters.map((filter) => (
+                  //     <button
+                  //       key={filter}
+                  //       className={`explore-premium-button`}
+                  //       onClick={() => setShowPremiumPopup(true)}
+                  //     >
+                  //       {filter}
+                  //     </button>
+                  //   ))}
+                  // </div>
+                }
               </div>
           </div>
           <Catalog currData={filteredCourses} loading={loading}/>

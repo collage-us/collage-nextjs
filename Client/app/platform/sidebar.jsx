@@ -199,7 +199,7 @@ const Sidebar = () => {
         </div>
       </div>
 
-      {/* {premiumUser === 'active' ? 
+      {premiumUser === 'active' ? 
         <p className="premium-user-text">Premium User</p>
         :
         <div>
@@ -218,7 +218,7 @@ const Sidebar = () => {
             </button>
           }
         </div>
-        } */}
+        }
     </div>
   );
 };
