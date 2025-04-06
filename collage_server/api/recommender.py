@@ -8,6 +8,10 @@ from collage_server.api.pdf_parser import extract_text_from_pdf
 from collage_server.api.main import firebase_jwt_required
 
 
+# Redis cache expiry time (1 week in seconds)
+KEYWORDS_CACHE_EXPIRY = 60 * 60 * 24 * 7
+
+
 def extract_keywords_from_resume(file_path):
     """
     Extract keywords from a resume PDF using PyPDF2 and TF-IDF.
@@ -45,37 +49,45 @@ def update_user_keywords(user_info: dict):
     connection = collage.model.get_db()
     uid = user_info.get("uid")
     user_id = user_info.get("db_user_id")
+
     if not uid:
-        return jsonify({"error": "UID not found"}), 400
+        print("Error: UID not found in user_info")
+        return ""
 
-    with connection.cursor(dictionary=True) as cursor:
-        cursor.execute(
-            "SELECT * FROM user_keywords WHERE user_id = %s", (user_id,))
-        user_keywords = cursor.fetchone()
-        if user_keywords is None:
-            # Fetch and parse the resume
-            resume_path = f"users/{uid}/resume.pdf"
-            bucket = storage.bucket("collage-849c3.appspot.com")
-            blob = bucket.blob(resume_path)
+    # Try to get keywords from Redis cache first
+    redis_client = collage.model.get_redis()
+    cache_key = f"keywords:{uid}"
 
-            if not blob.exists():
-                print("Warning: resume not found")
-                return ""
+    try:
+        cached_keywords = redis_client.get(cache_key)
+        if cached_keywords:
+            return cached_keywords.decode('utf-8')
+    except Exception as redis_error:
+        print(f"Redis cache error: {str(redis_error)}")
 
-            temp_path = f"/tmp/{uid}_resume.pdf"
-            blob.download_to_filename(temp_path)
+    # If not in cache, extract keywords from resume
+    # Fetch and parse the resume
+    resume_path = f"users/{uid}/resume.pdf"
+    bucket = storage.bucket("collage-849c3.appspot.com")
+    blob = bucket.blob(resume_path)
 
-            user_keywords = extract_keywords_from_resume(temp_path)
-            user_keywords = ','.join(user_keywords)
+    if not blob.exists():
+        print(f"Warning: resume not found for user {uid}")
+        return ""
 
-            cursor.execute(
-                "INSERT INTO user_keywords (user_id, keywords) VALUES (%s, %s)",
-                (user_id, user_keywords)
-            )
-            print(f"Success: inserted keywords: {user_keywords}")
-            connection.commit()
-            return user_keywords
-        return user_keywords["keywords"]
+    temp_path = f"/tmp/{uid}_resume.pdf"
+    blob.download_to_filename(temp_path)
+
+    user_keywords = extract_keywords_from_resume(temp_path)
+    keywords_str = ','.join(user_keywords)
+
+    # Store in Redis cache
+    try:
+        redis_client.setex(cache_key, KEYWORDS_CACHE_EXPIRY, keywords_str)
+    except Exception as redis_error:
+        print(f"Redis cache storage error: {str(redis_error)}")
+
+    return keywords_str
 
 
 def calculate_similarity(user_keywords, course_keywords):
