@@ -7,6 +7,9 @@ from collage_server.api.main import firebase_jwt_required
 from collage_server.api.pdf_parser import extract_text_from_pdf
 from firebase_admin import storage
 
+# Redis cache expiry time (same as mentor.py and advisor.py)
+RESUME_CACHE_EXPIRY = 60 * 60 * 24 * 7  # 7 days in seconds
+
 
 @collage.app.route('/api/ai-summary', methods=['POST'])
 @firebase_jwt_required
@@ -26,17 +29,42 @@ def ai_summary():
     tags = ', '.join(course_data.get('tags', []))
 
     connection = collage.model.get_db()
-    resume = ""
-    resume_path = f"users/{uid}/resume.pdf"
-    bucket = storage.bucket("collage-849c3.appspot.com")
-    blob = bucket.blob(resume_path)
 
-    if not blob.exists():
-        print("Warning: resume not found")
-    else:
-        temp_path = f"/tmp/{uid}_resume.pdf"
-        blob.download_to_filename(temp_path)
-        resume = extract_text_from_pdf(temp_path)
+    # Try to get resume from Redis cache first
+    resume = ""
+    cache_key = f"resume:{uid}"
+    redis_client = collage.model.get_redis()
+
+    try:
+        cached_resume = redis_client.get(cache_key)
+        if cached_resume:
+            resume = cached_resume.decode('utf-8')
+            print(f"Resume for {uid} retrieved from cache in course_summary")
+    except Exception as redis_error:
+        print(f"Redis cache error in course_summary: {str(redis_error)}")
+
+    # If not in cache, fetch from Firebase
+    if not resume:
+        resume_path = f"users/{uid}/resume.pdf"
+        bucket = storage.bucket("collage-849c3.appspot.com")
+        blob = bucket.blob(resume_path)
+
+        if not blob.exists():
+            print("Warning: resume not found")
+        else:
+            temp_path = f"/tmp/{uid}_resume.pdf"
+            blob.download_to_filename(temp_path)
+            resume = extract_text_from_pdf(temp_path)
+
+            # Cache the resume in Redis
+            try:
+                if resume:
+                    redis_client.setex(cache_key, RESUME_CACHE_EXPIRY, resume)
+                    print(
+                        f"Resume for {uid} stored in cache from course_summary")
+            except Exception as redis_error:
+                print(
+                    f"Redis cache storage error in course_summary: {str(redis_error)}")
 
     cursor = connection.cursor(dictionary=True)
     user_id_query = """

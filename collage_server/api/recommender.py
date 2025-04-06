@@ -116,11 +116,8 @@ def calculate_similarity(user_keywords, course_keywords):
 @collage.app.route('/api/search', methods=['POST'])
 @firebase_jwt_required
 def search_with_filters():
-    print("🔥 API search_with_filters called!")  # Check if API is hit
-
     connection = collage.model.get_db()  # Open DB
     data = flask.request.get_json()
-    print("📌 Received JSON Data:", data)  # Check request body
 
     if data is None:
         return jsonify({"error": "Invalid or missing JSON body"}), 400
