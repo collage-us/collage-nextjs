@@ -220,7 +220,9 @@ def search_with_filters():
         for item in results:
             if item['course_id'] in major_reqs:
                 item['major'] = True
-            if user_school and (item['topic_description'].lower() in user_school.lower() or user_school.lower() in item['topic_description'].lower()):
+            topic_desc = item['topic_description'].lower()
+            school = user_school.lower()
+            if user_school and (topic_desc in school or school in topic_desc):
                 item['career'] = True
             if item['course_id'] in common_courses:
                 item['friends'] = True
@@ -239,11 +241,13 @@ def search_with_filters():
             rating_weight = 0.3
             save_weight = 1 - semantic_weight - rating_weight
 
-            item['percent_match'] = round((
+            # Base rating of 50 points + weighted distribution of remaining 50 points
+            # So that no classes are below 50% match
+            item['percent_match'] = round(50 + (
                 semantic_weight * semantic_score +
                 rating_weight * (item['rating'] / 5) +
                 save_weight * save_score
-            ) * 100)
+            ) * 50)
 
             credit_hours_str = item['credit_hours']
 
@@ -283,4 +287,3 @@ def search_with_filters():
     })
     response.headers.add("Access-Control-Allow-Origin", "http://localhost:3000")
     return response, 200
-
