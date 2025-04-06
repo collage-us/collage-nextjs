@@ -3,12 +3,11 @@ import flask
 from flask import jsonify, request
 import collage_server as collage
 from dotenv import load_dotenv
-from flask_jwt_extended import create_access_token, get_jwt, jwt_required, JWTManager, jwt_required, set_access_cookies, unset_jwt_cookies
+from flask_jwt_extended import create_access_token, JWTManager, set_access_cookies, unset_jwt_cookies
 from flask_cors import CORS
-from firebase_admin import credentials, auth, initialize_app
-import json
+from firebase_admin import auth
 from itsdangerous import URLSafeSerializer, BadData
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from functools import wraps
 from collage_server.firebase import auth
 
@@ -29,7 +28,8 @@ CORS(
 # JWT_COOKIE_CSRF_PROTECT should be set to true in prod as well. This is true by default, but good to be explicit
 collage.app.config['JWT_COOKIE_SECURE'] = False
 collage.app.config['JWT_COOKIE_CSRF_PROTECT'] = False
-collage.app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY')  # Replace with your own secret key
+collage.app.config['JWT_SECRET_KEY'] = os.getenv(
+    'JWT_SECRET_KEY')  # Replace with your own secret key
 collage.app.config['JWT_TOKEN_LOCATION'] = ['cookies']
 collage.app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(minutes=30)
 collage.app.config["JWT_SESSION_COOKIE"] = False
@@ -57,15 +57,13 @@ def firebase_jwt_required(f):
             return jsonify({'error': 'Invalid token'}), 401
     return wrapper
 
+
 @collage.app.route('/api/', methods=['GET'])
 def home():
     return jsonify(working=True), 200
 
-import collage_server.api.threads
 
-
-
-@collage.app.route('/api/login', methods=['POST']) # done
+@collage.app.route('/api/login', methods=['POST'])  # done
 def login():
     auth_header = request.headers.get('Authorization')
     if not auth_header or not auth_header.startswith('Bearer '):
@@ -99,7 +97,7 @@ def login():
             if result is None or result['full_name'] == "placeholder":
                 if result is not None and result['full_name'] == "placeholder":
                     cursor.execute("DELETE FROM users WHERE email = %s",
-                      (result["email"],))
+                                   (result["email"],))
                     connection.commit()
                 # Insert placeholder user info to get user_id
                 insert_new_query = """
@@ -148,7 +146,7 @@ def login():
 
                 connection.commit()
             # ----------------------------------- Keep this here -----------------------------------
-            jwt_token = create_access_token( # get rid of jwt tokens soon, using firebase auth now
+            jwt_token = create_access_token(  # get rid of jwt tokens soon, using firebase auth now
                 identity=user_info['email'],
                 additional_claims={
                     "user_id": user_id,
@@ -168,7 +166,8 @@ def login():
                     custom_claims = {
                         "db_user_id": user_id
                     }
-                    auth.set_custom_user_claims(user_info['uid'], custom_claims)
+                    auth.set_custom_user_claims(
+                        user_info['uid'], custom_claims)
                     return response, 200
 
             # change the response to whatever is needed for other frontend operations
@@ -187,7 +186,7 @@ def login():
         return jsonify({"status": "failed"}), 400
 
 
-@collage.app.route('/api/signup', methods=['POST']) # done
+@collage.app.route('/api/signup', methods=['POST'])  # done
 @firebase_jwt_required
 def signup():
     """
@@ -212,7 +211,7 @@ def signup():
         ))
         connection.commit()
 
-        #NEED TO TEST THIS
+        # NEED TO TEST THIS
         if (data['renew'] == False):
             subscription_query = """
                 INSERT INTO user_subscriptions (user_id)
@@ -242,16 +241,16 @@ def signup():
     return response, 200
 
 
-@collage.app.route('/api/current-user', methods=['GET']) # done
+@collage.app.route('/api/current-user', methods=['GET'])  # done
 @firebase_jwt_required
 def current_user():
     user_info = request.user
     email = user_info['email']
-    uid = user_info['uid'] # which uid is this? user_id, db_user_id, or uid?
+    uid = user_info['uid']  # which uid is this? user_id, db_user_id, or uid?
     return jsonify({'current_user': email.split('@')[0], 'uid': uid}), 200
 
 
-@collage.app.route('/api/current-user-id', methods=['GET']) # done
+@collage.app.route('/api/current-user-id', methods=['GET'])  # done
 @firebase_jwt_required
 def current_user_id():
     user_info = request.user
@@ -262,7 +261,7 @@ def current_user_id():
     return jsonify({"user_id": user_id}), 200
 
 
-@collage.app.route('/api/logout', methods=['POST']) # done
+@collage.app.route('/api/logout', methods=['POST'])  # done
 @firebase_jwt_required
 def logout():
     # verify_user()
@@ -279,7 +278,7 @@ def logout():
         return jsonify({"error signing out": str(e)}), 401
 
 
-@collage.app.route('/api/filters', methods=['POST']) # done
+@collage.app.route('/api/filters', methods=['POST'])  # done
 @firebase_jwt_required
 def get_filters():
     # verify_user()
@@ -302,7 +301,8 @@ def get_filters():
     return jsonify(response), 200
 
 
-@collage.app.route('/api/individual-course/<int:course_id>', methods=['GET']) # done
+# done
+@collage.app.route('/api/individual-course/<int:course_id>', methods=['GET'])
 @firebase_jwt_required
 def get_individual_course(course_id):
     user_info = request.user
@@ -352,7 +352,8 @@ def update_rating_new():
     resume_booster = data.get('resume_booster')
 
     # Compute an overall "average rating" if you want to keep courses table in sync
-    overall_rating = (difficulty + workload + enjoyability + comprehension + resume_booster) / 5.0
+    overall_rating = (difficulty + workload + enjoyability +
+                      comprehension + resume_booster) / 5.0
 
     connection = collage.model.get_db()
     with connection.cursor(dictionary=True) as cursor:
@@ -404,7 +405,8 @@ def update_rating_new():
             """
             cursor.execute(
                 update_query,
-                (difficulty, workload, enjoyability, comprehension, resume_booster, email, course_id)
+                (difficulty, workload, enjoyability,
+                 comprehension, resume_booster, email, course_id)
             )
 
             # 3b) Also adjust total_rating in courses to reflect the updated average
@@ -430,7 +432,8 @@ def update_rating_new():
                          num_ratings=%s
                    WHERE course_id=%s
                 """
-                cursor.execute(update_course, (new_avg * new_count, new_count, course_id))
+                cursor.execute(update_course, (new_avg *
+                               new_count, new_count, course_id))
 
         else:
             # 4a) Insert a brand new row in user_ratings_new
@@ -442,7 +445,8 @@ def update_rating_new():
             """
             cursor.execute(
                 insert_query,
-                (course_id, email, difficulty, workload, enjoyability, comprehension, resume_booster)
+                (course_id, email, difficulty, workload,
+                 enjoyability, comprehension, resume_booster)
             )
             # 4b) Update total_rating in courses by re-calc or using the old approach
             new_num_ratings = old_num_ratings + 1
@@ -466,10 +470,12 @@ def update_rating_new():
                          num_ratings=%s
                    WHERE course_id=%s
                 """
-                cursor.execute(update_course, (new_avg * new_count, new_count, course_id))
+                cursor.execute(update_course, (new_avg *
+                               new_count, new_count, course_id))
 
     connection.commit()
     return jsonify(success=True), 200
+
 
 @collage.app.route('/api/signup-courses', methods=['GET'])
 @firebase_jwt_required
@@ -483,7 +489,8 @@ def get_signup_courses():
         course_list = cursor.fetchall()
     return jsonify(course_list), 200
 
-@collage.app.route('/api/courses', methods=['GET']) # done
+
+@collage.app.route('/api/courses', methods=['GET'])  # done
 @firebase_jwt_required
 def getcourse():
     connection = collage.model.get_db()
@@ -495,7 +502,7 @@ def getcourse():
     return jsonify(query_results=results), 200
 
 
-@collage.app.route('/api/student', methods=['GET']) # done
+@collage.app.route('/api/student', methods=['GET'])  # done
 @firebase_jwt_required
 def get_user_stats():
     # verify_user()
@@ -579,7 +586,7 @@ def get_user_stats():
     return jsonify(response)
 
 
-@collage.app.route('/api/get-prof-pic', methods=['GET']) # done
+@collage.app.route('/api/get-prof-pic', methods=['GET'])  # done
 @firebase_jwt_required
 def get_prof_pic():
     user_info = request.user
@@ -600,7 +607,7 @@ def get_prof_pic():
     return jsonify(info)
 
 
-@collage.app.route('/api/view-profile', methods=['POST']) # done
+@collage.app.route('/api/view-profile', methods=['POST'])  # done
 @firebase_jwt_required
 def view_profile():
     user_info = request.user
@@ -646,6 +653,63 @@ def fetch_subscribed():
         """
         cursor.execute(following_query, (True,))
         return jsonify(subscribed_users=[email[0] for email in cursor.fetchall()]), 200
+
+
+@collage.app.route('/api/get-metrics/', methods=['GET'])
+def fetch_metrics():
+    connection = collage.model.get_db()
+    metrics = {}
+
+    with connection.cursor(dictionary=True) as cursor:
+        # Count total saved courses (combined from all three saved_courses tables)
+        cursor.execute("""
+            SELECT
+                (SELECT COUNT(*) FROM saved_courses_current) +
+                (SELECT COUNT(*) FROM saved_courses_past) +
+                (SELECT COUNT(*) FROM saved_courses_planned) as total_saved
+        """)
+        metrics["total_saved_courses"] = cursor.fetchone()["total_saved"]
+
+        # Count total rated courses
+        cursor.execute("""
+            SELECT COUNT(*) as ratings_count
+            FROM user_ratings_new
+        """)
+        metrics["total_rated_courses"] = cursor.fetchone()["ratings_count"]
+
+        # Count total AI queries
+        cursor.execute("""
+            SELECT COUNT(*) as ai_queries
+            FROM ai_mentor_queries
+        """)
+        metrics["total_ai_queries"] = cursor.fetchone()["ai_queries"]
+
+        # Count total connections
+        cursor.execute("""
+            SELECT COUNT(*) as connections_count
+            FROM connections
+            WHERE relationship = 'following'
+        """)
+        metrics["total_connections"] = cursor.fetchone()["connections_count"]
+
+        # Count engineering users - College of Engineering or LSA with CS/DS major
+        cursor.execute("""
+            SELECT COUNT(*) as engineering_users_count
+            FROM users
+            WHERE college = 'College of Engineering' OR (college = 'LSA' AND (major LIKE '%Computer Science%' OR major LIKE '%Data Science%'))
+        """)
+        metrics["engineering_users"] = cursor.fetchone()[
+            "engineering_users_count"]
+
+        # Count total users
+        cursor.execute("""
+            SELECT COUNT(*) as total_users_count
+            FROM users
+        """)
+        metrics["total_users"] = cursor.fetchone()["total_users_count"]
+
+    connection.close()
+    return jsonify(metrics), 200
 
 
 @collage.app.route('/api/delete/', methods=['GET'])

@@ -80,12 +80,12 @@ CREATE TABLE manual_tags (
     FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE
 );
 
-CREATE TABLE user_ratings (
-    rating_id INT PRIMARY KEY AUTO_INCREMENT,
-    course_id INT NOT NULL,
-    user_email VARCHAR(255) NOT NULL,
-    rating FLOAT NOT NULL
-);
+-- CREATE TABLE user_ratings (
+--     rating_id INT PRIMARY KEY AUTO_INCREMENT,
+--     course_id INT NOT NULL,
+--     user_email VARCHAR(255) NOT NULL,
+--     rating FLOAT NOT NULL
+-- );
 
 CREATE TABLE user_ratings_new (
     rating_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -120,13 +120,13 @@ CREATE TABLE profileViewers (
     FOREIGN KEY (viewed_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
-CREATE TABLE saved_courses (
-    user_id INT NOT NULL,
-    course_id INT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
-    FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE,
-    PRIMARY KEY (user_id, course_id)
-);
+-- CREATE TABLE saved_courses (
+--     user_id INT NOT NULL,
+--     course_id INT NOT NULL,
+--     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+--     FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE,
+--     PRIMARY KEY (user_id, course_id)
+-- );
 
 CREATE TABLE filters (
     filter_id INT AUTO_INCREMENT PRIMARY KEY,

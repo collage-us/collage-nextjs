@@ -1,15 +1,5 @@
-import os
-import flask
 from flask import jsonify, request
 import collage_server as collage
-from dotenv import load_dotenv
-from flask_jwt_extended import create_access_token, jwt_required, JWTManager, jwt_required, set_access_cookies
-from flask_cors import CORS
-from firebase_admin import auth
-from itsdangerous import URLSafeSerializer, BadData
-from datetime import datetime, timedelta, timezone
-from functools import wraps
-from collage_server.firebase import auth
 from collage_server.api.main import firebase_jwt_required
 
 @collage.app.route('/api/show-tables/', methods=['GET'])
