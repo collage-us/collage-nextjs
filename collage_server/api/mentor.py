@@ -8,6 +8,10 @@ from firebase_admin import storage
 from flask import jsonify, request
 
 
+# Redis connection setup
+RESUME_CACHE_EXPIRY = 60 * 60 * 24 * 7  # 7 days
+
+
 @collage.app.route('/api/ai-alumni-mentor', methods=['POST'])
 @firebase_jwt_required
 def ai_alum_mentor():
@@ -22,19 +26,43 @@ def ai_alum_mentor():
         # Database connection
         connection = collage.model.get_db()
 
-        # Fetch resume from Firebase Storage
+        # Try to get resume from Redis cache first
         resume = ""
-        resume_path = f"users/{uid}/resume.pdf"
-        bucket = storage.bucket("collage-849c3.appspot.com")
-        blob = bucket.blob(resume_path)
+        cache_key = f"resume:{uid}"
+        redis_client = collage.model.get_redis()
 
-        if blob.exists():
-            temp_path = f"/tmp/{uid}_resume.pdf"
-            blob.download_to_filename(temp_path)
-            resume = extract_text_from_pdf(temp_path)
+        try:
+            cached_resume = redis_client.get(cache_key)
+            if cached_resume:
+                resume = cached_resume.decode('utf-8')
+                # print(f"Resume for {uid} retrieved from cache")
+        except Exception as redis_error:
+            print(f"Redis cache error: {str(redis_error)}")
+
+        # If not in cache, fetch from Firebase
+        if not resume:
+            resume_path = f"users/{uid}/resume.pdf"
+            bucket = storage.bucket("collage-849c3.appspot.com")
+            blob = bucket.blob(resume_path)
+
+            if blob.exists():
+                temp_path = f"/tmp/{uid}_resume.pdf"
+                blob.download_to_filename(temp_path)
+                resume = extract_text_from_pdf(temp_path)
+
+                # Cache the resume in Redis
+                # So that we don't have to fetch from Firebase Storage next time
+                try:
+                    if resume:
+                        redis_client.setex(
+                            cache_key, RESUME_CACHE_EXPIRY, resume)
+                        # print(f"Resume for {uid} stored in cache")
+                except Exception as redis_error:
+                    print(f"Redis cache storage error: {str(redis_error)}")
 
         with connection.cursor(dictionary=True) as cursor:
-            cursor.execute("SELECT * FROM users WHERE email = %s", (user_email,))
+            cursor.execute(
+                "SELECT * FROM users WHERE email = %s", (user_email,))
             student_info = cursor.fetchone()
             student_info_prompt = str(student_info)
             user_id = student_info['user_id']
