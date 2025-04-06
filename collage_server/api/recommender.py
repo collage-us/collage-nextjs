@@ -137,10 +137,13 @@ def search_with_filters():
     # Add search_string condition
     search_conditions = []
     if search_string:
-        search_conditions.append(f"LOWER(c.course_code) LIKE '%{search_string}%'")
-        search_conditions.append(f"LOWER(c.course_name) LIKE '%{search_string}%'")
+        search_conditions.append(
+            f"LOWER(c.course_code) LIKE '%{search_string}%'")
+        search_conditions.append(
+            f"LOWER(c.course_name) LIKE '%{search_string}%'")
         for i in range(1, 6):
-            search_conditions.append(f"LOWER(c.tag_{i}) LIKE '%{search_string}%'")
+            search_conditions.append(
+                f"LOWER(c.tag_{i}) LIKE '%{search_string}%'")
 
     search_clause = f"({' OR '.join(search_conditions)})" if search_conditions else ""
 
@@ -181,7 +184,8 @@ def search_with_filters():
         else:
             return jsonify({"error": "db_user_id not found"}), 400
 
-        cursor.execute("SELECT major, college from users WHERE user_id=%s", (user_id,))
+        cursor.execute(
+            "SELECT major, college from users WHERE user_id=%s", (user_id,))
         user_ed = cursor.fetchone()
         user_majors = user_ed['major'].split(',')
         user_school = user_ed['college']
@@ -197,17 +201,22 @@ def search_with_filters():
         found_classes = cursor.fetchall()
         major_reqs = set([x['course_id'] for x in found_classes])
         if not results:
-            return jsonify({"error": "No results found"}), 404  # Handle empty query results
+            # Handle empty query results
+            return jsonify({"error": "No results found"}), 404
 
-        cursor.execute("SELECT followed_id from connections WHERE follower_id=%s AND relationship='following'", (user_id,))
+        cursor.execute(
+            "SELECT followed_id from connections "
+            "WHERE follower_id=%s AND relationship='following'", (user_id,))
         common_courses = set({})
         followed_users = cursor.fetchall()
         for user in followed_users:
-            cursor.execute("SELECT course_id from saved_courses_current WHERE user_id=%s", (user['followed_id'],))
+            cursor.execute(
+                "SELECT course_id from saved_courses_current WHERE user_id=%s", (user['followed_id'],))
             courses = cursor.fetchall()
             for course in courses:
                 common_courses.add(course['course_id'])
-            cursor.execute("SELECT course_id from saved_courses_planned WHERE user_id=%s", (user['followed_id'],))
+            cursor.execute(
+                "SELECT course_id from saved_courses_planned WHERE user_id=%s", (user['followed_id'],))
             courses = cursor.fetchall()
             for course in courses:
                 common_courses.add(course['course_id'])
@@ -220,11 +229,14 @@ def search_with_filters():
         for item in results:
             if item['course_id'] in major_reqs:
                 item['major'] = True
-            if user_school and (item['topic_description'].lower() in user_school.lower() or user_school.lower() in item['topic_description'].lower()):
+            topic_desc = item['topic_description'].lower()
+            school = user_school.lower()
+            if user_school and (topic_desc in school or school in topic_desc):
                 item['career'] = True
             if item['course_id'] in common_courses:
                 item['friends'] = True
-            course_tags = [item[f'tag_{str(i)}'] for i in range(1, 6) if item[f'tag_{str(i)}']]
+            course_tags = [item[f'tag_{str(i)}'] for i in range(
+                1, 6) if item[f'tag_{str(i)}']]
             item['tags'] = course_tags
 
             item['rating'] = 0
@@ -232,18 +244,21 @@ def search_with_filters():
                 item['rating'] = item['total_rating'] / item['num_ratings']
 
             semantic_score = calculate_similarity(user_keywords, course_tags)
-            max_saves = max([r['num_saves'] for r in results]) if results else 1
+            max_saves = max([r['num_saves']
+                            for r in results]) if results else 1
             save_score = item['num_saves'] / max_saves if max_saves > 0 else 0
 
             semantic_weight = 0.5
             rating_weight = 0.3
             save_weight = 1 - semantic_weight - rating_weight
 
-            item['percent_match'] = round((
+            # Base rating of 50 points + weighted distribution of remaining 50 points
+            # So that no classes are below 50% match
+            item['percent_match'] = round(50 + (
                 semantic_weight * semantic_score +
                 rating_weight * (item['rating'] / 5) +
                 save_weight * save_score
-            ) * 100)
+            ) * 50)
 
             credit_hours_str = item['credit_hours']
 
@@ -281,6 +296,6 @@ def search_with_filters():
     response = jsonify({
         "results": final_agg
     })
-    response.headers.add("Access-Control-Allow-Origin", "http://localhost:3000")
+    response.headers.add("Access-Control-Allow-Origin",
+                         "http://localhost:3000")
     return response, 200
-
