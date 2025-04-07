@@ -65,6 +65,21 @@ class Custom_Agent:
             """Warning: error - unsupported role."""
             return "Error: unsupported role."
 
+    def generate_mentor_intro(self, resume=""):
+        """Generate a mentor introduction without web searches or professor searches.
+        This is a specialized function for the initial greeting."""
+        from collage_server.agent.prompt.mentor import mentor_intro_query
+
+        # Get the intro prompt
+        intro_prompt = mentor_intro_query()
+
+        # Add resume information if available
+        if resume:
+            intro_prompt += f"\n\nStudent resume information: {resume}"
+
+        # Directly use the chat function without additional web search
+        return self.chat(intro_prompt)
+
     """-------- The following functions are helper functions ----------"""
 
     def form_search_query(self, question, history_text):

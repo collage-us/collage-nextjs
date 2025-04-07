@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import { TextInput, Image } from "@mantine/core";
 import "../(premium-popup)/premium-popup";
@@ -21,6 +21,10 @@ const MentorWrapper = ({ loggedIn, email }) => {
   const [loading, setLoading] = useState(false);
   const [dots, setDots] = useState("");
   const [premiumUser, setPremiumUser] = useState(false);
+  const [introLoaded, setIntroLoaded] = useState(false);
+
+  // Reference to the chat box container
+  const chatBoxRef = useRef(null);
 
   const { user } = useAuth();
 
@@ -78,6 +82,52 @@ const MentorWrapper = ({ loggedIn, email }) => {
     return () => clearInterval(interval);
   }, [loading]);
 
+  // Fetch mentor intro when component mounts
+  useEffect(() => {
+    if (premiumUser && !introLoaded) {
+      fetchMentorIntro();
+    }
+  }, [premiumUser, introLoaded]);
+
+  // Scroll to bottom when conversation history changes
+  useEffect(() => {
+    if (chatBoxRef.current) {
+      chatBoxRef.current.scrollTop = chatBoxRef.current.scrollHeight;
+    }
+  }, [conversationHistory]);
+
+  const fetchMentorIntro = async () => {
+    try {
+      setLoading(true);
+      const res = await axios.post(
+        "/api/ai-alumni-mentor",
+        {
+          query: "mentor_intro",
+          history: [],
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${user.accessToken}`,
+          },
+        }
+      );
+
+      // Add the AI response to the conversation history
+      const aiMessage = {
+        role: "assistant",
+        content: res.data.response || "No AI response available",
+      };
+
+      setConversationHistory([aiMessage]);
+      setIntroLoaded(true);
+    } catch (error) {
+      console.error("Error fetching mentor intro:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handlePlaceholderClick = (question) => {
     setQuery(question);
   };
@@ -113,7 +163,6 @@ const MentorWrapper = ({ loggedIn, email }) => {
 
       // Update history with the AI response
       setConversationHistory((prevHistory) => [...prevHistory, aiMessage]);
-      console.log("conversationHistory", conversationHistory);
     } catch (error) {
       console.error("Error fetching AI response:", error);
     } finally {
@@ -186,7 +235,7 @@ const MentorWrapper = ({ loggedIn, email }) => {
           </div>
 
           <div className="alumni-mentor-chat-box-outer">
-            <div className="alumni-mentor-chat-box-inner">
+            <div className="alumni-mentor-chat-box-inner" ref={chatBoxRef}>
               {conversationHistory.map((msg, index) => (
                 <div
                   key={index}

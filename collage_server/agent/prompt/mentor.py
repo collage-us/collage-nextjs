@@ -20,13 +20,9 @@ def form_system_prompt(student_info_prompt):
     )
 
 
-def augument_user_input(user_input, professor_data,
-                        page_summaries, history_text, db_summary, resume):
-    """Augument the user input with additional information."""
-    user_input = f"user_input: {user_input}\n"
-    in_context_demonstration = (
-        "Before the answer to the user query, you must start your response "
-        "with an introduction of yourself that include "
+def mentor_intro_query():
+    return (
+        "Write an introduction of yourself that include "
         "personalized intro, then description of the student's background, "
         "then suggested examples of questions to ask about classes and connections "
         "For example, "
@@ -40,8 +36,14 @@ def augument_user_input(user_input, professor_data,
         "To answer your question, [rest of the response]... "
         "Use user's resume information (if available) in your respons, "
         "use concrete examples in user's resume, "
-        "e.g. cite the company and the project name.\n"
+        "e.g. cite the company and the project name."
     )
+
+
+def augument_user_input(user_input, professor_data,
+                        page_summaries, history_text, db_summary, resume):
+    """Augument the user input with additional information."""
+    user_input = f"user_input: {user_input}\n"
     if professor_data:
         user_input += (
             f"\n\nAccurate Professor Data in the Collage Database:\n{professor_data}\n"
@@ -78,8 +80,6 @@ def augument_user_input(user_input, professor_data,
         "a company different from Google should not recommended "
         "if the user wants UMich alums in Google."
     )
-    if history_text.count("user: ") == 1:
-        user_input += in_context_demonstration
     if resume != "":
         user_input += (
             f"The student resume (cite specific terms in this): {resume}\n"
