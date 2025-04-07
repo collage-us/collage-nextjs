@@ -43,7 +43,8 @@ def mentor_intro_query():
 def augument_user_input(user_input, professor_data,
                         page_summaries, history_text, db_summary, resume):
     """Augument the user input with additional information."""
-    user_input = f"user_input: {user_input}\n"
+    user_input = ""
+
     if professor_data:
         user_input += (
             f"\n\nAccurate Professor Data in the Collage Database:\n{professor_data}\n"
@@ -84,6 +85,9 @@ def augument_user_input(user_input, professor_data,
         user_input += (
             f"The student resume (cite specific terms in this): {resume}\n"
         )
+    user_input += (
+        f"Now with the information above, answer the user's question: {user_input}\n"
+    )
     return user_input
 
 
@@ -103,6 +107,7 @@ query_search_system_prompt = (
 def form_query_search_user_prompt(question, history_text):
     """Regular prompt that elicits a LLM to generate a Google search query."""
     return (
-        f"The student's question is: {question}\n"
         f"The student's previous chat history: {history_text}\n"
+        f"Come up with a Google search query to search for the data "
+        f"needed to answer the student's current question: {question}\n"
     )

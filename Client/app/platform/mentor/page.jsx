@@ -147,6 +147,7 @@ const MentorWrapper = ({ loggedIn, email }) => {
     try {
       // Don't include the new message in the history sent to the API
       const payload = { query: currentQuery, history: conversationHistory };
+      // console.log("payload", payload);
 
       const res = await axios.post("/api/ai-alumni-mentor", payload, {
         headers: {
