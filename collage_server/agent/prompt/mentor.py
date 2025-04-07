@@ -109,5 +109,5 @@ def form_query_search_user_prompt(question, history_text):
     return (
         f"The student's previous chat history: {history_text}\n"
         f"Come up with a Google search query to search for the data "
-        f"needed to answer the student's currentquestion: {question}\n"
+        f"needed to answer the student's current question: {question}\n"
     )
