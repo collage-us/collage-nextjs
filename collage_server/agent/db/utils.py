@@ -78,7 +78,7 @@ sql_database = SQLDatabase(engine)
 sql_query_engine = NLSQLTableQueryEngine(
     sql_database=sql_database,
     tables=table_names,
-    verbose=True,
+    verbose=False,
 )
 
 

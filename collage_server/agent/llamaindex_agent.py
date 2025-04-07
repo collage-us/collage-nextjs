@@ -20,7 +20,7 @@ class LlamaIndex_Agent:
         self.system_prompt = system_prompt
         self.agent = OpenAIAgent.from_tools(
             llm=self.llm,
-            verbose=True,
+            verbose=False,
             system_prompt=self.system_prompt,
         )
 
