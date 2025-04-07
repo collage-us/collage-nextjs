@@ -23,6 +23,60 @@ def ai_alum_mentor():
         user_input = request.json.get('query')
         history = request.json.get('history', [])
 
+        # Check if this is a mentor intro request
+        if user_input == "mentor_intro":
+            # Database connection
+            connection = collage.model.get_db()
+
+            # Try to get resume from Redis cache first
+            resume = ""
+            cache_key = f"resume:{uid}"
+            redis_client = collage.model.get_redis()
+
+            try:
+                cached_resume = redis_client.get(cache_key)
+                if cached_resume:
+                    resume = cached_resume.decode('utf-8')
+            except Exception as redis_error:
+                print(f"Redis cache error: {str(redis_error)}")
+
+            # If not in cache, fetch from Firebase
+            if not resume:
+                resume_path = f"users/{uid}/resume.pdf"
+                bucket = storage.bucket("collage-849c3.appspot.com")
+                blob = bucket.blob(resume_path)
+
+                if blob.exists():
+                    temp_path = f"/tmp/{uid}_resume.pdf"
+                    blob.download_to_filename(temp_path)
+                    resume = extract_text_from_pdf(temp_path)
+
+                    # Cache the resume in Redis
+                    try:
+                        if resume:
+                            redis_client.setex(
+                                cache_key, RESUME_CACHE_EXPIRY, resume)
+                    except Exception as redis_error:
+                        print(f"Redis cache storage error: {str(redis_error)}")
+
+            with connection.cursor(dictionary=True) as cursor:
+                cursor.execute(
+                    "SELECT * FROM users WHERE email = %s", (user_email,))
+                student_info = cursor.fetchone()
+                student_info_prompt = str(student_info)
+                user_id = student_info['user_id']
+
+            sys_prompt = form_system_prompt(student_info_prompt)
+            mentor = Custom_Agent(
+                system_prompt=sys_prompt,
+                role="mentor"
+            )
+
+            # Use the specialized mentor intro function
+            response = mentor.generate_mentor_intro(resume)
+            return jsonify({'response': response})
+
+        # Regular query handling
         # Database connection
         connection = collage.model.get_db()
 
