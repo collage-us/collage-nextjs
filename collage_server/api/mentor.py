@@ -75,7 +75,6 @@ def ai_alum_mentor():
             connection.commit()
 
         sys_prompt = form_system_prompt(student_info_prompt)
-        print(f"System prompt: {sys_prompt}")
         mentor = Custom_Agent(
             system_prompt=sys_prompt,
             role="mentor"

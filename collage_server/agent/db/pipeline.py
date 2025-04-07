@@ -19,7 +19,7 @@ def find_in_db(system_prompt, query):
             "sql_query_engine": sql_query_engine,
             "output_component": agent_output_component,
         },
-        verbose=True,
+        verbose=False,
     )
     qp.add_link(
         "input", "retry_prompt", dest_key="input", input_fn=lambda x: x["input"]

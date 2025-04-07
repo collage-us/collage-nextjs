@@ -71,7 +71,7 @@ class Custom_Agent:
         """Generate a Google search query."""
         agent = OpenAIAgent.from_tools(
             llm=self.llm,
-            verbose=True,
+            verbose=False,
             system_prompt=query_search_system_prompt,
         )
         query = str(agent.chat(
@@ -82,7 +82,7 @@ class Custom_Agent:
         """Wrapper of the OpenAI chat function."""
         agent = OpenAIAgent.from_tools(
             llm=self.llm,
-            verbose=True,
+            verbose=False,
             system_prompt=self.system_prompt,
         )
         return str(agent.chat(question))
