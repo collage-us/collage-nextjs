@@ -87,11 +87,15 @@ const MentorWrapper = ({ loggedIn, email }) => {
 
     setLoading(true);
     const newMessage = { role: "user", content: query };
-    // Don't update history yet, just store the new message
+    // Store the current query
     const currentQuery = query;
     setQuery("");
 
+    // Add the user's message to the conversation history immediately
+    setConversationHistory([...conversationHistory, newMessage]);
+
     try {
+      // Don't include the new message in the history sent to the API
       const payload = { query: currentQuery, history: conversationHistory };
 
       const res = await axios.post("/api/ai-alumni-mentor", payload, {
@@ -101,14 +105,14 @@ const MentorWrapper = ({ loggedIn, email }) => {
         },
       });
 
-      // Now update the history with both the user message and AI response
+      // Now add only the AI response to the history
       const aiMessage = {
         role: "assistant",
         content: res.data.response || "No AI response available",
       };
 
-      // Update history with both messages at once
-      setConversationHistory([...conversationHistory, newMessage, aiMessage]);
+      // Update history with the AI response
+      setConversationHistory((prevHistory) => [...prevHistory, aiMessage]);
       console.log("conversationHistory", conversationHistory);
     } catch (error) {
       console.error("Error fetching AI response:", error);
