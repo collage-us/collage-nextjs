@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import React, { useState, lazy, useEffect } from "react";
 import { Title } from "@mantine/core";
@@ -10,15 +10,25 @@ const Catalog = ({ currData, loading }) => {
   // Pagination state
   const [displayedCourses, setDisplayedCourses] = useState([]);
   const [hasMore, setHasMore] = useState(true);
+  const [page, setPage] = useState(1);
+  const itemsPerPage = 16;
 
   useEffect(() => {
-    // Initially load the first 28 courses
-    setDisplayedCourses(currData?.slice(0, 28));
+    // Reset pagination when currData changes
+    setDisplayedCourses([]);
+    setPage(1);
+    setHasMore(true);
+
+    // Initially load the first page
+    if (currData && currData.length > 0) {
+      setDisplayedCourses(currData.slice(0, itemsPerPage));
+      setHasMore(currData.length > itemsPerPage);
+    }
   }, [currData]);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (!hasMore) return;
+      if (!hasMore || loading) return;
 
       // Check if the user has scrolled to the bottom
       const scrollTop =
@@ -28,42 +38,53 @@ const Catalog = ({ currData, loading }) => {
       const clientHeight =
         document.documentElement.clientHeight || window.innerHeight;
 
-      if (scrollTop + clientHeight >= scrollHeight - 50) {
-        // Load the next 28 courses
-        setDisplayedCourses((prev) => {
-          const nextCourses = currData?.slice(prev.length, prev.length + 28);
-          if (nextCourses.length === 0) {
-            setHasMore(false); // No more courses to load
-          }
-          return [...prev, ...nextCourses];
-        });
+      // Load more when user is near the bottom (within 200px)
+      if (scrollTop + clientHeight >= scrollHeight - 200) {
+        const nextPage = page + 1;
+        const startIndex = (nextPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+
+        // Get the next batch of courses
+        const nextCourses = currData.slice(startIndex, endIndex);
+
+        if (nextCourses.length > 0) {
+          setDisplayedCourses((prev) => [...prev, ...nextCourses]);
+          setPage(nextPage);
+          setHasMore(endIndex < currData.length);
+        } else {
+          setHasMore(false);
+        }
       }
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [currData, hasMore]);
+  }, [currData, hasMore, page, loading]);
 
   return (
     <>
       <div className="left-col">
         <Sidebar />
       </div>
-      <div className='right-col' style={{marginTop: 14 + 'rem'}}>
-        {loading ? 
+      <div className="right-col" style={{ marginTop: 14 + "rem" }}>
+        {loading ? (
           <LoadingIcon />
-          :
-          <div className='wrapper-grid'>
-              {currData?.length < 1 && <Title>No Results Found</Title>}
-              {displayedCourses?.map((data) => (
-              <CourseTag
-                  id={data.course_id}
-                  key={data.course_id}
-                  data={data}
-              />
-              ))}
+        ) : (
+          <div className="wrapper-grid">
+            {currData?.length < 1 && <Title>No Results Found</Title>}
+            {displayedCourses?.map((data) => (
+              <CourseTag id={data.course_id} key={data.course_id} data={data} />
+            ))}
+            {hasMore && displayedCourses.length > 0 && (
+              <div
+                className="loading-more"
+                style={{ width: "100%", textAlign: "center", padding: "20px" }}
+              >
+                <LoadingIcon />
+              </div>
+            )}
           </div>
-        }
+        )}
       </div>
     </>
   );
