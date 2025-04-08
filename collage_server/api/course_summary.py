@@ -9,6 +9,7 @@ from firebase_admin import storage
 
 # Redis cache expiry time (same as mentor.py and advisor.py)
 RESUME_CACHE_EXPIRY = 60 * 60 * 24 * 7  # 7 days in seconds
+COURSE_SUMMARY_CACHE_EXPIRY = 60 * 60 * 24  # 1 day in seconds
 
 
 @collage.app.route('/api/ai-summary', methods=['POST'])
@@ -28,6 +29,22 @@ def ai_summary():
     course_id = course_data.get('courseId', '')
     tags = ', '.join(course_data.get('tags', []))
 
+    # Try to get course summary from Redis cache first
+    course_summary = ""
+    course_summary_cache_key = f"course_summary:{uid}:{course_id}"
+    redis_client = collage.model.get_redis()
+
+    try:
+        cached_course_summary = redis_client.get(course_summary_cache_key)
+        if cached_course_summary:
+            course_summary = cached_course_summary.decode('utf-8')
+            print(
+                f"Course summary for {course_id} retrieved from cache for user {uid}")
+            return jsonify({'response': course_summary})
+    except Exception as redis_error:
+        print(f"Redis cache error for course summary: {str(redis_error)}")
+
+    # If not in cache, generate the course summary
     connection = collage.model.get_db()
 
     # Try to get resume from Redis cache first
@@ -116,4 +133,16 @@ def ai_summary():
     )
     response = course_summarizer.generate_response(
         course_summary_user_prompt, "")
+
+    # Cache the course summary response
+    try:
+        if response:
+            redis_client.setex(
+                course_summary_cache_key, COURSE_SUMMARY_CACHE_EXPIRY, response)
+            print(
+                f"Course summary for {course_id} stored in cache for user {uid}")
+    except Exception as redis_error:
+        print(
+            f"Redis cache storage error for course summary: {str(redis_error)}")
+
     return jsonify({'response': response})
