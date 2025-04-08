@@ -10,6 +10,7 @@ from flask import jsonify, request
 
 # Redis connection setup
 RESUME_CACHE_EXPIRY = 60 * 60 * 24 * 7  # 7 days
+MENTOR_INTRO_CACHE_EXPIRY = 60 * 60 * 24  # 1 day
 
 
 @collage.app.route('/api/ai-alumni-mentor', methods=['POST'])
@@ -25,6 +26,21 @@ def ai_alum_mentor():
 
         # Check if this is a mentor intro request
         if user_input == "mentor_intro":
+            # Try to get mentor intro from Redis cache first
+            mentor_intro = ""
+            mentor_intro_cache_key = f"mentor_intro:{uid}"
+            redis_client = collage.model.get_redis()
+
+            try:
+                cached_mentor_intro = redis_client.get(mentor_intro_cache_key)
+                if cached_mentor_intro:
+                    mentor_intro = cached_mentor_intro.decode('utf-8')
+                    return jsonify({'response': mentor_intro})
+            except Exception as redis_error:
+                print(
+                    f"Redis cache error for mentor intro: {str(redis_error)}")
+
+            # If not in cache, generate the mentor intro
             # Database connection
             connection = collage.model.get_db()
 
@@ -74,6 +90,16 @@ def ai_alum_mentor():
 
             # Use the specialized mentor intro function
             response = mentor.generate_mentor_intro(resume)
+
+            # Cache the mentor intro response
+            try:
+                if response:
+                    redis_client.setex(
+                        mentor_intro_cache_key, MENTOR_INTRO_CACHE_EXPIRY, response)
+            except Exception as redis_error:
+                print(
+                    f"Redis cache storage error for mentor intro: {str(redis_error)}")
+
             return jsonify({'response': response})
 
         # Regular query handling

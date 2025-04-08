@@ -6,10 +6,13 @@ from firebase_admin import storage
 from sklearn.feature_extraction.text import TfidfVectorizer
 from collage_server.api.pdf_parser import extract_text_from_pdf
 from collage_server.api.main import firebase_jwt_required
+import json
 
 
 # Redis cache expiry time (1 week in seconds)
 KEYWORDS_CACHE_EXPIRY = 60 * 60 * 24 * 7
+# Search results cache expiry time (1 day in seconds)
+SEARCH_RESULTS_CACHE_EXPIRY = 60 * 60 * 24
 
 
 def extract_keywords_from_resume(file_path):
@@ -126,6 +129,24 @@ def search_with_filters():
     # filters = data.get('filters', [])
     search_string = data.get('search_string', "").lower()
     # print("🔎 Extracted Fields:", {"user_major": user_major, "filters": filters, "search_string": search_string})
+
+    # Get user info for caching
+    user_info = request.user
+    uid = user_info.get('uid')
+
+    # Try to get search results from Redis cache first
+    if uid and search_string:
+        redis_client = collage.model.get_redis()
+        search_cache_key = f"search_results:{uid}:{search_string}"
+
+        try:
+            cached_results = redis_client.get(search_cache_key)
+            if cached_results:
+                print(
+                    f"Search results for '{search_string}' retrieved from cache for user {uid}")
+                return json.loads(cached_results.decode('utf-8')), 200
+        except Exception as redis_error:
+            print(f"Redis cache error for search results: {str(redis_error)}")
 
     # # Build filters into the SQL query
     # filter_class_conditions = []
@@ -302,9 +323,27 @@ def search_with_filters():
 
     final_agg.sort(key=lambda x: x['percent_match'], reverse=True)
 
-    response = jsonify({
+    response_data = {
         "results": final_agg
-    })
+    }
+
+    # Cache the search results
+    if uid and search_string:
+        try:
+            redis_client = collage.model.get_redis()
+            search_cache_key = f"search_results:{uid}:{search_string}"
+            redis_client.setex(
+                search_cache_key,
+                SEARCH_RESULTS_CACHE_EXPIRY,
+                json.dumps(response_data)
+            )
+            print(
+                f"Search results for '{search_string}' stored in cache for user {uid}")
+        except Exception as redis_error:
+            print(
+                f"Redis cache storage error for search results: {str(redis_error)}")
+
+    response = jsonify(response_data)
     response.headers.add("Access-Control-Allow-Origin",
                          "http://localhost:3000")
     return response, 200
