@@ -373,6 +373,10 @@ export default function Navbar() {
   ];
 
   const togglePremiumFilter = (filter) => {
+    if (premiumUser !== "active") {
+      setShowPremiumPopup(true);
+      return;
+    }
     setSelectedPremiumFilters((prevSelected) =>
       prevSelected.includes(filter)
         ? prevSelected.filter((t) => t !== filter)
@@ -547,6 +551,13 @@ export default function Navbar() {
           <OnboardingWrapper handleClose={handleClose} />
         </div>
       )}
+
+      {showPremiumPopup && (
+        <div className="onboarding-overlay">
+          <PremiumFeaturePopup onClose={() => setShowPremiumPopup(false)} />
+        </div>
+      )}
+
       <div className={`main-grid ${showOnboardingPopup ? "disabled" : ""}`}>
         {/* <div className='sidebar'> */}
         <Link
@@ -852,37 +863,23 @@ export default function Navbar() {
 
                   <SortDropdown setSortOption={setSortOption} />
                 </div>
-                {
-                  premiumUser === "active" && (
-                    <div className="explore-premium-filters">
-                      {premiumFilters.map((filter) => (
-                        <button
-                          key={filter}
-                          className={`explore-premium-button ${
-                            selectedPremiumFilters.includes(filter)
-                              ? "selected"
-                              : ""
-                          }`}
-                          onClick={() => togglePremiumFilter(filter)}
-                        >
-                          {filter}
-                        </button>
-                      ))}
-                    </div>
-                  )
-                  // :
-                  // <div className="explore-premium-filters">
-                  //   {premiumFilters.map((filter) => (
-                  //     <button
-                  //       key={filter}
-                  //       className={`explore-premium-button`}
-                  //       onClick={() => setShowPremiumPopup(true)}
-                  //     >
-                  //       {filter}
-                  //     </button>
-                  //   ))}
-                  // </div>
-                }
+                
+                  
+                <div className="explore-premium-filters">
+                  {premiumFilters.map((filter) => (
+                    <button
+                      key={filter}
+                      className={`explore-premium-button ${
+                        selectedPremiumFilters.includes(filter)
+                          ? "selected"
+                          : ""
+                      }`}
+                      onClick={() => togglePremiumFilter(filter)}
+                    >
+                      {filter}
+                    </button>
+                  ))}
+                </div>            
               </div>
             </div>
             <Catalog currData={filteredCourses} loading={loading} />
